@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — AcctQAI",
-  description: "AcctQAI Terms of Service — your rights and responsibilities when using the platform.",
+  title: "Terms of Service",
+  description: "AcctQAI Terms of Service: your rights and responsibilities when using the platform.",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -41,7 +41,7 @@ export default function TermsPage() {
         </p>
 
         <Section title="1. Service Description">
-          <p>AcctQAI is a professional financial analysis tool that connects to your uploaded GL data, runs automated data-quality checks, and answers plain-English queries about your accounts. It is designed for finance professionals — CAs, CFOs, and accountants — working with Indian SME books.</p>
+          <p>AcctQAI is a professional financial analysis tool that connects to your uploaded GL data, runs automated data-quality checks, and answers plain-English queries about your accounts. It is designed for finance professionals (CAs, CFOs, and accountants) working with Indian SME books.</p>
           <p>The Service is provided on a subscription basis. We offer three plans (Starter, Professional, Business) billed monthly or annually as described on the <Link href="/pricing" className="text-[#1B3A5C] underline">pricing page</Link>.</p>
         </Section>
 
@@ -65,7 +65,7 @@ export default function TermsPage() {
         </Section>
 
         <Section title="4. Subscription, Billing, and Refunds">
-          <p><strong>Billing:</strong> Subscriptions are billed in advance — monthly on the same date each month, or annually at the start of each year. Payment is processed by Razorpay in Indian Rupees (INR) inclusive of applicable GST.</p>
+          <p><strong>Billing:</strong> Subscriptions are billed in advance: monthly on the same date each month, or annually at the start of each year. Payment is processed by Razorpay in Indian Rupees (INR) inclusive of applicable GST.</p>
           <p><strong>Plan changes:</strong> You may upgrade at any time; the new rate is charged on the next billing cycle. Downgrades take effect at the end of the current billing period.</p>
           <p><strong>Refund policy:</strong> We do not offer refunds for partial months. If you cancel mid-cycle, you retain access until the end of the paid period. Annual plan refunds are available on a pro-rated basis within the first 30 days only.</p>
           <p><strong>Free trial:</strong> Where offered, the free trial does not require a payment method. At the end of the trial, access is suspended until a plan is selected.</p>

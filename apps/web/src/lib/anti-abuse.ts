@@ -107,7 +107,7 @@ export async function checkLifetimeQueryCap(orgId: string): Promise<{
     return {
       allowed: false,
       used: org.lifetimeQueriesUsed,
-      reason: `You've used all ${FREE_LIFETIME_QUERY_CAP} free queries. Upgrade to continue — plans start at ₹999/month.`,
+      reason: `You've used all ${FREE_LIFETIME_QUERY_CAP} free queries. Upgrade to continue. Plans start at ₹999/month.`,
     };
   }
   return { allowed: true, used: org.lifetimeQueriesUsed };
@@ -143,7 +143,7 @@ export async function checkCloseRunCap(orgId: string): Promise<{
     return {
       allowed: false,
       used: org.closeRunsUsed,
-      reason: `You've used all ${FREE_CLOSE_RUN_CAP} free GL close runs. Upgrade to run unlimited closes — plans start at ₹999/month.`,
+      reason: `You've used all ${FREE_CLOSE_RUN_CAP} free GL close runs. Upgrade to run unlimited closes. Plans start at ₹999/month.`,
     };
   }
   return { allowed: true, used: org.closeRunsUsed };

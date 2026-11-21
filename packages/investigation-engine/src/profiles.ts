@@ -13,7 +13,7 @@ export interface InvestigationProfile {
 
 export const INDIAN_SME_DEFAULT: InvestigationProfile = {
   id:   "indian-sme-default",
-  name: "Indian SME — Default",
+  name: "Indian SME (Default)",
   investigationIds: [
     "gst-vendor-itc",
     "duplicate-payment",

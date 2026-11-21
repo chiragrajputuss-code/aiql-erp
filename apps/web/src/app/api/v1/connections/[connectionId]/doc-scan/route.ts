@@ -73,7 +73,7 @@ export async function POST(req: NextRequest, ctx: Ctx) {
       const parsed = parseGstr3B(rows);
       if (!parsed) {
         return NextResponse.json(
-          { error: "Could not parse GSTR-3B — check column format" },
+          { error: "Could not parse GSTR-3B. Check column format" },
           { status: 422 }
         );
       }
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest, ctx: Ctx) {
       const parsed = parseItr(rows);
       if (!parsed) {
         return NextResponse.json(
-          { error: "Could not parse ITR — check column format" },
+          { error: "Could not parse ITR. Check column format" },
           { status: 422 }
         );
       }

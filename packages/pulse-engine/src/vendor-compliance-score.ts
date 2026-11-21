@@ -49,7 +49,7 @@ export function computeVendorComplianceAlerts(
     {
       category: "vendor_gst_filing",
       severity: totalAtRisk > 50_000 ? "critical" : "review",
-      title:    `₹${totalAtRisk.toLocaleString("en-IN", { maximumFractionDigits: 0 })} ITC at risk this month — ${atRisk.length} vendor${atRisk.length > 1 ? "s" : ""} may not have filed`,
+      title:    `₹${totalAtRisk.toLocaleString("en-IN", { maximumFractionDigits: 0 })} ITC at risk this month: ${atRisk.length} vendor${atRisk.length > 1 ? "s" : ""} may not have filed`,
       detail:   `For ${monthName}, ${atRisk.length} vendor${atRisk.length > 1 ? "s" : ""} have purchase invoices booked in your GL that don't appear in GSTR-2B yet. Top vendors: ${vendorNames.join(", ")}.`,
       detailJson: {
         totalAtRisk,

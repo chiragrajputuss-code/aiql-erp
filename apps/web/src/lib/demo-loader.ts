@@ -49,7 +49,7 @@ export async function loadDemoForOrg(orgId: string): Promise<DemoLoadResult> {
   for (const { file, label } of SAMPLE_FILES) {
     const filePath = path.join(SAMPLE_DIR, file);
     if (!fs.existsSync(filePath)) {
-      throw new Error(`Demo file missing: ${filePath} — check repository layout`);
+      throw new Error(`Demo file missing: ${filePath}. Check repository layout`);
     }
     const buffer = fs.readFileSync(filePath);
     const parsed = parseCsv(buffer);

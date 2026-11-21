@@ -380,7 +380,7 @@ function ResultsTable({
           <div className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-slate-500" />
             <CardTitle className="text-sm font-semibold text-slate-800">
-              {hasData ? `Results — ${rows.length} row${rows.length !== 1 ? "s" : ""}` : "Results"}
+              {hasData ? `Results (${rows.length} row${rows.length !== 1 ? "s" : ""})` : "Results"}
             </CardTitle>
           </div>
           <div className="flex items-center gap-2">
@@ -425,7 +425,7 @@ function ResultsTable({
         {!hasData ? (
           <div className="flex flex-col items-center justify-center py-10 text-slate-400 gap-2">
             <PlayCircle className="w-8 h-8 opacity-30" />
-            <p className="text-sm">SQL generated — click &ldquo;Approve &amp; Execute&rdquo; to run it</p>
+            <p className="text-sm">SQL generated. Click &ldquo;Approve &amp; Execute&rdquo; to run it</p>
           </div>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-slate-200">
@@ -461,7 +461,7 @@ function ResultsTable({
                     {columns.map((col) => (
                       <td key={col} className="px-3 py-2 text-slate-700 font-mono whitespace-nowrap max-w-xs truncate">
                         {row[col] === null || row[col] === undefined
-                          ? <span className="text-slate-400 font-sans">—</span>
+                          ? <span className="text-slate-400 font-sans">-</span>
                           : String(row[col])}
                       </td>
                     ))}
@@ -548,7 +548,7 @@ export default function QueryStudioPage() {
 
       setResult(data as QueryApiResponse);
     } catch {
-      setError("Network error — please try again");
+      setError("Network error. Please try again");
     } finally {
       setIsLoading(false);
     }
@@ -586,7 +586,7 @@ export default function QueryStudioPage() {
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Query Studio</h1>
         <p className="text-sm text-slate-500 mt-1">
-          Ask your financial data anything — in English, Hindi, or Hinglish
+          Ask your financial data anything in English, Hindi, or Hinglish
         </p>
       </div>
 
@@ -600,7 +600,7 @@ export default function QueryStudioPage() {
             {connections.length === 0 ? (
               <div className="text-xs text-slate-400 flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-500" />
-                No active connections — <a href="/connections" className="text-blue-600 hover:underline">add one here</a>
+                No active connections. <a href="/connections" className="text-blue-600 hover:underline">Add one here</a>
               </div>
             ) : (
               <select
@@ -610,7 +610,7 @@ export default function QueryStudioPage() {
               >
                 {connections.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.displayName} — {c.erpType.replace("_", " ")}
+                    {c.displayName} ({c.erpType.replace("_", " ")})
                   </option>
                 ))}
               </select>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — AcctQAI",
+  title: "Privacy Policy",
   description: "How AcctQAI collects, uses, and protects your GL and financial data. Stored on AWS Mumbai. PII masked before any AI call.",
 };
 
@@ -47,11 +47,11 @@ export default function PrivacyPage() {
         </p>
 
         <Section title="1. Data We Collect">
-          <p><strong>Account data:</strong> Email address, name, and (optionally) phone number when you create an account. For Google Sign-In, we receive the email and name from Google — no password is stored.</p>
+          <p><strong>Account data:</strong> Email address, name, and (optionally) phone number when you create an account. For Google Sign-In, we receive the email and name from Google. No password is stored.</p>
           <p><strong>Uploaded GL data:</strong> CSV or Excel exports of your General Ledger that you upload for analysis. These files contain transaction records (dates, amounts, account names, voucher references). They may include vendor and customer names.</p>
           <p><strong>Query logs:</strong> The plain-English questions you type into the Query Studio, along with the SQL generated and the response. This is used to improve answer quality for your organisation over time (RAG learning).</p>
-          <p><strong>Usage telemetry:</strong> Number of queries run, connections created, and features used — to measure subscription limits and improve the product. We do <em>not</em> track page clicks or browsing behaviour beyond the app.</p>
-          <p><strong>Billing data:</strong> If you subscribe to a paid plan, payment is processed by Razorpay. We receive only a payment confirmation token — we never store your card number, UPI VPA, or bank details.</p>
+          <p><strong>Usage telemetry:</strong> Number of queries run, connections created, and features used. We use this to measure subscription limits and improve the product. We do <em>not</em> track page clicks or browsing behaviour beyond the app.</p>
+          <p><strong>Billing data:</strong> If you subscribe to a paid plan, payment is processed by Razorpay. We receive only a payment confirmation token. We never store your card number, UPI VPA, or bank details.</p>
         </Section>
 
         <Section title="2. How We Use Your Data">
@@ -76,11 +76,11 @@ export default function PrivacyPage() {
         <Section title="5. Your Rights under the DPDP Act 2023">
           <p>As a data principal under the Digital Personal Data Protection Act 2023, you have the right to:</p>
           <ul className="list-disc list-inside space-y-1 pl-2">
-            <li><strong>Access</strong> — request a summary of personal data we hold about you</li>
-            <li><strong>Correction</strong> — request correction of inaccurate data</li>
-            <li><strong>Erasure</strong> — request deletion of your personal data and associated GL data</li>
-            <li><strong>Grievance redressal</strong> — raise a complaint with our Data Protection Officer</li>
-            <li><strong>Nomination</strong> — nominate a person to exercise your rights in the event of death or incapacity</li>
+            <li><strong>Access:</strong> request a summary of personal data we hold about you</li>
+            <li><strong>Correction:</strong> request correction of inaccurate data</li>
+            <li><strong>Erasure:</strong> request deletion of your personal data and associated GL data</li>
+            <li><strong>Grievance redressal:</strong> raise a complaint with our Data Protection Officer</li>
+            <li><strong>Nomination:</strong> nominate a person to exercise your rights in the event of death or incapacity</li>
           </ul>
           <p>
             To exercise these rights, email{" "}
@@ -92,10 +92,10 @@ export default function PrivacyPage() {
         <Section title="6. Third-Party Services">
           <p>We use the following sub-processors:</p>
           <ul className="list-disc list-inside space-y-1 pl-2">
-            <li><strong>Amazon Web Services (AWS)</strong> — database hosting (Mumbai region)</li>
-            <li><strong>Groq Inc.</strong> — LLM inference for query generation (PII-masked only)</li>
-            <li><strong>Anthropic PBC</strong> — LLM fallback for complex queries (PII-masked only)</li>
-            <li><strong>Razorpay Software Pvt. Ltd.</strong> — payment processing</li>
+            <li><strong>Amazon Web Services (AWS):</strong> database hosting (Mumbai region)</li>
+            <li><strong>Groq Inc.:</strong> LLM inference for query generation (PII-masked only)</li>
+            <li><strong>Anthropic PBC:</strong> LLM fallback for complex queries (PII-masked only)</li>
+            <li><strong>Razorpay Software Pvt. Ltd.:</strong> payment processing</li>
           </ul>
           <p>We do not use Google Analytics, Facebook Pixel, or any advertising trackers.</p>
         </Section>
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
             <a href="mailto:privacy@acctqai.com" className="text-[#1B3A5C] underline">privacy@acctqai.com</a>
           </p>
           <p>
-            AcctQAI — Financial Investigation Platform<br />
+            AcctQAI | Financial Investigation Platform<br />
             India (registered under Indian law)
           </p>
         </Section>

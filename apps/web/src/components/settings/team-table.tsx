@@ -49,7 +49,7 @@ export default function TeamTable({ members, currentUserId }: { members: Member[
             {rows.map((member) => (
               <TableRow key={member.id}>
                 <TableCell className="font-medium">
-                  {member.name ?? "—"}
+                  {member.name ?? "-"}
                   {member.id === currentUserId && (
                     <span className="ml-2 text-xs text-muted-foreground">(you)</span>
                   )}

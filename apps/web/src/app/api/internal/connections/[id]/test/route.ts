@@ -20,7 +20,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     const tableExists = uploadFile && tables.includes(uploadFile.tableName);
     return NextResponse.json({
       success: tableExists,
-      message: tableExists ? "File data is available" : "Data table not found — please re-upload",
+      message: tableExists ? "File data is available" : "Data table not found. Please re-upload",
     });
   }
 

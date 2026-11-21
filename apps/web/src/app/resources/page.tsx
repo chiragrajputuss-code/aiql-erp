@@ -4,7 +4,7 @@ import { ArrowRight, Clock, BookOpen } from "lucide-react";
 import { ARTICLES } from "./articles";
 
 export const metadata: Metadata = {
-  title: "Resources — GST, ITC & Payment Guides for CAs & SMEs",
+  title: "Resources: GST, ITC & Payment Guides for CAs & SMEs",
   description:
     "Practical, first-hand guides on GSTR-2B reconciliation, input tax credit, duplicate payments and month-end close for Indian CAs and finance teams.",
   alternates: { canonical: "/resources" },
@@ -32,7 +32,7 @@ export default function ResourcesPage() {
             Guides for GST, ITC &amp; payment control
           </h1>
           <p className="text-lg text-slate-600 mt-3 leading-relaxed">
-            Practical, first-hand walkthroughs written for Indian CAs and finance teams — how to
+            Practical, first-hand walkthroughs written for Indian CAs and finance teams: how to
             reconcile GSTR-2B, protect your input tax credit, and catch what quietly leaks money.
           </p>
         </div>

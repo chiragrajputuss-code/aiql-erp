@@ -118,7 +118,7 @@ export function Step1Setup(props: Step1Props) {
               <span>
                 <strong>{first.displayName}</strong> has GL data from{" "}
                 <strong>{first.glMinDate && fmtDate(first.glMinDate)}</strong> to{" "}
-                <strong>{first.glMaxDate && fmtDate(first.glMaxDate)}</strong> — outside your selected period.{" "}
+                <strong>{first.glMaxDate && fmtDate(first.glMaxDate)}</strong>, outside your selected period.{" "}
                 {first.glMinDate && first.glMaxDate && (
                   <button
                     type="button"
@@ -139,7 +139,7 @@ export function Step1Setup(props: Step1Props) {
         <div className="flex items-center justify-between">
           <Label className="flex items-center gap-1.5">
             How should we shape this close?
-            <HelpTip text="Pick a starting profile — the wizard adapts the task list to your data and (for Adaptive) your free-text instructions." />
+            <HelpTip text="Pick a starting profile. The wizard adapts the task list to your data and (for Adaptive) your free-text instructions." />
           </Label>
           {prefs?.hasPrevious && !showLastClosePreview && (
             <button

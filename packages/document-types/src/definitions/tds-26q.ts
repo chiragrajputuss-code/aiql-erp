@@ -2,7 +2,7 @@ import type { DocumentTypeDefinition } from "../types";
 
 export const TDS_26Q_DEFINITION: DocumentTypeDefinition = {
   id:          "TDS_RETURN_26Q",
-  displayName: "TDS Return — Form 26Q",
+  displayName: "TDS Return (Form 26Q)",
   description: "Quarterly TDS return for non-salary payments (contractors, professionals, rent)",
   icon:        "📋",
 

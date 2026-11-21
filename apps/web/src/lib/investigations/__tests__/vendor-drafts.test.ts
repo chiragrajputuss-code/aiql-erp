@@ -35,8 +35,8 @@ describe("buildVendorDrafts — GST-ITC-002 (file-your-GSTR-1 reminder)", () => 
     expect(drafts).toHaveLength(2);
     const agarwal = drafts.find((d) => d.vendor === "Agarwal Stationery")!;
     expect(agarwal.amountRs).toBe(80000);
-    expect(agarwal.message).toContain("Invoice AGW-88 — ₹71,000");
-    expect(agarwal.message).toContain("Invoice AGW-91 — ₹9,000");
+    expect(agarwal.message).toContain("Invoice AGW-88: ₹71,000");
+    expect(agarwal.message).toContain("Invoice AGW-91: ₹9,000");
     expect(agarwal.message).toContain("GSTR-2B for May 2026");
     expect(agarwal.message).toContain("Bharat Auto");
     // plural agreement

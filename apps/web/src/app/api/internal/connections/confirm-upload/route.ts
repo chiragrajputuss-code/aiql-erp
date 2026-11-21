@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
   };
 
   if (!cached._pending || !cached.rows) {
-    return NextResponse.json({ error: "No pending upload data found — re-upload the file" }, { status: 400 });
+    return NextResponse.json({ error: "No pending upload data found. Re-upload the file" }, { status: 400 });
   }
 
   // GL files are canonicalised to the query schema; GST/tax documents are stored

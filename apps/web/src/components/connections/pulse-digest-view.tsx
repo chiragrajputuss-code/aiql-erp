@@ -123,7 +123,7 @@ export function PulseDigestView({ digest, connectionId }: Props) {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Latest — {dateStr}
+          Latest: {dateStr}
         </p>
       </div>
 
@@ -158,7 +158,7 @@ export function PulseDigestView({ digest, connectionId }: Props) {
           </div>
           {(snapshot?.glPeriodStart || snapshot?.glPeriodEnd) && (
             <p className="text-[11px] text-slate-400 mt-2">
-              Period: {snapshot.glPeriodStart ?? "?"} — {snapshot.glPeriodEnd ?? "?"}
+              Period: {snapshot.glPeriodStart ?? "?"} to {snapshot.glPeriodEnd ?? "?"}
             </p>
           )}
         </div>

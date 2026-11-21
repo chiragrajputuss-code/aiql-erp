@@ -62,7 +62,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         <div>
           <h1 className="text-lg font-semibold">{connection.displayName}</h1>
           {glMinDate && glMaxDate && (
-            <p className="text-xs text-muted-foreground">{glMinDate} — {glMaxDate}</p>
+            <p className="text-xs text-muted-foreground">{glMinDate} to {glMaxDate}</p>
           )}
         </div>
       </div>

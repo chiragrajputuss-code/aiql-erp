@@ -420,7 +420,7 @@ function formatHintNotes(
   match: { answer: string; annotation: string | null },
   reason: string
 ): string {
-  return `⚠ Knowledge match found, but scale has changed — please review.\n\n` +
+  return `⚠ Knowledge match found, but scale has changed. Please review.\n\n` +
     `Prior answer: ${match.answer}\n` +
     (match.annotation ? `Annotation: ${match.annotation}\n` : "") +
     `\nWhy review: ${reason}`;

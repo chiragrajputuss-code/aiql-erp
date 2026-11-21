@@ -100,7 +100,7 @@ function StepType({ onSelect }: { onSelect: (t: WizardStep) => void }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
           { id: "upload" as WizardStep, emoji: "📊", title: "Upload File", sub: "Excel / CSV", time: "~2 min",
-            highlight: true, comingSoon: false, desc: "Upload any spreadsheet — AcctQAI auto-detects columns" },
+            highlight: true, comingSoon: false, desc: "Upload any spreadsheet. AcctQAI auto-detects columns" },
           { id: "tally" as WizardStep, emoji: "📒", title: "Tally Prime", sub: "Cloud VPS", time: "~5 min",
             highlight: false, comingSoon: true, desc: "Connect to Tally Prime running on cloud server" },
           { id: "zoho" as WizardStep, emoji: "📗", title: "Zoho Books", sub: "OAuth 2.0", time: "~1 min",
@@ -205,7 +205,7 @@ function StepUpload({ onNext, onBack }: { onNext: (s: UploadState) => void; onBa
           <>
             <Upload className="mx-auto h-10 w-10 text-slate-300 mb-3" />
             <p className="font-medium text-slate-700">Drop your file here or click to browse</p>
-            <p className="text-sm text-muted-foreground mt-1">.xlsx, .xls, .csv, .tsv — max 50 MB</p>
+            <p className="text-sm text-muted-foreground mt-1">.xlsx, .xls, .csv, .tsv (max 50 MB)</p>
           </>
         )}
       </div>
@@ -293,7 +293,7 @@ function DocTypeCard({
 
       {isAmbiguous && (
         <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-1.5">
-          Multiple document types matched — please confirm above.
+          Multiple document types matched. Please confirm above.
         </p>
       )}
 
@@ -431,7 +431,7 @@ function StepMapping({ state, onBack, onConfirm }: {
         <div className="rounded-lg border border-blue-200 bg-blue-50/50 px-4 py-3 text-sm text-blue-800">
           <p className="font-medium">Columns stored as-is</p>
           <p className="text-xs text-blue-700 mt-0.5">
-            {state.headers.length} columns will be kept exactly as they are in your {docType.replace("_", "-")} file — no mapping needed. AcctQAI reads this document type natively.
+            {state.headers.length} columns will be kept exactly as they are in your {docType.replace("_", "-")} file. No mapping needed. AcctQAI reads this document type natively.
           </p>
         </div>
       )}
@@ -497,7 +497,7 @@ function StepMapping({ state, onBack, onConfirm }: {
               <div key={m.originalName} className="flex items-center gap-2 text-xs text-muted-foreground">
                 <X className="h-3 w-3" />
                 <span className="font-mono">{m.originalName}</span>
-                <span>— {m.skipReason}</span>
+                <span>({m.skipReason})</span>
               </div>
             ))}
           </div>
@@ -558,7 +558,7 @@ function StepTally({ onBack }: { onBack: () => void }) {
         <button onClick={onBack} className="text-muted-foreground hover:text-slate-700"><ArrowLeft className="h-4 w-4" /></button>
         <h2 className="text-xl font-semibold">Connect Tally Prime</h2>
       </div>
-      <p className="text-sm text-muted-foreground">Coming in Sprint 3 Day 19 — full connection wizard</p>
+      <p className="text-sm text-muted-foreground">Coming in Sprint 3 Day 19: full connection wizard</p>
       <Button variant="outline" onClick={onBack}>Back</Button>
     </div>
   );
@@ -571,7 +571,7 @@ function StepZoho({ onBack }: { onBack: () => void }) {
         <button onClick={onBack} className="text-muted-foreground hover:text-slate-700"><ArrowLeft className="h-4 w-4" /></button>
         <h2 className="text-xl font-semibold">Connect Zoho Books</h2>
       </div>
-      <p className="text-sm text-muted-foreground">Coming in Sprint 3 Day 19 — OAuth flow</p>
+      <p className="text-sm text-muted-foreground">Coming in Sprint 3 Day 19: OAuth flow</p>
       <Button variant="outline" onClick={onBack}>Back</Button>
     </div>
   );

@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 // so it needs no external design asset. Child segments can override with their
 // own opengraph-image file.
 
-export const alt = "AcctQAI — GSTR-2B reconciliation & duplicate-payment detection for Indian CAs & SMEs";
+export const alt = "AcctQAI: GSTR-2B reconciliation & duplicate-payment detection for Indian CAs & SMEs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

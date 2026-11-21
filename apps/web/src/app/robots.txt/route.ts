@@ -11,7 +11,7 @@ Allow: /contact
 Allow: /terms
 Allow: /privacy
 
-# App pages — no crawl value, require authentication
+# App pages: no crawl value, require authentication
 Disallow: /login
 Disallow: /signup
 Disallow: /connections/

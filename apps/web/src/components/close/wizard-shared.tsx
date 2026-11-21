@@ -63,7 +63,7 @@ export function MobileStepLabel({ step, hasIntent }: { step: 1 | 2 | 3; hasInten
   const labels = hasIntent
     ? { 1: "Setup", 2: "Focus", 3: "Preview" }
     : { 1: "Setup", 2: "Preview", 3: "Preview" };
-  return <>Step {current} of {total} — <span className="font-medium text-slate-700">{labels[step]}</span></>;
+  return <>Step {current} of {total}: <span className="font-medium text-slate-700">{labels[step]}</span></>;
 }
 
 export function StepIndicator({ step, hasIntent }: { step: 1 | 2 | 3; hasIntent: boolean }) {
@@ -110,7 +110,7 @@ export const SAMPLE_PROMPTS = [
   "We paid a one-time bonus in March, please flag it",
   "Focus on bank and salary; skip flux this month",
   'Watch "Petty Cash - Mumbai" carefully',
-  "GST rate changed mid-month — review CGST/SGST closely",
+  "GST rate changed mid-month, so review CGST/SGST closely",
   "Inventory count happened, please check stock balances",
   "Quick close, only essentials needed",
 ];

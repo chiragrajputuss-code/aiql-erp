@@ -69,7 +69,7 @@ export interface AuditReportInput {
 }
 
 function rs(n: number | null | undefined): string {
-  if (n === null || n === undefined || !isFinite(n)) return "—";
+  if (n === null || n === undefined || !isFinite(n)) return "-";
   if (n === 0) return "Rs 0";
   return "Rs " + Math.round(n).toLocaleString("en-IN");
 }
@@ -111,7 +111,7 @@ export function buildAuditPdf(input: AuditReportInput): Promise<Buffer> {
     // ── Title block ──────────────────────────────────────────────────────────
     doc.moveTo(M, 78).lineTo(PAGE.w - M, 78).lineWidth(1).stroke(COLORS.slate200);
     doc.fillColor(COLORS.slate900).font("Helvetica-Bold").fontSize(17)
-       .text(`Financial Health Check — ${input.periodLabel}`, M, 92);
+       .text(`Financial Health Check: ${input.periodLabel}`, M, 92);
     if (input.preparedFor) {
       doc.fillColor(COLORS.slate600).font("Helvetica").fontSize(11)
          .text(`Prepared for: ${input.preparedFor}`, M, 116);
@@ -232,14 +232,14 @@ export function buildAuditPdf(input: AuditReportInput): Promise<Buffer> {
       doc.moveTo(M, fy).lineTo(PAGE.w - M, fy).lineWidth(0.5).stroke(COLORS.slate200);
       doc.fillColor(COLORS.slate400).font("Helvetica").fontSize(7.5)
          .text(
-           "Findings are computed automatically from the books provided and are read-only — your records are never modified. " +
+           "Findings are computed automatically from the books provided and are read-only. Your records are never modified. " +
            "Verify each finding against source documents before acting.",
            M, fy + 8, { width: CONTENT_W - 60 },
          );
       doc.fillColor(COLORS.brand).font("Helvetica-Bold").fontSize(7.5)
          .text(`Prepared by ${input.preparedBy}`, M, fy + 30, { continued: true })
          .fillColor(COLORS.slate400).font("Helvetica")
-         .text("  ·  with AcctQAI — acctqai.com", { lineBreak: false });
+         .text("  ·  with AcctQAI (acctqai.com)", { lineBreak: false });
       doc.fillColor(COLORS.slate400).font("Helvetica").fontSize(8)
          .text(`Page ${i + 1} of ${range.count}`, PAGE.w - M - 60, fy + 8, { width: 60, align: "right" });
     }

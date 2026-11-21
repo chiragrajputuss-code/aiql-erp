@@ -241,7 +241,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     return NextResponse.json({ error: "Connection is not active" }, { status: 422 });
   }
   if (!connection.schemaCacheJson) {
-    return NextResponse.json({ error: "No schema cached — please refresh the connection" }, { status: 422 });
+    return NextResponse.json({ error: "No schema cached. Please refresh the connection" }, { status: 422 });
   }
   if (!org) return NextResponse.json({ error: "Organisation not found" }, { status: 404 });
 
@@ -249,7 +249,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   const documentType = connection.uploadedFile?.documentType ?? "GL";
   if (documentType !== "GL") {
     return NextResponse.json(
-      { error: `AI chat is not yet available for ${documentType} documents — coming in v2.` },
+      { error: `AI chat is not yet available for ${documentType} documents. Coming in v2.` },
       { status: 422 }
     );
   }

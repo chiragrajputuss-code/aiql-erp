@@ -20,7 +20,7 @@ export const ARTICLES: ResourceArticle[] = [
     title:       "Vendor Hasn't Filed GSTR-1: What Happens to Your ITC (and How to Protect It)",
     metaTitle:   "Vendor Not Filed GSTR-1? How It Affects Your ITC",
     description:
-      "Your input tax credit doesn't depend on your books — it depends on your supplier filing GSTR-1. Here's what happens to your ITC when a vendor doesn't file, how to spot it early, and how to protect the credit.",
+      "Your input tax credit doesn't depend on your books. It depends on your supplier filing GSTR-1. Here's what happens to your ITC when a vendor doesn't file, how to spot it early, and how to protect the credit.",
     category:    "GST & ITC",
     readMins:    7,
     updated:     "2026-07-11",
@@ -29,7 +29,7 @@ export const ARTICLES: ResourceArticle[] = [
   {
     slug:        "detect-duplicate-payments-in-tally",
     title:       "How to Detect Duplicate Payments in Tally (Before They Cost You)",
-    metaTitle:   "How to Detect Duplicate Payments in Tally — A Practical Guide",
+    metaTitle:   "How to Detect Duplicate Payments in Tally: A Practical Guide",
     description:
       "Duplicate payments are one of the most invisible ways money leaks out of an Indian SME. Learn how they happen in Tally, how to find them manually, why the manual method misses the costly ones, and how to catch them reliably.",
     category:    "Payments & Controls",

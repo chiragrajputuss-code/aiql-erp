@@ -60,7 +60,7 @@ const PLANS = [
       "GL ↔ GSTR-1 reconciliation",
       "Month-end close engine",
       "20 team members",
-      "Knowledge base — auto-resolve patterns",
+      "Knowledge base: auto-resolve patterns",
       "Priority support",
     ],
     missing: [],
@@ -159,9 +159,9 @@ export default function BillingPage() {
           <div className="flex items-start gap-4">
             <CheckCircle2 className="h-6 w-6 text-emerald-500 shrink-0 mt-0.5" />
             <div className="flex-1">
-              <div className="font-semibold text-slate-900 text-base">Founding access — free through 2027</div>
+              <div className="font-semibold text-slate-900 text-base">Founding access: free through 2027</div>
               <p className="text-sm text-slate-600 mt-1">
-                Unlimited client books, unlimited queries, nothing gated. We&apos;ll introduce pricing after 2027 — founding firms get advance notice and preferential terms first, never a surprise invoice.
+                Unlimited client books, unlimited queries, nothing gated. We&apos;ll introduce pricing after 2027. Founding firms get advance notice and preferential terms first, never a surprise invoice.
               </p>
               <div className="mt-4">
                 <div className="flex justify-between text-xs text-slate-500 mb-1">
@@ -197,7 +197,7 @@ export default function BillingPage() {
           <CheckCircle2 className="h-6 w-6 text-green-500 shrink-0 mt-0.5" />
           <div className="flex-1">
             <div className="font-semibold text-slate-900 text-base">
-              {state.plan} plan — Active
+              {state.plan} plan: Active
             </div>
             <p className="text-sm text-slate-600 mt-1">
               Your subscription is active. Queries reset on the 1st of each month.
@@ -284,7 +284,7 @@ export default function BillingPage() {
                     {isLoading ? (
                       <><Loader2 className="h-4 w-4 animate-spin" /> Opening checkout…</>
                     ) : (
-                      <><CreditCard className="h-4 w-4" /> Subscribe — {annual ? "Annual" : "Monthly"}</>
+                      <><CreditCard className="h-4 w-4" /> Subscribe ({annual ? "Annual" : "Monthly"})</>
                     )}
                   </button>
 

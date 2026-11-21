@@ -32,7 +32,7 @@ export default function ContactPage() {
       }
       // Surface *why* it failed instead of a blanket "something went wrong".
       if (res.status === 400) {
-        setErrorMsg("Please check the form — add a valid email, pick a topic, and write at least 10 characters.");
+        setErrorMsg("Please check the form: add a valid email, pick a topic, and write at least 10 characters.");
       } else {
         setErrorMsg("Something went wrong on our side. Please email us directly at support@acctqai.com");
       }
@@ -73,7 +73,7 @@ export default function ContactPage() {
           <div>
             <h1 className="text-4xl font-bold text-slate-900 mb-4">See AcctQAI on your own books</h1>
             <p className="text-lg text-slate-600 mb-10">
-              Book a 20-minute walkthrough and we&apos;ll run a live investigation on a sample of your data — you&apos;ll see exactly what it finds. Questions about pricing, security or fit? Ask away. We usually reply within a few hours.
+              Book a 20-minute walkthrough and we&apos;ll run a live investigation on a sample of your data. You&apos;ll see exactly what it finds. Questions about pricing, security or fit? Ask away. We usually reply within a few hours.
             </p>
 
             <div className="space-y-6">
@@ -127,7 +127,7 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-slate-400 mt-3">Ask any of these in the form — we&apos;ll walk you through it.</p>
+              <p className="text-xs text-slate-400 mt-3">Ask any of these in the form. We&apos;ll walk you through it.</p>
             </div>
           </div>
 

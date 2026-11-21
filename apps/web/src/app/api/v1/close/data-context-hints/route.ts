@@ -122,7 +122,7 @@ export async function GET(req: NextRequest) {
       suggestions.push({
         kind:  "profile",
         label: "Use the Year-End profile",
-        hint:  "Your end date is March 31 — likely a financial-year close.",
+        hint:  "Your end date is March 31, likely a financial-year close.",
       });
     }
     if (topIssues.includes("voucher_imbalance")) {
@@ -143,7 +143,7 @@ export async function GET(req: NextRequest) {
       suggestions.push({
         kind:  "watch",
         label: `Reconcile all ${counts.bank} bank accounts`,
-        hint:  "Multi-bank operations — recommend per-bank check.",
+        hint:  "Multi-bank operations: recommend per-bank check.",
       });
     }
     if (highConfidencePatterns.length > 0) {
@@ -152,8 +152,8 @@ export async function GET(req: NextRequest) {
         kind:  "pattern",
         label: `You've watched "${top.pattern}" in ${top.count} previous close${top.count > 1 ? "s" : ""}`,
         hint:  highConfidencePatterns.length > 1
-          ? `+${highConfidencePatterns.length - 1} other recurring item(s) — add them all`
-          : "Recurring pattern detected — likely worth watching again",
+          ? `+${highConfidencePatterns.length - 1} other recurring item(s). Add them all`
+          : "Recurring pattern detected, likely worth watching again",
       });
     } else if (recurringWatchItems.length > 0) {
       suggestions.push({

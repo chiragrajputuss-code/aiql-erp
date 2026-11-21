@@ -172,12 +172,12 @@ export function validateSql(sql: string): ValidationResult {
 
   // ── Comment injection ─────────────────────────────────────────────────────
   if (COMMENT_INJECTION_RE.test(sanitised)) {
-    warnings.push("SQL contains comments with suspicious keywords — review before executing");
+    warnings.push("SQL contains comments with suspicious keywords, so review before executing");
   }
 
   // ── Warnings ──────────────────────────────────────────────────────────────
   if (/\bSELECT\s+\*/i.test(sanitised)) {
-    warnings.push("SELECT * is inefficient — consider selecting specific columns");
+    warnings.push("SELECT * is inefficient, so consider selecting specific columns");
   }
   if (/\bORDER\s+BY\b/i.test(sanitised) && !/\bLIMIT\b|\bFETCH\s+FIRST\b|\bTOP\b/i.test(sanitised)) {
     warnings.push("ORDER BY without LIMIT may be slow on large tables");

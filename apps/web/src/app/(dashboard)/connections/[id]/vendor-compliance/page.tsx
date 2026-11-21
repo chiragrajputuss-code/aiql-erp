@@ -144,7 +144,7 @@ function VendorCard({ vendor }: { vendor: VendorRow }) {
                     <td className="py-1.5 font-mono text-slate-600">{p.period}</td>
                     <td className="py-1.5 text-right">{p.invoicesTotal}</td>
                     <td className="py-1.5 text-right text-red-600">{p.invoicesAtRisk}</td>
-                    <td className="py-1.5 text-right font-medium">{p.amountAtRisk > 0 ? formatINR(p.amountAtRisk) : "—"}</td>
+                    <td className="py-1.5 text-right font-medium">{p.amountAtRisk > 0 ? formatINR(p.amountAtRisk) : "-"}</td>
                     <td className="py-1.5 text-right"><RiskRatioBar ratio={r} /></td>
                   </tr>
                 );
@@ -202,7 +202,7 @@ export default function VendorCompliancePage({ params }: { params: { id: string 
             Vendor ITC Scorecard
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Tracks which vendors haven&apos;t filed GSTR-1 — so you know which ITC claims are at risk before the reversal hits.
+            Tracks which vendors haven&apos;t filed GSTR-1, so you know which ITC claims are at risk before the reversal hits.
           </p>
         </div>
         <Button variant="outline" size="sm" className="gap-2" onClick={load} disabled={loading}>

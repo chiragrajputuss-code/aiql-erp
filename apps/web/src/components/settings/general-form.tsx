@@ -31,7 +31,7 @@ export default function GeneralForm({ name, slug, reportBrandName, reportBrandCo
     });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      setBrandError(typeof data.error === "string" ? data.error : "Could not save — check the values and try again.");
+      setBrandError(typeof data.error === "string" ? data.error : "Could not save. Check the values and try again.");
       setBrandStatus("error");
     } else {
       setBrandStatus("saved");
@@ -120,7 +120,7 @@ export default function GeneralForm({ name, slug, reportBrandName, reportBrandCo
       <CardHeader>
         <CardTitle className="text-base">Client report branding</CardTitle>
         <CardDescription>
-          How your firm appears on the Health Check PDF you send to clients — the report is
+          How your firm appears on the Health Check PDF you send to clients. The report is
           issued under your name, with AcctQAI only in the footer.
         </CardDescription>
       </CardHeader>

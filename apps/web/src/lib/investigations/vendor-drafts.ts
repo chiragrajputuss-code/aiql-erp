@@ -53,7 +53,7 @@ function inr(n: number): string {
 function signoff(ctx: DraftContext): string {
   if (ctx.firmName && ctx.clientName) return `Regards,\n${ctx.firmName}\n(for ${ctx.clientName})`;
   if (ctx.firmName)                   return `Regards,\n${ctx.firmName}`;
-  if (ctx.clientName)                 return `Regards,\nAccounts — ${ctx.clientName}`;
+  if (ctx.clientName)                 return `Regards,\nAccounts team\n${ctx.clientName}`;
   return "Regards,\nAccounts team";
 }
 
@@ -92,7 +92,7 @@ function gstr1ReminderDrafts(f: DraftableFinding, ctx: DraftContext): VendorDraf
   return [...byVendor.entries()].map(([vendor, invoices]) => {
     const total = invoices.reduce((s, i) => s + i.amountRs, 0);
     const lines = invoices.map((i) =>
-      `• ${i.invoiceRef ? `Invoice ${i.invoiceRef}` : "Invoice (ref not available)"}${i.amountRs > 0 ? ` — ${inr(i.amountRs)}` : ""}`,
+      `• ${i.invoiceRef ? `Invoice ${i.invoiceRef}` : "Invoice (ref not available)"}${i.amountRs > 0 ? `: ${inr(i.amountRs)}` : ""}`,
     );
     const message =
       `Dear ${vendor || "Supplier"} team,\n\n` +

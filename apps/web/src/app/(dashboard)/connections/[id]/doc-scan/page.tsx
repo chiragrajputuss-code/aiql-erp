@@ -60,9 +60,9 @@ const SEVERITY_META: Record<IssueSeverity, { icon: React.ReactNode; color: strin
 };
 
 const DOC_LABELS: Record<string, string> = {
-  FORM_26Q: "Form 26Q — TDS Return",
-  GSTR_1:   "GSTR-1 — Outward Supplies",
-  GSTR_3B:  "GSTR-3B — Summary Return",
+  FORM_26Q: "Form 26Q: TDS Return",
+  GSTR_1:   "GSTR-1: Outward Supplies",
+  GSTR_3B:  "GSTR-3B: Summary Return",
   ITR:      "Income Tax Return",
 };
 
@@ -180,7 +180,7 @@ export default function DocScanPage({ params }: { params: { id: string } }) {
             <h1 className="text-xl font-semibold text-slate-800">Document Scan</h1>
             {result && (
               <span className="text-sm text-slate-400">
-                — {DOC_LABELS[result.documentType] ?? result.documentType}
+                | {DOC_LABELS[result.documentType] ?? result.documentType}
               </span>
             )}
           </div>

@@ -138,7 +138,7 @@ export function buildPulseEmail(data: PulseEmailData): { subject: string; html: 
                     <p style="margin: 0 0 4px; font-size: 14px; color: #475569;">Hi ${recipientName},</p>
                     <p style="margin: 0; font-size: 14px; color: #64748b;">
                       ${variant === "welcome"
-                        ? "Your GL data is loaded. Here's a snapshot of your books — check back tomorrow for your first full digest."
+                        ? "Your GL data is loaded. Here's a snapshot of your books. Check back tomorrow for your first full digest."
                         : variant === "historical"
                           ? "Here are the open issues flagged in your historical GL data."
                           : itemCount === 0

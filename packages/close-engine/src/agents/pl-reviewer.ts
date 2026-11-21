@@ -404,7 +404,7 @@ export async function startPlReview(input: PlReviewInput): Promise<{
     } else {
       // Below threshold OR budget exhausted → make best inference + flag assumption
       assumptions.push(
-        `Assumed: ${trigger.question} (impact ₹${materialityInr.toLocaleString("en-IN")} — below ask threshold)`
+        `Assumed: ${trigger.question} (impact ₹${materialityInr.toLocaleString("en-IN")}, below ask threshold)`
       );
     }
 

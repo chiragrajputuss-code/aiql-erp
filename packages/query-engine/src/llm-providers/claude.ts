@@ -28,7 +28,7 @@ export class ClaudeProvider implements LLMProvider {
     } catch (err) {
       const e = err as Error & { status?: number };
       if (e.status === 429) throw new Error("Claude rate limit hit");
-      if (e.status === 401) throw new Error("Claude authentication failed — check ANTHROPIC_API_KEY");
+      if (e.status === 401) throw new Error("Claude authentication failed. Check ANTHROPIC_API_KEY");
       throw new Error(`Claude API error: ${e.message}`);
     }
 

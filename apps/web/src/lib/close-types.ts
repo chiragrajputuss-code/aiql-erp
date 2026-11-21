@@ -114,7 +114,7 @@ export const PROFILE_META: Record<CloseProfile, ProfileMeta> = {
   STANDARD: {
     label:       "Standard",
     tagline:     "Recommended for monthly close",
-    description: "Full template — opening balances, all account recons that apply, P&L + BS review, flux, sign-off.",
+    description: "Full template: opening balances, all account recons that apply, P&L + BS review, flux, sign-off.",
     icon:        Building2,
     estTasks:    "8–14 tasks",
     badge:       "Recommended",

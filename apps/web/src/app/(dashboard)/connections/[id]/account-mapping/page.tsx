@@ -156,7 +156,7 @@ export default function AccountMappingPage({
         </button>
         <h1 className="text-xl font-semibold text-slate-900">Account Mapping</h1>
         <p className="text-sm text-slate-500 mt-1">
-          <span className="font-medium text-slate-700">{displayName}</span> — review how each GL account is classified. We auto-detected these from your data.
+          <span className="font-medium text-slate-700">{displayName}</span>: review how each GL account is classified. We auto-detected these from your data.
         </p>
       </div>
 
@@ -166,7 +166,7 @@ export default function AccountMappingPage({
         <div className="text-sm text-blue-800">
           <p className="font-medium">Why does this matter?</p>
           <p className="mt-0.5 text-blue-700">
-            Reconciliations use these mappings to find the right accounts — bank accounts for bank recon, creditors for AP recon, etc. Confirm or correct any wrong classifications, then save. This is a one-time setup per file.
+            Reconciliations use these mappings to find the right accounts: bank accounts for bank recon, creditors for AP recon, etc. Confirm or correct any wrong classifications, then save. This is a one-time setup per file.
           </p>
         </div>
       </div>

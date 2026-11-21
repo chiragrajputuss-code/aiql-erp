@@ -171,7 +171,7 @@ export default function TokenisationPreviewPage() {
               <CardHeader className="bg-red-50 py-3 px-4 border-b border-red-100">
                 <CardTitle className="text-sm font-semibold text-red-800 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-red-500" />
-                  Before — sensitive data visible
+                  Before: sensitive data visible
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4">
@@ -186,7 +186,7 @@ export default function TokenisationPreviewPage() {
               <CardHeader className="bg-green-50 py-3 px-4 border-b border-green-100">
                 <CardTitle className="text-sm font-semibold text-green-800 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-green-500" />
-                  After — safe to send to AI ✓
+                  After: safe to send to AI ✓
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4">

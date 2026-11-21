@@ -440,7 +440,7 @@ function AssistantMessage({
         {canFeedback && !msg.error && (
           <div className="flex items-center gap-1 mt-1 ml-1">
             {msg.feedback === "thumbs_down" && (
-              <p className="text-xs text-muted-foreground">Got it — we won&apos;t suggest this pattern again.</p>
+              <p className="text-xs text-muted-foreground">Got it. We won&apos;t suggest this pattern again.</p>
             )}
             {!msg.feedback && (
               <>
@@ -500,7 +500,7 @@ export function GlChat({ connectionId, connectionName: _cn, uploadedAt }: GlChat
   const freshnessBadge =
     daysOld > 60 ? (
       <span className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">
-        GL data is {daysOld} days old — consider updating
+        GL data is {daysOld} days old. Consider updating
       </span>
     ) : daysOld > 14 ? (
       <span className="text-xs text-muted-foreground">Updated {daysOld} days ago</span>
@@ -639,7 +639,7 @@ export function GlChat({ connectionId, connectionName: _cn, uploadedAt }: GlChat
               </p>
               {glContext?.minDate && glContext?.maxDate && (
                 <p className="text-xs text-slate-400">
-                  GL period: {glContext.minDate} — {glContext.maxDate}
+                  GL period: {glContext.minDate} to {glContext.maxDate}
                 </p>
               )}
             </div>

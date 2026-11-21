@@ -50,7 +50,7 @@ function formatDate(iso: string) {
 }
 
 function formatINR(n: number | null) {
-  if (n === null) return "—";
+  if (n === null) return "-";
   const abs = Math.abs(n);
   const sign = n < 0 ? "−" : "";
   if (abs >= 10_000_000) return `${sign}₹${(abs / 10_000_000).toFixed(1)}Cr`;
@@ -215,7 +215,7 @@ export default function CFODashboardPage({ params }: { params: { periodId: strin
         <InfoCard
           icon={<TrendingUp className="h-4 w-4" />}
           label="Estimated completion"
-          value={eta ? formatDate(eta.toISOString()) : period.completionPct >= 100 ? "Complete" : "—"}
+          value={eta ? formatDate(eta.toISOString()) : period.completionPct >= 100 ? "Complete" : "-"}
           sub={eta && target ? (onTrack ? "On track" : "Behind schedule") : undefined}
           subTone={eta && target ? (onTrack ? "emerald" : "red") : "slate"}
         />
@@ -240,7 +240,7 @@ export default function CFODashboardPage({ params }: { params: { periodId: strin
                   <XCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <p className="text-slate-900 font-medium">{t.sortOrder}. {t.title}</p>
-                    <p className="text-xs text-red-600">Failed — needs attention</p>
+                    <p className="text-xs text-red-600">Failed: needs attention</p>
                   </div>
                 </div>
               ))}

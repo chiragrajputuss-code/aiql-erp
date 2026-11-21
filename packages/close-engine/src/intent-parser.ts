@@ -98,7 +98,7 @@ const EMPTY_INTENT: CloseIntent = {
   oneOffEvents:  [],
   ambiguities:   [],
   confidence:    0,
-  rationale:     "No specific intent provided — using standard close template.",
+  rationale:     "No specific intent provided. Using standard close template.",
   source:        "empty",
 };
 

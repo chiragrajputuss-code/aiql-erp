@@ -145,7 +145,7 @@ async function checkTrialBalance(
     description:
       `Total debits (₹${toNum(r.total_dr).toLocaleString("en-IN", { maximumFractionDigits: 0 })}) ` +
       `do not equal total credits (₹${toNum(r.total_cr).toLocaleString("en-IN", { maximumFractionDigits: 0 })}) ` +
-      `for this period — the books are out of balance by ₹${imbalance.toLocaleString("en-IN", { maximumFractionDigits: 0 })}. ` +
+      `for this period. The books are out of balance by ₹${imbalance.toLocaleString("en-IN", { maximumFractionDigits: 0 })}. ` +
       `This usually means the GL export is incomplete (missing some voucher types or date range) ` +
       `or the file was modified after export. ` +
       `No reconciliation or report can be signed off until this gap is resolved.`,
@@ -436,7 +436,7 @@ async function checkSignAnomalies(
     try {
       const rows = await runSql<{ account_name: string; balance: number }>(sql, colMap, presentColumns);
       for (const r of rows) {
-        issues.push({ ...r, expected: "credit balance", note: "Payable with debit balance — likely advance to vendor or misclassification" });
+        issues.push({ ...r, expected: "credit balance", note: "Payable with debit balance: likely advance to vendor or misclassification" });
         totalExposure += toNum(r.balance);
       }
     } catch { /* ignore */ }
@@ -459,7 +459,7 @@ async function checkSignAnomalies(
     try {
       const rows = await runSql<{ account_name: string; balance: number }>(sql, colMap, presentColumns);
       for (const r of rows) {
-        issues.push({ ...r, expected: "debit balance", note: "Receivable with credit balance — likely advance from customer or misclassification" });
+        issues.push({ ...r, expected: "debit balance", note: "Receivable with credit balance: likely advance from customer or misclassification" });
         totalExposure += toNum(r.balance);
       }
     } catch { /* ignore */ }
@@ -554,7 +554,7 @@ async function checkPeriodCompleteness(
       activeWeekdays: activeWeekdayDates.length,
       totalWeekdays,
       coveragePct: Math.round(coverageRatio * 100),
-      note: "Less than 40% of weekdays have activity — likely partial upload",
+      note: "Less than 40% of weekdays have activity: likely partial upload",
     });
   }
 
@@ -570,7 +570,7 @@ async function checkPeriodCompleteness(
       type: "missing_voucher_types",
       missingTypes: missing,
       foundTypes: Array.from(vtypeNames).slice(0, 10),
-      note: `Period is missing ${missing.length} of 4 standard voucher types — likely partial upload`,
+      note: `Period is missing ${missing.length} of 4 standard voucher types: likely partial upload`,
     });
   }
 
@@ -583,7 +583,7 @@ async function checkPeriodCompleteness(
       type: "very_light_activity",
       totalEntries,
       avgPerWeekday: Math.round(avgPerWeekday * 10) / 10,
-      note: "Less than 2 entries per weekday on average — partial upload or very small business",
+      note: "Less than 2 entries per weekday on average: partial upload or very small business",
     });
   }
 
@@ -603,7 +603,7 @@ async function checkPeriodCompleteness(
           dataEnd:   isoDate(maxD),
           periodStart: isoDate(start),
           periodEnd:   isoDate(end),
-          note: "Uploaded file spans well beyond the selected period — verify period selection",
+          note: "Uploaded file spans well beyond the selected period. Verify period selection",
         });
       }
     }
@@ -776,8 +776,8 @@ async function checkDebtorsAging(
       `(total ₹${totalOutstanding.toLocaleString("en-IN", { maximumFractionDigits: 0 })}) ` +
       `with no credit entry (payment received) in the last 60+ days. ` +
       (over90.length > 0
-        ? `${over90.length} of these ${over90.length > 1 ? "are" : "is"} overdue >90 days — ` +
-          `consider provisioning for bad debt per AS-9 / Ind AS 109.`
+        ? `${over90.length} of these ${over90.length > 1 ? "are" : "is"} overdue >90 days. ` +
+          `Consider provisioning for bad debt per AS-9 / Ind AS 109.`
         : `Follow up on collection immediately to avoid bad debts.`),
     affectedRows:   stale.length,
     exposure:       totalOutstanding,

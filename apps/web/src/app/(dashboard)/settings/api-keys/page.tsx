@@ -70,7 +70,7 @@ export default function ApiKeysPage() {
         <div>
           <p className="text-sm font-semibold text-indigo-900">Bring-your-own LLM keys</p>
           <p className="text-xs text-indigo-800 leading-relaxed mt-1">
-            Add your existing OpenAI, Anthropic, Groq, or Azure OpenAI key. We store it AES-256-GCM encrypted and use it ONLY when you make proxied calls. Customer data is tokenised before it reaches the provider — they never see real vendor / customer / employee names or amounts.
+            Add your existing OpenAI, Anthropic, Groq, or Azure OpenAI key. We store it AES-256-GCM encrypted and use it ONLY when you make proxied calls. Customer data is tokenised before it reaches the provider. They never see real vendor / customer / employee names or amounts.
           </p>
         </div>
       </div>

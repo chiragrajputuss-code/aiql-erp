@@ -115,8 +115,8 @@ function buildFinding(
     category: "risk",
     severity: confirmed ? "critical" : "warning",
     title:    confirmed
-      ? `${clusters.length} likely duplicate payment${clusters.length > 1 ? "s" : ""} — ${rupees(dupAmount)} paid twice`
-      : `${clusters.length} possible duplicate payment${clusters.length > 1 ? "s" : ""} — ${rupees(dupAmount)} to review`,
+      ? `${clusters.length} likely duplicate payment${clusters.length > 1 ? "s" : ""}: ${rupees(dupAmount)} paid twice`
+      : `${clusters.length} possible duplicate payment${clusters.length > 1 ? "s" : ""}: ${rupees(dupAmount)} to review`,
     impactRs: dupAmount,
     businessQuestion: BUSINESS_QUESTION,
     evidence: clusters.map(evidenceFor),
@@ -135,8 +135,8 @@ function buildFinding(
       "Add a duplicate-invoice-reference check to your payment approval to prevent recurrence.",
     ],
     conclusion: confirmed
-      ? `${clusters.length} payment cluster${clusters.length > 1 ? "s" : ""} show the same vendor and amount paid more than once against the same reference — ${rupees(dupAmount)} appears to have gone out twice.`
-      : `${clusters.length} cluster${clusters.length > 1 ? "s" : ""} of same-vendor, same-amount payments occurred close together with no shared reference — worth confirming they aren't accidental duplicates (${rupees(dupAmount)}).`,
+      ? `${clusters.length} payment cluster${clusters.length > 1 ? "s" : ""} show the same vendor and amount paid more than once against the same reference. ${rupees(dupAmount)} appears to have gone out twice.`
+      : `${clusters.length} cluster${clusters.length > 1 ? "s" : ""} of same-vendor, same-amount payments occurred close together with no shared reference. It is worth confirming they aren't accidental duplicates (${rupees(dupAmount)}).`,
     resolvesWhen: "Each flagged duplicate is reversed/recovered, or confirmed as a legitimate separate payment.",
     status:       "open",
   };

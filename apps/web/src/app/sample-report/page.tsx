@@ -89,7 +89,7 @@ function SourcesPanel({ onRun }: { onRun: () => void }) {
           <CheckCircle2 className="h-3.5 w-3.5" /> 2 sources connected &amp; auto-detected
         </span>
         <h2 className="text-xl font-bold text-slate-900 mt-3">Ready to investigate {SAMPLE_REPORT.company}</h2>
-        <p className="text-sm text-muted-foreground mt-1">AcctQAI recognised these documents automatically — no mapping, no setup.</p>
+        <p className="text-sm text-muted-foreground mt-1">AcctQAI recognised these documents automatically. No mapping, no setup.</p>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
@@ -126,7 +126,7 @@ function SourcesPanel({ onRun }: { onRun: () => void }) {
       <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 px-4 py-2.5">
         <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
         <span className="text-xs text-emerald-800">
-          Vendor names, references and amounts are <b>encrypted &amp; masked</b> before analysis — never exposed to any AI model.
+          Vendor names, references and amounts are <b>encrypted &amp; masked</b> before analysis. They are never exposed to any AI model.
         </span>
       </div>
 
@@ -396,7 +396,7 @@ function ReportPanel({ onReplay }: { onReplay: () => void }) {
         <ShieldCheck className="h-8 w-8 mx-auto mb-3 text-white/90" />
         <h2 className="text-xl font-bold">That ran in seconds. On your books, it runs every month.</h2>
         <p className="text-white/80 text-sm mt-2 max-w-xl mx-auto">
-          Upload your ledger and GST data — AcctQAI tells you what deserves attention, with the evidence and the action, before month-end.
+          Upload your ledger and GST data. AcctQAI tells you what deserves attention, with the evidence and the action, before month-end.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5">
           <Link href="/signup" className="inline-flex items-center justify-center gap-2 bg-white text-[#1B3A5C] px-6 py-3 rounded-xl font-bold hover:bg-slate-100">
@@ -425,10 +425,10 @@ function RoadmapPanel() {
       <div className="flex items-start gap-2.5">
         <Hammer className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-semibold text-slate-700">Not in the report above — these are still being built</p>
+          <p className="text-sm font-semibold text-slate-700">Not in the report above: these are still being built</p>
           <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
             AcctQAI investigates GST/ITC and duplicate payments today, and that&apos;s what the sample
-            shows. These are next on the roadmap — you&apos;ll get them as they ship, at no extra cost.
+            shows. These are next on the roadmap. You&apos;ll get them as they ship, at no extra cost.
           </p>
         </div>
       </div>

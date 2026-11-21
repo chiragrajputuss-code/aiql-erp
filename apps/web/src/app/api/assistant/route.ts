@@ -43,7 +43,7 @@ const FOLLOWUP_REPLY =
 const OWN_BOOKS_PATTERN =
   /(check|run|look at|review|analy[sz]e|scan)\b.{0,25}\b(my|our|this|client'?s?)\b.{0,20}\b(ledger|books|gl|data|file|ledgers)/i;
 const OWN_BOOKS_NOTE =
-  "I can't check your books from here. Sign up free and upload one file — it takes about two minutes.";
+  "I can't check your books from here. Sign up free and upload one file. It takes about two minutes.";
 const OWN_BOOKS_CTA = { label: "Start free", href: "/signup" };
 
 function getClientIp(req: NextRequest): string {

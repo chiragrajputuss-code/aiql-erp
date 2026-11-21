@@ -11,7 +11,7 @@
 // operates over their combined findings unchanged — cross-investigation for free.
 
 import type { Finding } from "./types";
-import type { LlmFn } from "./llm-summary";
+import { cleanModelText, type LlmFn } from "./llm-summary";
 
 export type ObservationKind = "correlation" | "opportunity" | "concentration";
 
@@ -61,7 +61,7 @@ export function computeProactiveObservation(findings: Finding[]): ProactiveObser
     return {
       kind:         "correlation",
       title:        `${topParty.party} appears in ${topParty.fs.length} separate findings`,
-      detail:       `The same party shows up across ${topParty.fs.length} issues${impact > 0 ? ` totalling ${rupees(impact)}` : ""} — worth handling together rather than one at a time.`,
+      detail:       `The same party shows up across ${topParty.fs.length} issues${impact > 0 ? ` totalling ${rupees(impact)}` : ""}. It is worth handling them together rather than one at a time.`,
       impactRs:     impact > 0 ? impact : null,
       relatedCodes: topParty.fs.map((f) => f.code),
       basis:        `Party "${topParty.party}" matched in ${topParty.fs.length} findings' evidence references.`,
@@ -105,7 +105,7 @@ export function computeProactiveObservation(findings: Finding[]): ProactiveObser
       return {
         kind:         "concentration",
         title:        `${lead.party} drives most of your risk this period`,
-        detail:       `${rupees(lead.amt)} of the ${rupees(totalAtRisk)} at risk traces to a single party — resolving it clears the majority of the exposure.`,
+        detail:       `${rupees(lead.amt)} of the ${rupees(totalAtRisk)} at risk traces to a single party. Resolving it clears the majority of the exposure.`,
         impactRs:     lead.amt,
         relatedCodes: lead.codes,
         basis:        `Party "${lead.party}" = ${Math.round((lead.amt / totalAtRisk) * 100)}% of at-risk ₹.`,
@@ -128,6 +128,7 @@ const SYSTEM_PROMPT = [
   "- Use ONLY the facts and numbers in the observation. Never invent or change any figure.",
   "- Sound like an experienced colleague flagging it, not a report. No greetings, no fluff.",
   "- Amounts are Indian Rupees; keep ₹ figures exactly as given.",
+  "- Never use em dashes or semicolons.",
 ].join("\n");
 
 function deterministicNarration(obs: ProactiveObservation): string {
@@ -144,7 +145,7 @@ export async function narrateObservation(
   try {
     const out = await llmFn(SYSTEM_PROMPT, JSON.stringify({ title: obs.title, detail: obs.detail, impactRs: obs.impactRs }));
     const trimmed = out?.trim();
-    return { ...obs, narrated: trimmed && trimmed.length > 0 ? trimmed : fallback };
+    return { ...obs, narrated: trimmed && trimmed.length > 0 ? cleanModelText(trimmed) : fallback };
   } catch {
     return { ...obs, narrated: fallback };
   }

@@ -360,7 +360,7 @@ function issueTaskTitle(issue: Issue): string {
     unclassified_accounts:    `Classify ${issue.affectedRows} unmapped account${issue.affectedRows > 1 ? "s" : ""}`,
     gst_mismatch:             `Fix ${issue.affectedRows} voucher${issue.affectedRows > 1 ? "s" : ""} with CGST ≠ SGST`,
     sign_anomalies:           `Investigate ${issue.affectedRows} account${issue.affectedRows > 1 ? "s" : ""} with unusual sign`,
-    period_completeness:      `Verify period coverage — uploaded data may be incomplete`,
+    period_completeness:      `Verify period coverage, as uploaded data may be incomplete`,
   };
   return titles[issue.code] ?? `Resolve: ${issue.title}`;
 }
@@ -487,7 +487,7 @@ export async function generateAdaptiveTemplate(
     });
     reasoning.push(
       `Anomaly (${issue.severity}): ${issueTaskTitle(issue)}` +
-      (issue.exposure ? ` — ₹${issue.exposure.toLocaleString("en-IN", { maximumFractionDigits: 0 })} exposure` : "")
+      (issue.exposure ? ` (₹${issue.exposure.toLocaleString("en-IN", { maximumFractionDigits: 0 })} exposure)` : "")
     );
   }
 
@@ -515,9 +515,9 @@ export async function generateAdaptiveTemplate(
     });
     reasoning.push(`Account-driven: Bank recon (${accounts.bank.length} bank/cash account(s))`);
   } else if (accounts.bank.length === 0) {
-    reasoning.push("Skipped: Bank recon — no bank/cash accounts found");
+    reasoning.push("Skipped: Bank recon (no bank/cash accounts found)");
   } else if (isExcluded("bank-recon")) {
-    reasoning.push("Skipped: Bank recon — excluded by user intent");
+    reasoning.push("Skipped: Bank recon (excluded by user intent)");
   }
 
   if (flags.includeAccountRecons) {
@@ -534,9 +534,9 @@ export async function generateAdaptiveTemplate(
       });
       reasoning.push(`Account-driven: AP recon (${accounts.payable.length} payable account(s))`);
     } else if (accounts.payable.length === 0) {
-      reasoning.push("Skipped: AP recon — no payable accounts found");
+      reasoning.push("Skipped: AP recon (no payable accounts found)");
     } else if (isExcluded("ap-recon")) {
-      reasoning.push("Skipped: AP recon — excluded by user intent");
+      reasoning.push("Skipped: AP recon (excluded by user intent)");
     }
 
     if (accounts.receivable.length > 0 && !isExcluded("ar-recon")) {
@@ -552,9 +552,9 @@ export async function generateAdaptiveTemplate(
       });
       reasoning.push(`Account-driven: AR recon (${accounts.receivable.length} receivable account(s))`);
     } else if (accounts.receivable.length === 0) {
-      reasoning.push("Skipped: AR recon — no receivable accounts found");
+      reasoning.push("Skipped: AR recon (no receivable accounts found)");
     } else if (isExcluded("ar-recon")) {
-      reasoning.push("Skipped: AR recon — excluded by user intent");
+      reasoning.push("Skipped: AR recon (excluded by user intent)");
     }
 
     if (accounts.tax.length > 0 && !isExcluded("gst-recon")) {
@@ -571,9 +571,9 @@ export async function generateAdaptiveTemplate(
       });
       reasoning.push(`Account-driven: GST recon (${accounts.tax.length} tax account(s))`);
     } else if (accounts.tax.length === 0) {
-      reasoning.push("Skipped: GST recon — no GST/tax accounts found");
+      reasoning.push("Skipped: GST recon (no GST/tax accounts found)");
     } else if (isExcluded("gst-recon")) {
-      reasoning.push("Skipped: GST recon — excluded by user intent");
+      reasoning.push("Skipped: GST recon (excluded by user intent)");
     }
 
     if (accounts.inventory.length > 0 && !isExcluded("inventory-recon")) {
@@ -589,9 +589,9 @@ export async function generateAdaptiveTemplate(
       });
       reasoning.push(`Account-driven: Inventory recon (${accounts.inventory.length} inventory account(s))`);
     } else if (accounts.inventory.length === 0) {
-      reasoning.push("Skipped: Inventory recon — no inventory accounts found");
+      reasoning.push("Skipped: Inventory recon (no inventory accounts found)");
     } else if (isExcluded("inventory-recon")) {
-      reasoning.push("Skipped: Inventory recon — excluded by user intent");
+      reasoning.push("Skipped: Inventory recon (excluded by user intent)");
     }
   }
 
@@ -630,7 +630,7 @@ export async function generateAdaptiveTemplate(
       tasks.push({
         key,
         title:         `Deep-dive: ${party}`,
-        description:   `Review all transactions involving "${party}" — purchases, payments, receipts, and journals. Verify ITC, outstanding balances, and posting correctness.`,
+        description:   `Review all transactions involving "${party}": purchases, payments, receipts, and journals. Verify ITC, outstanding balances, and posting correctness.`,
         category:      "REVIEW",
         autoComplete:  false,
         dependsOnKeys: ["opening-balance"],
@@ -745,7 +745,7 @@ export async function generateAdaptiveTemplate(
       sortOrder:     order++,
     });
   } else if (isExcluded("flux-analysis")) {
-    reasoning.push("Skipped: Flux analysis — excluded by user intent");
+    reasoning.push("Skipped: Flux analysis (excluded by user intent)");
   }
 
   // ── Sign-off ────────────────────────────────────────────────────────────

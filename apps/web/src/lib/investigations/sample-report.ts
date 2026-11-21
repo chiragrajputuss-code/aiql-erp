@@ -138,11 +138,11 @@ const FINDINGS: SampleFinding[] = [
     investigation: "GST Vendor ITC Risk",
     category: "compliance",
     severity: "critical",
-    title: "3 purchase invoices not in GSTR-2B — ₹1,24,020 of ITC at risk",
+    title: "3 purchase invoices not in GSTR-2B: ₹1,24,020 of ITC at risk",
     impactRs: 124020,
     businessQuestion: "Which vendors are putting my Input Tax Credit at risk?",
     conclusion:
-      "Three vendors with invoices booked in your GL for May 2026 do not appear in GSTR-2B, and none of them has a history of filing late — so this is a genuine gap, not a timing lag. ₹1,24,020 of ITC you've assumed is at risk of being blocked or reversed with interest.",
+      "Three vendors with invoices booked in your GL for May 2026 do not appear in GSTR-2B, and none of them has a history of filing late. So this is a genuine gap, not a timing lag. ₹1,24,020 of ITC you've assumed is at risk of being blocked or reversed with interest.",
     evidence: [{
       description: "GL purchase invoices with no matching GSTR-2B entry",
       columns: ["Vendor", "Invoice", "Date", "Taxable ₹", "ITC at risk ₹"],
@@ -159,7 +159,7 @@ const FINDINGS: SampleFinding[] = [
       action: "Hold pending payments to Agarwal Stationery, Sindhwani Rubber and Bright Tools until their invoices appear in GSTR-2B. Send each a filing-reminder today.",
       owner: "Finance Manager",
       priority: "today",
-      expectedBenefit: "Protect ₹1,24,020 of ITC from reversal — and use payment as leverage to get them to file.",
+      expectedBenefit: "Protect ₹1,24,020 of ITC from reversal, and use payment as leverage to get them to file.",
       deadline: "Before GSTR-3B filing on the 20th",
     },
     verificationSteps: [
@@ -179,7 +179,7 @@ const FINDINGS: SampleFinding[] = [
     impactRs: 68000,
     businessQuestion: "Have we paid any invoice more than once?",
     conclusion:
-      "Invoice INV-MSI-2026-041 from Mehta Steel Industries appears to have been paid twice — once on 07-May and again on 22-May — for the same ₹68,000. The second payment has no corresponding new invoice.",
+      "Invoice INV-MSI-2026-041 from Mehta Steel Industries appears to have been paid twice for the same ₹68,000 (once on 07-May and again on 22-May). The second payment has no corresponding new invoice.",
     evidence: [{
       description: "Two payment vouchers referencing the same supplier invoice",
       columns: ["Date", "Voucher", "Vendor", "Invoice Ref", "Amount ₹"],
@@ -211,7 +211,7 @@ const FINDINGS: SampleFinding[] = [
     investigation: "GST Vendor ITC Risk",
     category: "compliance",
     severity: "warning",
-    title: "1 booked invoice marked ITC-ineligible in GSTR-2B — ₹8,640 wrongly claimed",
+    title: "1 booked invoice marked ITC-ineligible in GSTR-2B: ₹8,640 wrongly claimed",
     impactRs: 8640,
     businessQuestion: "Am I claiming credit the law doesn't allow?",
     conclusion:
@@ -220,7 +220,7 @@ const FINDINGS: SampleFinding[] = [
       description: "GL invoices where GSTR-2B marks the credit ineligible",
       columns: ["Vendor", "Invoice", "Taxable ₹", "ITC claimed ₹", "2B eligibility"],
       rows: [
-        ["Sai Motors & Service", "SM-2026-0338", 48000, 8640, "Ineligible — 17(5)"],
+        ["Sai Motors & Service", "SM-2026-0338", 48000, 8640, "Ineligible u/s 17(5)"],
       ],
       amountRs: 8640,
       confidence: 1,
@@ -246,7 +246,7 @@ const FINDINGS: SampleFinding[] = [
     investigation: "GST Vendor ITC Risk",
     category: "opportunity",
     severity: "opportunity",
-    title: "₹25,000 invoice sitting in GSTR-2B but not booked — ₹4,500 ITC unclaimed",
+    title: "₹25,000 invoice sitting in GSTR-2B but not booked: ₹4,500 ITC unclaimed",
     impactRs: 4500,
     businessQuestion: "Am I claiming all the ITC I'm entitled to?",
     conclusion:
@@ -281,11 +281,11 @@ const FINDINGS: SampleFinding[] = [
     investigation: "GST Vendor ITC Risk",
     category: "operations",
     severity: "info",
-    title: "1 invoice not yet in GSTR-2B — expected next period, not at risk",
+    title: "1 invoice not yet in GSTR-2B: expected next period, not at risk",
     impactRs: 19800,
     businessQuestion: "Which missing invoices actually need chasing?",
     conclusion:
-      "Speedway Logistics is missing from May's GSTR-2B, but they've filed GSTR-1 late in 5 of the last 6 months and the invoice has always shown up in the following period. This ₹19,800 of ITC is delayed, not lost — no chase needed, and it should not be rejected in IMS.",
+      "Speedway Logistics is missing from May's GSTR-2B, but they've filed GSTR-1 late in 5 of the last 6 months and the invoice has always shown up in the following period. This ₹19,800 of ITC is delayed, not lost. No chase needed, and it should not be rejected in IMS.",
     evidence: [{
       description: "Missing invoice from a vendor with a consistent late-filing pattern",
       columns: ["Vendor", "Invoice", "Taxable ₹", "ITC pending ₹", "Filing pattern (6 mo)"],
@@ -320,7 +320,7 @@ const FINDINGS: SampleFinding[] = [
     impactRs: 0,
     businessQuestion: "Is my ledger clean enough to reconcile reliably?",
     conclusion:
-      "Two suppliers are spelled differently in your ledger than in GSTR-2B. The GSTINs match, so nothing is at risk this month — but every future reconciliation has to work around it, and a name-only match would miss these.",
+      "Two suppliers are spelled differently in your ledger than in GSTR-2B. The GSTINs match, so nothing is at risk this month. But every future reconciliation has to work around it, and a name-only match would miss these.",
     evidence: [{
       description: "Same GSTIN, different supplier name",
       columns: ["GSTIN", "Name in GL", "Name in GSTR-2B"],

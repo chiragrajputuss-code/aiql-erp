@@ -197,7 +197,7 @@ export default function ReconcilePage({ params }: { params: { id: string } }) {
             <h1 className="text-xl font-semibold text-slate-800">Reconciliation</h1>
             {result && (
               <span className="text-sm text-slate-400">
-                — {RECON_LABELS[result.type] ?? result.type}
+                | {RECON_LABELS[result.type] ?? result.type}
               </span>
             )}
           </div>

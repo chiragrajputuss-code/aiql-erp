@@ -67,7 +67,7 @@ export function generateComplianceAlerts(
         severity:  overdue ? "critical" : "review",
         title:     overdue
           ? `TDS deposit overdue (was due ${fmt(tdueDue)})`
-          : `TDS deposit due ${fmt(tdueDue)} — ${daysBefore(tdueDue, today)} day${daysBefore(tdueDue, today) !== 1 ? "s" : ""} left`,
+          : `TDS deposit due ${fmt(tdueDue)} (${daysBefore(tdueDue, today)} day${daysBefore(tdueDue, today) !== 1 ? "s" : ""} left)`,
         detail:    "TDS deducted during the previous month must be deposited by the 7th.",
         actionUrl: `/connections/${ctx.connectionId}/chat?q=Show+vendor+payments+last+month+with+TDS`,
       });

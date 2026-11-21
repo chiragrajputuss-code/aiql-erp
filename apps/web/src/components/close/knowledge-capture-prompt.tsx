@@ -175,7 +175,7 @@ export function KnowledgeCapturePrompt(props: KnowledgeCapturePromptProps) {
         <div className="flex-1 min-w-0">
           <p className="text-[11px] font-medium text-slate-800">{question}</p>
           <p className="text-[10px] text-slate-500 mt-0.5">
-            Your answer is saved to this org&apos;s knowledge base — future closes can auto-resolve the same pattern.
+            Your answer is saved to this org&apos;s knowledge base. Future closes can auto-resolve the same pattern.
           </p>
         </div>
         {showEdit && (
@@ -193,7 +193,7 @@ export function KnowledgeCapturePrompt(props: KnowledgeCapturePromptProps) {
       <div className="flex flex-wrap gap-1.5">
         <VerdictButton
           icon={<ThumbsUp className="h-3 w-3" />}
-          label="Yes — normal"
+          label="Yes, normal"
           tone="emerald"
           loading={submitting}
           onClick={() => record("NORMAL")}
@@ -237,7 +237,7 @@ export function KnowledgeCapturePrompt(props: KnowledgeCapturePromptProps) {
           <textarea
             value={annotation}
             onChange={(e) => setAnnotation(e.target.value)}
-            placeholder="Optional context — e.g. 'Annual bonus, paid every March'"
+            placeholder="Optional context (e.g. 'Annual bonus, paid every March')"
             rows={2}
             maxLength={1000}
             className="w-full text-[11px] rounded border border-slate-200 px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-300"

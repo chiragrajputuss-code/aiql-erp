@@ -37,7 +37,20 @@ const SYSTEM_PROMPT = [
   "- Do not add findings that are not in the digest.",
   "- Lead with what needs attention. Be concise and specific. No greetings, no fluff.",
   "- Amounts are in Indian Rupees; keep the ₹ figures exactly as given.",
+  "- Never use em dashes or semicolons. Write short separate sentences instead.",
 ].join("\n");
+
+// House style for everything a customer reads: no em dashes. Models still slip
+// them in despite the prompt, so model text is cleaned before it is shown.
+// "A — B" becomes "A. B" when B starts a new clause, otherwise "A, B".
+export function cleanModelText(text: string): string {
+  return text
+    .replace(/\s*—\s*(?=[A-Z])/g, ". ")
+    .replace(/\s*—\s*/g, ", ")
+    .replace(/\.\s*\./g, ".")
+    .replace(/,\s*([.,])/g, "$1")
+    .trim();
+}
 
 export function buildDeterministicSummary(d: SummaryDigest): string {
   if (d.criticalCount === 0 && d.warningCount === 0 && d.opportunityCount === 0) {
@@ -62,7 +75,7 @@ export async function buildExecutiveSummary(
   try {
     const out = await llmFn(SYSTEM_PROMPT, JSON.stringify(digest));
     const trimmed = out?.trim();
-    return trimmed && trimmed.length > 0 ? trimmed : fallback;
+    return trimmed && trimmed.length > 0 ? cleanModelText(trimmed) : fallback;
   } catch {
     return fallback;
   }

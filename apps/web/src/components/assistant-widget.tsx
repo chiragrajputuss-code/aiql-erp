@@ -45,7 +45,7 @@ async function askAssistant(question: string): Promise<AssistantResponse> {
     body:    JSON.stringify({ question }),
   });
   if (res.status === 429) {
-    return { matched: false, answer: "Too many questions in a short time — please try again in a bit." };
+    return { matched: false, answer: "Too many questions in a short time. Please try again in a bit." };
   }
   if (!res.ok) {
     return { matched: false, answer: "Something went wrong. Please try again, or reach us at /contact." };

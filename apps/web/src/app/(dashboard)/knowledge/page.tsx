@@ -63,10 +63,10 @@ export default function KnowledgePage() {
         const data = await res.json() as { embedded: number; failed: number; hasMore: boolean };
         setBackfillResult(
           data.embedded > 0
-            ? `Embedded ${data.embedded} row(s)${data.hasMore ? " — more pending, run again" : ""}.${data.failed > 0 ? ` ${data.failed} failed (Ollama unreachable?).` : ""}`
+            ? `Embedded ${data.embedded} row(s)${data.hasMore ? ". More pending, run again" : ""}.${data.failed > 0 ? ` ${data.failed} failed (Ollama unreachable?).` : ""}`
             : data.failed > 0
               ? `${data.failed} failed. Check Ollama is running on the configured URL.`
-              : "Nothing to embed — all rows up to date."
+              : "Nothing to embed. All rows up to date."
         );
         load();
       } else {
@@ -106,7 +106,7 @@ export default function KnowledgePage() {
           <div className="flex-1">
             <h1 className="text-xl font-semibold text-slate-900">Your knowledge base</h1>
             <p className="text-sm text-slate-700 mt-1 leading-relaxed">
-              Every &quot;Is this normal?&quot; answer becomes permanent context. The longer you use AIQL, the more LLM calls get answered from your own confirmed knowledge — not from fresh inference.
+              Every &quot;Is this normal?&quot; answer becomes permanent context. The longer you use AIQL, the more LLM calls get answered from your own confirmed knowledge, not from fresh inference.
             </p>
           </div>
           <Button size="sm" variant="ghost" onClick={load} disabled={loading}>
@@ -136,7 +136,7 @@ export default function KnowledgePage() {
           value={`${hitPct}%`}
           sub={
             stats.proxy.last30d.total === 0
-              ? "No proxied calls yet — start using the LLM proxy to track this"
+              ? "No proxied calls yet. Start using the LLM proxy to track this"
               : `${stats.proxy.last30d.withKnowledge} of ${stats.proxy.last30d.total} calls used your knowledge`
           }
         />
@@ -147,7 +147,7 @@ export default function KnowledgePage() {
           value={`${embedPct}%`}
           sub={
             stats.rowsTotal === 0
-              ? "—"
+              ? "-"
               : `${stats.rowsWithEmbedding} of ${stats.rowsTotal} rows embedded`
           }
         />
@@ -162,7 +162,7 @@ export default function KnowledgePage() {
           <div className="flex-1">
             <p className="text-sm font-semibold text-slate-900">Vector embeddings</p>
             <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-              When a knowledge row is embedded, future questions match it semantically — even when the wording differs. Embeddings are computed locally via Ollama (<code className="text-[11px] bg-slate-100 px-1 rounded">nomic-embed-text</code>); your data never leaves the box.
+              When a knowledge row is embedded, future questions match it semantically even when the wording differs. Embeddings are computed locally via Ollama (<code className="text-[11px] bg-slate-100 px-1 rounded">nomic-embed-text</code>); your data never leaves the box.
             </p>
             {embedPct < 100 && stats.rowsTotal > 0 && (
               <div role="alert" className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900 flex items-start gap-1.5">
@@ -220,7 +220,7 @@ export default function KnowledgePage() {
           <ZapOff className="h-10 w-10 text-slate-300 mx-auto mb-3" />
           <p className="text-sm font-medium text-slate-700">No knowledge captured yet</p>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
-            Open any active close period. When the system flags an anomaly, you&apos;ll see &quot;Is this normal?&quot; — your answer becomes the first knowledge entry.
+            Open any active close period. When the system flags an anomaly, you&apos;ll see &quot;Is this normal?&quot; Your answer becomes the first knowledge entry.
           </p>
         </div>
       )}
@@ -234,7 +234,7 @@ export default function KnowledgePage() {
               {stats.proxy.last30d.withKnowledge} LLM call{stats.proxy.last30d.withKnowledge !== 1 ? "s" : ""} answered with your own knowledge in the last 30 days.
             </p>
             <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-              Each one means the model started with your CA&apos;s prior context — not a blank slate. This number compounds. As your knowledge base grows, the percentage rises.
+              Each one means the model started with your CA&apos;s prior context, not a blank slate. This number compounds. As your knowledge base grows, the percentage rises.
             </p>
           </div>
         </div>

@@ -37,7 +37,7 @@ const INVESTIGATIONS_TOUR: Tour = {
     {
       target: "client-switcher",
       title:  "Pick the client book",
-      body:   "Every file you upload becomes its own client book. If you handle several clients, switch between them here — findings, history and the PDF export all follow this selection.",
+      body:   "Every file you upload becomes its own client book. If you handle several clients, switch between them here. Findings, history and the PDF export all follow this selection.",
       placement: "bottom",
     },
     {
@@ -49,7 +49,7 @@ const INVESTIGATIONS_TOUR: Tour = {
     {
       target: "period-selector",
       title:  "Look at an earlier month",
-      body:   "Once you've run more than one period for a client, you can jump back to any past run here. Nothing is overwritten — an earlier month stays exactly as it was reported.",
+      body:   "Once you've run more than one period for a client, you can jump back to any past run here. Nothing is overwritten. An earlier month stays exactly as it was reported.",
       placement: "bottom",
     },
     {
@@ -61,7 +61,7 @@ const INVESTIGATIONS_TOUR: Tour = {
     {
       target: "download-pdf",
       title:  "Hand it to the client",
-      body:   "Exports the same findings as a working-paper PDF with the evidence annexure — the document you'd forward to a client or keep on file.",
+      body:   "Exports the same findings as a working-paper PDF with the evidence annexure. It's the document you'd forward to a client or keep on file.",
       placement: "bottom",
     },
   ],
@@ -82,7 +82,7 @@ const PRACTICE_TOUR: Tour = {
     {
       target: "practice-table",
       title:  "One row per client",
-      body:   "Sorted by what needs attention first — critical findings, then rupees at risk. Click any column heading to re-sort. A client marked 'stale' hasn't been run in over 45 days.",
+      body:   "Sorted by what needs attention first: critical findings, then rupees at risk. Click any column heading to re-sort. A client marked 'stale' hasn't been run in over 45 days.",
       placement: "top",
     },
     {
@@ -103,7 +103,7 @@ const CONNECTIONS_TOUR: Tour = {
     {
       target: "add-connection",
       title:  "Start here for a new client",
-      body:   "Upload a General Ledger export — from Tally, Zoho, or any accounting system, as Excel or CSV. Column headings don't need to match anything exact; they get detected and mapped for you.",
+      body:   "Upload a General Ledger export from Tally, Zoho, or any accounting system, as Excel or CSV. Column headings don't need to match anything exact; they get detected and mapped for you.",
       placement: "bottom",
     },
     {

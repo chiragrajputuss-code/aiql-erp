@@ -81,7 +81,7 @@ export default async function ConnectionDetailPage({ params }: { params: { id: s
                 <Calendar className="h-4 w-4 text-indigo-500 shrink-0" />
                 <div>
                   <p className="text-[11px] text-indigo-500 font-semibold uppercase tracking-wider">GL Period</p>
-                  <p className="text-sm font-semibold text-indigo-900">{glMinDate} — {glMaxDate}</p>
+                  <p className="text-sm font-semibold text-indigo-900">{glMinDate} to {glMaxDate}</p>
                 </div>
               </div>
             )}
@@ -110,7 +110,7 @@ export default async function ConnectionDetailPage({ params }: { params: { id: s
                 daysUntilExpiry < 14 ? "bg-yellow-50 text-yellow-700" : "bg-slate-50 text-slate-600"
               }`}>
                 {daysUntilExpiry < 14 && <AlertCircle className="h-4 w-4 shrink-0" />}
-                <span>Data expires in <strong>{daysUntilExpiry} days</strong> — re-upload to extend for 90 more days</span>
+                <span>Data expires in <strong>{daysUntilExpiry} days</strong>. Re-upload to extend for 90 more days</span>
               </div>
             )}
 

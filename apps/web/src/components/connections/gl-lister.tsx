@@ -164,12 +164,12 @@ function toNum(v: unknown): number {
 
 function fmtAmount(v: unknown): string {
   const n = typeof v === "number" ? v : typeof v === "string" ? parseFloat(v) : NaN;
-  if (isNaN(n) || n === 0) return "—";
+  if (isNaN(n) || n === 0) return "-";
   return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function fmtCell(col: string, v: unknown): string {
-  if (v === null || v === undefined || v === "") return "—";
+  if (v === null || v === undefined || v === "") return "-";
   if (typeof v === "boolean") return v ? "Yes" : "No";
   if (NUMERIC_COLS.has(col)) return fmtAmount(v);
   if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v))
@@ -250,7 +250,7 @@ function AmountCard({ label, value, type }: { label: string; value: unknown; typ
         <p className={`text-[10px] font-bold uppercase tracking-widest ${styles.sub}`}>{label}</p>
       </div>
       <p className={`text-lg font-bold tabular-nums leading-tight ${styles.text}`}>
-        {hasValue ? fmtAmount(value) : <span className="text-slate-300 font-normal">—</span>}
+        {hasValue ? fmtAmount(value) : <span className="text-slate-300 font-normal">-</span>}
       </p>
     </div>
   );
@@ -573,7 +573,7 @@ function RowDetailPanel({
         {/* ── Footer ── */}
         <div className="shrink-0 px-5 py-3.5 border-t border-slate-100 bg-white flex items-center justify-between gap-3">
           <p className="text-[11px] text-slate-400">
-            Row <span className="font-mono font-medium text-slate-500">{rowId ?? "—"}</span>
+            Row <span className="font-mono font-medium text-slate-500">{rowId ?? "-"}</span>
             <span className="mx-1.5 text-slate-300">·</span>
             <span className="text-[10px]">Press ← → to navigate</span>
           </p>
@@ -610,7 +610,7 @@ const ISSUE_GUIDANCE: Record<string, {
   tds_potentially_missed: {
     steps: [
       "List all vendor payments above ₹30,000 (single) or ₹1,00,000 (annual aggregate) in the period",
-      "Apply TDS at correct rate — 1% for contractors (194C), 10% for professionals (194J), 2% for technical services",
+      "Apply TDS at correct rate: 1% for contractors (194C), 10% for professionals (194J), 2% for technical services",
       "Deposit TDS via Challan 281 before the 7th of the following month to avoid interest",
       "File Form 26Q quarterly and issue Form 16A to vendors within 15 days of filing",
     ],
@@ -629,7 +629,7 @@ const ISSUE_GUIDANCE: Record<string, {
   },
   gst_mismatch: {
     steps: [
-      "Verify state of supply — CGST+SGST apply for intra-state, IGST for inter-state transactions",
+      "Verify state of supply: CGST+SGST apply for intra-state, IGST for inter-state transactions",
       "Check if the vendor GSTIN state code matches the place of supply on the invoice",
       "Raise a credit note or GST amendment if the wrong tax head was applied",
       "Reconcile with GSTR-2B to catch any mismatches in vendor filings",
@@ -640,7 +640,7 @@ const ISSUE_GUIDANCE: Record<string, {
   trial_balance_mismatch: {
     steps: [
       "Run a ledger-wise trial balance in your ERP to isolate the exact accounts causing the mismatch",
-      "Look for missing closing entries — depreciation, provisions, prepaid expenses, and accruals are common culprits",
+      "Look for missing closing entries: depreciation, provisions, prepaid expenses, and accruals are common culprits",
       "Verify all journal entries are balanced (total debits must equal total credits for each voucher)",
       "Check if any entries were posted to a summary account instead of the correct sub-ledger",
     ],
@@ -659,7 +659,7 @@ const ISSUE_GUIDANCE: Record<string, {
   },
   sign_anomalies: {
     steps: [
-      "Review each flagged account — a credit balance in an asset/expense account usually signals an error or reversal entry",
+      "Review each flagged account. A credit balance in an asset/expense account usually signals an error or reversal entry",
       "Check whether the voucher was posted with correct Dr/Cr account heads",
       "For genuine credit balances (advance received, customer overpayment), add a description explaining the reason",
       "If it is a data entry error, pass a correcting journal entry with proper narration",
@@ -696,7 +696,7 @@ const ISSUE_GUIDANCE: Record<string, {
   },
   unclassified_accounts: {
     steps: [
-      "Review flagged account names — they don't map to standard GL categories (assets, liabilities, income, expense)",
+      "Review flagged account names. They don't map to standard GL categories (assets, liabilities, income, expense)",
       "Create proper account heads in your chart of accounts and reclassify these transactions",
       "Update your ERP account master to prevent future entries under unclassified names",
     ],
@@ -718,14 +718,14 @@ interface IsolatedIssue {
 
 const ISSUE_FIX_HINT: Record<string, string> = {
   duplicate_transactions:  "Use the 👁 eye icon on the row to exclude one of each duplicate pair after verifying against the original bill or GRN",
-  trial_balance_mismatch:  "Re-export the GL from your ERP with all voucher types selected and the correct date range — the mismatch is almost always a partial export",
-  gst_mismatch:            "Click ⊞ to open each voucher — CGST and SGST must be equal for intra-state; correct the GST account heads in your ERP and re-export",
-  tds_potentially_missed:  "Click ⊞ on each row to review — if TDS was filed in a separate journal, mark the issue as intentional in the scan panel",
+  trial_balance_mismatch:  "Re-export the GL from your ERP with all voucher types selected and the correct date range. The mismatch is almost always a partial export",
+  gst_mismatch:            "Click ⊞ to open each voucher. CGST and SGST must be equal for intra-state; correct the GST account heads in your ERP and re-export",
+  tds_potentially_missed:  "Click ⊞ on each row to review. If TDS was filed in a separate journal, mark the issue as intentional in the scan panel",
   debtors_overdue:         "Send collection reminders for outstanding balances; click ⊞ to add a note or use 👁 to exclude any written-off accounts",
   sign_anomalies:          "Click ⊞ to open each flagged account's rows and verify whether the balance direction is due to an advance or a posting error",
   missing_fields:          "Click ⊞ on any row to fill in the missing transaction date or amount using inline editing",
-  date_outliers:           "Click ⊞ on any row to correct the transaction date — use the date picker to set the right value",
-  period_completeness:     "Re-export from your ERP with the correct date range and all voucher types — the current file appears to cover only part of the period",
+  date_outliers:           "Click ⊞ on any row to correct the transaction date. Use the date picker to set the right value",
+  period_completeness:     "Re-export from your ERP with the correct date range and all voucher types. The current file appears to cover only part of the period",
   unclassified_accounts:   "Visit Account Mapping to assign GL categories; rows under unclassified accounts are excluded from financial reports until classified",
 };
 
@@ -814,7 +814,7 @@ function ScanResultsPanel({
   });
 
   function fmtExampleValue(k: string, v: unknown): string {
-    if (v === null || v === undefined) return "—";
+    if (v === null || v === undefined) return "-";
     if ((k.includes("amount") || k.includes("balance") || k.includes("imbalance") || k.includes("exposure"))
         && typeof v === "number") return fmtAmount(v);
     if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v))
@@ -850,7 +850,7 @@ function ScanResultsPanel({
               <span className="text-3xl">🎉</span>
               <div>
                 <p className="text-base font-bold text-emerald-700">Your GL is clean!</p>
-                <p className="text-sm text-emerald-600 mt-0.5">All issues resolved — ready to close this period.</p>
+                <p className="text-sm text-emerald-600 mt-0.5">All issues resolved. Ready to close this period.</p>
               </div>
             </div>
           ) : (
@@ -1009,7 +1009,7 @@ function ScanResultsPanel({
                             const netVal = ex.net !== undefined ? toNum(ex.net) : toNum(ex.dr) - toNum(ex.cr);
                             return (
                               <tr key={i} className="text-slate-600">
-                                <td className="py-1.5 pr-3 font-medium max-w-[160px] truncate">{String(ex.account_name ?? "—")}</td>
+                                <td className="py-1.5 pr-3 font-medium max-w-[160px] truncate">{String(ex.account_name ?? "-")}</td>
                                 <td className="py-1.5 text-right text-rose-600 font-mono tabular-nums">{fmtAmount(ex.dr ?? 0)}</td>
                                 <td className="py-1.5 text-right text-emerald-600 font-mono tabular-nums">{fmtAmount(ex.cr ?? 0)}</td>
                                 <td className={`py-1.5 text-right font-mono font-bold tabular-nums ${netVal > 0 ? "text-rose-600" : "text-emerald-600"}`}>
@@ -1021,7 +1021,7 @@ function ScanResultsPanel({
                         </tbody>
                       </table>
                       <p className="mt-2 text-[10px] text-slate-400 leading-relaxed">
-                        These accounts have more debits than credits (or vice versa). The missing entries were not included in the GL export — they exist in your ERP but aren't in this file.
+                        These accounts have more debits than credits (or vice versa). The missing entries were not included in the GL export. They exist in your ERP but aren't in this file.
                       </p>
                     </div>
                   </div>
@@ -1058,7 +1058,7 @@ function ScanResultsPanel({
                     <p className="text-[11px] text-slate-500 leading-relaxed">
                       <span className="font-semibold text-slate-600">Why can't we show specific rows?</span>{" "}
                       {issue.code === "trial_balance_mismatch"
-                        ? "The problem is entries that are missing from the file — they exist in your ERP but weren't exported. There are no specific \"bad\" rows to point to; the fix is re-exporting with complete data."
+                        ? "The problem is entries that are missing from the file. They exist in your ERP but weren't exported. There are no specific \"bad\" rows to point to; the fix is re-exporting with complete data."
                         : "This issue reflects the overall coverage of the uploaded file, not individual transaction errors."}
                     </p>
                   </div>
@@ -1918,14 +1918,14 @@ export function GlLister({
                               col==="credit_amount" ? "text-emerald-600 font-medium" :
                               "text-slate-700"
                             }`}>
-                              {empty ? "—" : fmtAmount(v)}
+                              {empty ? "-" : fmtAmount(v)}
                             </span>
                           ) : (
                             <span className={`${empty ? "text-slate-300" : "text-slate-700"} ${
                               col==="account_name"||col==="party_name"||col==="vendor_name"||col==="customer_name"
                                 ? "font-medium" : ""
                             }`}>
-                              {empty ? "—" : String(v)}
+                              {empty ? "-" : String(v)}
                             </span>
                           )}
                         </td>

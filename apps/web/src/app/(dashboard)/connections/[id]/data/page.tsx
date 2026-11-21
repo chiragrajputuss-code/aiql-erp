@@ -60,7 +60,7 @@ export default async function GlDataPage({ params }: { params: { id: string } })
                 <span>·</span>
                 <span className="flex items-center gap-1 text-indigo-600 font-medium">
                   <Calendar className="h-3.5 w-3.5" />
-                  {glMin} — {glMax}
+                  {glMin} to {glMax}
                 </span>
               </>
             )}

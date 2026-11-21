@@ -10,7 +10,7 @@ const SITE_URL = process.env.DOMAIN ?? "https://acctqai.com";
 const SITE_NAME = "AcctQAI";
 const TITLE = "GSTR-2B Reconciliation Software for CAs & SMEs | AcctQAI";
 const DESCRIPTION =
-  "Reconcile GSTR-2B with your books. Catch blocked ITC, unfiled vendors and duplicate payments — each with the evidence and the rupee impact. Built for Indian CAs & SMEs.";
+  "Reconcile GSTR-2B with your books. Catch blocked ITC, unfiled vendors and duplicate payments. Each comes with the evidence and the rupee impact. Built for Indian CAs & SMEs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -88,7 +88,7 @@ const jsonLd = [
     url: SITE_URL,
     logo: `${SITE_URL}/opengraph-image`,
     description:
-      "AcctQAI investigates the books of Indian SMEs and their CAs — reconciling GSTR-2B to surface blocked ITC, unfiled vendors and duplicate payments, with evidence and recommended actions.",
+      "AcctQAI investigates the books of Indian SMEs and their CAs. It reconciles GSTR-2B to surface blocked ITC, unfiled vendors and duplicate payments, with evidence and recommended actions.",
     areaServed: "IN",
     knowsAbout: [
       "GST reconciliation",

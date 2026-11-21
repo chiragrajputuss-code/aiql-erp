@@ -233,7 +233,7 @@ function studioQuestion(sortOrder: number, startDate: string, endDate: string): 
 }
 
 function formatINR(n: number | null) {
-  if (n === null) return "—";
+  if (n === null) return "-";
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 }
 
@@ -486,10 +486,10 @@ const FINDING_META: Record<string, { icon: string; label: string; color: string 
 };
 
 const PATTERN_META: Record<string, { label: string; color: string }> = {
-  normal_in_transit: { label: "Normal — items in transit",      color: "bg-emerald-100 text-emerald-800" },
-  expected_timing:   { label: "Expected — timing variance",     color: "bg-blue-100 text-blue-800" },
-  data_error:        { label: "Data error — needs correction",  color: "bg-amber-100 text-amber-800" },
-  anomaly:           { label: "Anomaly — investigate",          color: "bg-red-100 text-red-800" },
+  normal_in_transit: { label: "Normal: items in transit",       color: "bg-emerald-100 text-emerald-800" },
+  expected_timing:   { label: "Expected: timing variance",      color: "bg-blue-100 text-blue-800" },
+  data_error:        { label: "Data error: needs correction",   color: "bg-amber-100 text-amber-800" },
+  anomaly:           { label: "Anomaly: investigate",           color: "bg-red-100 text-red-800" },
   unknown:           { label: "Pattern unclear",                color: "bg-slate-100 text-slate-700" },
 };
 
@@ -559,7 +559,7 @@ function ProfileIntentPanel({ period }: { period: Period }) {
                   }`}
                   title={`Raw confidence: ${Math.round(parsedIntent.confidence * 100)}%`}
                 >
-                  {desc.label}{desc.suggestReview && " — review carefully"}
+                  {desc.label}{desc.suggestReview && " (review carefully)"}
                 </span>
               );
             })()}
@@ -708,7 +708,7 @@ function ReconAnalysisCard({ explanation }: { explanation: string }) {
                 <div className="flex items-start gap-2">
                   <span className="font-bold shrink-0">{meta.icon}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium">{meta.label}{f.amount !== undefined && ` — ₹${f.amount.toLocaleString("en-IN")}`}</p>
+                    <p className="font-medium">{meta.label}{f.amount !== undefined && `: ₹${f.amount.toLocaleString("en-IN")}`}</p>
                     <p className="mt-0.5 leading-relaxed">{f.description}</p>
                     {f.items && f.items.length > 0 && (
                       <p className="mt-1 text-[10px] font-mono opacity-75">
@@ -934,7 +934,7 @@ function FluxAccountInline({ change, connectionId, periodId, periodEnd }: {
 function ScanIssueCard({ issue }: { issue: ScanIssue }) {
   const columns = issue.examples[0] ? Object.keys(issue.examples[0]) : [];
   const fmtCell = (v: unknown): string => {
-    if (v === null || v === undefined) return "—";
+    if (v === null || v === undefined) return "-";
     if (typeof v === "number") return v.toLocaleString("en-IN", { maximumFractionDigits: 2 });
     if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) {
       return new Date(v).toLocaleDateString("en-IN");
@@ -1162,7 +1162,7 @@ function PlReviewCard({ session, answers, onAnswerChange, onSubmit, loading, con
       {r.assumptions.length > 0 && (
         <div className="p-4 space-y-1 bg-slate-50/50">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-            Assumptions made ({r.assumptions.length}) — below ask threshold
+            Assumptions made ({r.assumptions.length}): below ask threshold
           </p>
           {r.assumptions.slice(0, 5).map((a, i) => (
             <p key={i} className="text-[11px] text-slate-600">• {a}</p>

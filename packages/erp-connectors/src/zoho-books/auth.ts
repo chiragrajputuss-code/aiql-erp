@@ -121,13 +121,13 @@ export class ZohoBooksConnector implements ERPConnector {
       const name = data.organization?.name ?? "Unknown";
       return {
         success:   true,
-        message:   `Connected to Zoho Books — ${name}`,
+        message:   `Connected to Zoho Books: ${name}`,
         latencyMs: Date.now() - t0,
       };
     } catch (err) {
       const axErr = err as AxiosError & { response?: { data?: { message?: string } } };
       if (axErr.response?.status === 401) {
-        return { success: false, message: "Zoho authentication failed — check client credentials" };
+        return { success: false, message: "Zoho authentication failed. Check client credentials" };
       }
       return { success: false, message: `Zoho connection error: ${(err as Error).message}` };
     }

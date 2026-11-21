@@ -29,7 +29,7 @@ export function parseLLMJson(text: string): LLMResponse {
       confidence:           0.3,
       explanation:          "Could not parse LLM response as JSON",
       assumptions:          [],
-      clarificationsNeeded: ["Response format was invalid — please rephrase your question"],
+      clarificationsNeeded: ["Response format was invalid. Please rephrase your question"],
       tokensIn:             0,
       tokensOut:            0,
     };

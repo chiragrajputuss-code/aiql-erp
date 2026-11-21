@@ -298,7 +298,7 @@ export function evaluateHardGates(scan: ScanResult | null, taskCount: number): H
     message: imbalanceTotal === 0
       ? "All vouchers balanced (Dr = Cr)"
       : `${imbalance?.affectedRows ?? 0} vouchers imbalanced, total ₹${imbalanceTotal.toLocaleString("en-IN")}` +
-        (imbalanceTotal > MAX_VOUCHER_IMBALANCE_TOTAL ? " — exceeds tolerance" : " — within tolerance"),
+        (imbalanceTotal > MAX_VOUCHER_IMBALANCE_TOTAL ? " (exceeds tolerance)" : " (within tolerance)"),
   });
 
   // Gate 2: Critical fields
@@ -310,7 +310,7 @@ export function evaluateHardGates(scan: ScanResult | null, taskCount: number): H
     message: missingCount === 0
       ? "All critical fields populated"
       : `${missingCount} entries with missing date/account/amount` +
-        (missingCount > MAX_MISSING_CRITICAL_FIELDS ? " — exceeds tolerance" : " — within tolerance"),
+        (missingCount > MAX_MISSING_CRITICAL_FIELDS ? " (exceeds tolerance)" : " (within tolerance)"),
   });
 
   // Gate 3: Duplicate transactions
@@ -322,7 +322,7 @@ export function evaluateHardGates(scan: ScanResult | null, taskCount: number): H
     message: dupCount === 0
       ? "No duplicate transactions detected"
       : `${dupCount} possible duplicate transaction${dupCount > 1 ? "s" : ""}` +
-        (dupCount > MAX_DUPLICATE_TRANSACTIONS ? " — review and resolve" : " — within tolerance"),
+        (dupCount > MAX_DUPLICATE_TRANSACTIONS ? " (review and resolve)" : " (within tolerance)"),
   });
 
   // Gate 4: Period has tasks (catches empty period)
@@ -331,7 +331,7 @@ export function evaluateHardGates(scan: ScanResult | null, taskCount: number): H
     passed:  taskCount > 0,
     message: taskCount > 0
       ? `${taskCount} tasks defined for this period`
-      : "Period has no tasks — was this batch empty?",
+      : "Period has no tasks. Was this batch empty?",
   });
 
   return gates;

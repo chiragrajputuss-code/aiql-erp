@@ -62,7 +62,7 @@ export function computeSnapshotFromRows(
  * Format a raw number as a readable Indian currency string (lakhs / crores).
  */
 export function formatINR(n: number | null): string {
-  if (n === null) return "—";
+  if (n === null) return "-";
   const abs = Math.abs(n);
   if (abs >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`;
   if (abs >= 1e5) return `₹${(n / 1e5).toFixed(2)} L`;

@@ -112,7 +112,7 @@ export function HelpPanel() {
                       <Compass className="h-4 w-4 text-[#1B3A5C] shrink-0 mt-0.5" />
                       <span>
                         <span className="block text-xs font-semibold text-slate-800">Show me around this page</span>
-                        <span className="block text-[11px] text-slate-500 mt-0.5">{tour.title} — {tour.steps.length} quick steps</span>
+                        <span className="block text-[11px] text-slate-500 mt-0.5">{tour.title} · {tour.steps.length} quick steps</span>
                       </span>
                     </button>
                   )}

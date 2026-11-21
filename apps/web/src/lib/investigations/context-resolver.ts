@@ -153,7 +153,7 @@ export class AmbiguousItcSourceError extends Error {
     super(
       `Multiple GSTR-2B files cover ${period} across this organisation ` +
       `(connections: ${candidateConnectionIds.join(", ")}). AcctQAI cannot yet ` +
-      `auto-match a GSTR-2B to a specific client's GL — this is on our roadmap. ` +
+      `auto-match a GSTR-2B to a specific client's GL. This is on our roadmap. ` +
       `Keep only one active GSTR-2B connection per period per client until then.`
     );
     this.name = "AmbiguousItcSourceError";

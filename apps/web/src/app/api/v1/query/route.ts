@@ -151,10 +151,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Connection not found" }, { status: 404 });
   }
   if (connection.status !== "ACTIVE") {
-    return NextResponse.json({ error: "Connection is not active — please check your connection settings" }, { status: 422 });
+    return NextResponse.json({ error: "Connection is not active. Please check your connection settings" }, { status: 422 });
   }
   if (!connection.schemaCacheJson) {
-    return NextResponse.json({ error: "No schema cached for this connection — please refresh the connection first" }, { status: 422 });
+    return NextResponse.json({ error: "No schema cached for this connection. Please refresh the connection first" }, { status: 422 });
   }
   if (!org) {
     return NextResponse.json({ error: "Organisation not found" }, { status: 404 });

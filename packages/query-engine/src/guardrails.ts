@@ -103,7 +103,7 @@ Respond with JSON only — no other text:
 
 const OFF_TOPIC_MESSAGE =
   "This doesn't look like a financial query. I can only answer questions about your " +
-  "uploaded GL data — for example:\n" +
+  "uploaded GL data. For example:\n" +
   '• "Show AP aging by vendor"\n' +
   '• "Top 10 customers by revenue"\n' +
   '• "Cash balance this month"\n' +
@@ -168,7 +168,7 @@ export async function checkGuardrails(
     return {
       pass:    false,
       reason:  "off_topic",
-      message: "Please ask a question about your financial data — for example: 'Show AP aging by vendor' or 'What is the cash balance?'",
+      message: "Please ask a question about your financial data. For example: 'Show AP aging by vendor' or 'What is the cash balance?'",
     };
   }
 

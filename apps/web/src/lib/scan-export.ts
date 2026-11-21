@@ -43,7 +43,7 @@ export function scanResultToCsv(scan: ScanResult, connectionName: string): strin
   ]);
 
   const lines = [
-    `# AIQL Scan Report — ${connectionName}`,
+    `# AIQL Scan Report: ${connectionName}`,
     `# Period: ${scan.startDate.toISOString().slice(0,10)} to ${scan.endDate.toISOString().slice(0,10)}`,
     `# Scanned at: ${scan.scannedAt.toISOString()}`,
     `# Total issues: ${scan.totalIssues} · Total exposure: ₹${Math.round(scan.totalExposure).toLocaleString("en-IN")}`,
@@ -139,7 +139,7 @@ export function scanResultToPdf(scan: ScanResult, connectionName: string): Promi
     // ── Footer ───────────────────────────────────────────────────────────────
     doc.moveDown(2);
     doc.fillColor(COLORS.slate400).fontSize(8).font("Helvetica-Oblique")
-       .text("This report was generated automatically by AIQL ERP. Each finding is a signal to review — not a confirmed error. Verify against source documents before taking action.",
+       .text("This report was generated automatically by AIQL ERP. Each finding is a signal to review, not a confirmed error. Verify against source documents before taking action.",
              { align: "center", width: 495 });
 
     doc.end();

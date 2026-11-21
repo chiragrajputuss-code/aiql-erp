@@ -88,8 +88,8 @@ export function reconcileGlGstr2B(
       gaps.push({
         code:        "G2BGL-002",
         severity:    amount > CRITICAL_THRESHOLD ? "critical" : "review",
-        title:       `Invoice ${ref} in GL not found in GSTR-2B — vendor may not have filed`,
-        description: `GL records a purchase of ₹${amount.toFixed(2)} against invoice ${ref}, but it does not appear in GSTR-2B. The supplier has likely not filed their GSTR-1 for this period — the related ITC is at risk of being blocked or reversed.`,
+        title:       `Invoice ${ref} in GL not found in GSTR-2B: vendor may not have filed`,
+        description: `GL records a purchase of ₹${amount.toFixed(2)} against invoice ${ref}, but it does not appear in GSTR-2B. The supplier has likely not filed their GSTR-1 for this period. The related ITC is at risk of being blocked or reversed.`,
         glAmount:    amount,
         docAmount:   null,
         variance:    amount,

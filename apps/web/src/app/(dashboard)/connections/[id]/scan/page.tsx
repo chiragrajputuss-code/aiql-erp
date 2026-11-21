@@ -62,7 +62,7 @@ const SEVERITY_META: Record<IssueSeverity, { icon: React.ReactNode; color: strin
 };
 
 function formatINR(n: number | null): string {
-  if (n === null) return "—";
+  if (n === null) return "-";
   const abs = Math.abs(n);
   const sign = n < 0 ? "−" : "";
   if (abs >= 10_000_000) return `${sign}₹${(abs / 10_000_000).toFixed(1)}Cr`;
@@ -72,7 +72,7 @@ function formatINR(n: number | null): string {
 }
 
 function fmtCellValue(v: unknown): string {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   if (typeof v === "number") return v.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   if (v instanceof Date)     return v.toLocaleDateString("en-IN");
   if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) {
@@ -221,7 +221,7 @@ export default function DataQualityScanPage({ params }: { params: { id: string }
           <div>
             <h1 className="text-2xl font-semibold text-slate-900">Data Quality Scan</h1>
             <p className="text-sm text-slate-500 mt-0.5">
-              Find data errors, duplicates, and anomalies in your GL — before they hit reports.
+              Find data errors, duplicates, and anomalies in your GL before they hit reports.
             </p>
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function DataQualityScanPage({ params }: { params: { id: string }
                   </div>
                 )}
                 <p className="text-xs text-slate-500 mt-1">
-                  Took {(result.durationMs / 1000).toFixed(2)}s — scanned {new Date(result.startDate).toLocaleDateString("en-IN")} to {new Date(result.endDate).toLocaleDateString("en-IN")}
+                  Took {(result.durationMs / 1000).toFixed(2)}s, scanned {new Date(result.startDate).toLocaleDateString("en-IN")} to {new Date(result.endDate).toLocaleDateString("en-IN")}
                 </p>
               </div>
 
@@ -333,7 +333,7 @@ export default function DataQualityScanPage({ params }: { params: { id: string }
           {critical.length > 0 && (
             <section className="space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
-                <AlertCircle className="h-3.5 w-3.5" /> Critical — must fix
+                <AlertCircle className="h-3.5 w-3.5" /> Critical: must fix
               </h2>
               {critical.map((i) => <IssueCard key={i.code} issue={i} />)}
             </section>

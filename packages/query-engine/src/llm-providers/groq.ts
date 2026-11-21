@@ -53,7 +53,7 @@ export class GroqProvider implements LLMProvider {
     const body = await res.json() as GroqChatResponse;
 
     if (!res.ok) {
-      if (res.status === 429) throw new Error("Groq rate limit hit — retry after a moment");
+      if (res.status === 429) throw new Error("Groq rate limit hit. Retry after a moment");
       throw new Error(`Groq API error ${res.status}: ${body.error?.message ?? res.statusText}`);
     }
 

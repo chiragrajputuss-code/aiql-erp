@@ -127,7 +127,7 @@ export function PulseSettingsForm({
             <p className="text-xs text-muted-foreground mt-2">Your digest runs every morning at 8 AM IST.</p>
           )}
           {cadence === "OFF" && (
-            <p className="text-xs text-amber-600 mt-2">Pulse is paused — no digests will be generated.</p>
+            <p className="text-xs text-amber-600 mt-2">Pulse is paused. No digests will be generated.</p>
           )}
         </CardContent>
       </Card>

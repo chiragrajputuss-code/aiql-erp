@@ -70,7 +70,7 @@ function toNumber(v: unknown): number | null {
 
 function extractHeadline(card: DashboardCard): { value: string; sub: string; trend: "up" | "down" | "flat" | null } {
   const { result, templateId } = card;
-  if (!result || result.rows.length === 0) return { value: "No data", sub: "—", trend: null };
+  if (!result || result.rows.length === 0) return { value: "No data", sub: "-", trend: null };
 
   const rows = result.rows;
   const cols = result.columns;
@@ -259,7 +259,7 @@ function DashCard({ card, question, refreshing }: { card: DashboardCard; questio
         <div className="mt-4 space-y-1.5">
           <div className="h-px bg-slate-50" />
           {rows.slice(0, 3).map((row, i) => {
-            const label  = String(row[cols[0]] ?? "—").slice(0, 24);
+            const label  = String(row[cols[0]] ?? "-").slice(0, 24);
             const numCol = cols.find((c) => toNumber(row[c]) !== null && c !== cols[0]);
             const amount = numCol ? toNumber(row[numCol]) : null;
             return (
@@ -312,7 +312,7 @@ export function CashDashboard({ userName, queriesUsed, queryLimit, connections }
       setCards(data.cards.sort((a, b) => a.position - b.position));
       setLastRefreshed(new Date());
     } catch {
-      setError("Network error — check your connection and try again");
+      setError("Network error. Check your connection and try again");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -352,7 +352,7 @@ export function CashDashboard({ userName, queriesUsed, queryLimit, connections }
           >
             Upload your first file
           </Button>
-          <p className="text-xs text-slate-400">Supports .csv, .xlsx, .xls — up to 50 MB</p>
+          <p className="text-xs text-slate-400">Supports .csv, .xlsx, .xls (up to 50 MB)</p>
         </div>
       </div>
     );

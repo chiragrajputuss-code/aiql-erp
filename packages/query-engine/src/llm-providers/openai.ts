@@ -56,7 +56,7 @@ export class OpenAIProvider implements LLMProvider {
 
     if (!res.ok) {
       if (res.status === 429) throw new Error(`OpenAI rate limit hit (${this.model})`);
-      if (res.status === 401) throw new Error("OpenAI authentication failed — check OPENAI_API_KEY");
+      if (res.status === 401) throw new Error("OpenAI authentication failed. Check OPENAI_API_KEY");
       throw new Error(`OpenAI API error ${res.status}: ${body.error?.message ?? res.statusText}`);
     }
 

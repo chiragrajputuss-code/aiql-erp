@@ -46,7 +46,7 @@ export default function AdminSignupsPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-2xl font-bold text-slate-900 mb-8">Admin — Signup Activity</h1>
+      <h1 className="text-2xl font-bold text-slate-900 mb-8">Admin: Signup Activity</h1>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -110,13 +110,13 @@ export default function AdminSignupsPage() {
                           {new Date(org.trialEndsAt).toLocaleDateString("en-IN")}
                           {trialExpired ? " (expired)" : ""}
                         </span>
-                      ) : "—"}
+                      ) : "-"}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
                       {org.lifetimeQueriesUsed}
                     </td>
                     <td className="px-4 py-3 text-slate-700">{org.closeRunsUsed}</td>
-                    <td className="px-4 py-3 text-slate-400 text-xs font-mono">{org.signupIp ?? "—"}</td>
+                    <td className="px-4 py-3 text-slate-400 text-xs font-mono">{org.signupIp ?? "-"}</td>
                   </tr>
                 );
               })}

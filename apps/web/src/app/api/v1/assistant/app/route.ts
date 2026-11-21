@@ -21,7 +21,7 @@ import { matchAppAnswer, resolveAnswer, APP_ANSWERS, type AppState } from "@/lib
 const MAX_QUESTION_LENGTH = 500;
 
 const NO_MATCH_ANSWER =
-  "I don't have an answer for that one. The quickest way to get unstuck is to reach us directly — we usually reply the same day.";
+  "I don't have an answer for that one. The quickest way to get unstuck is to reach us directly. We usually reply the same day.";
 const NO_MATCH_CTA = { label: "Contact us", href: "/contact" };
 
 const TOO_SHORT_ANSWER =
@@ -29,11 +29,11 @@ const TOO_SHORT_ANSWER =
 
 const SMALL_TALK_PATTERN = /^(hi|hello|hey|yo|ok|okay|k|kk|thanks|thank you|thx|ty|cool|great|nice|got it|gotcha|sure|yes|no|bye|goodbye)[.!]?$/i;
 const SMALL_TALK_REPLY =
-  'Happy to help. Ask me how to do something here — for example "How do I upload a client\'s books?" or "Why are there no findings?"';
+  'Happy to help. Ask me how to do something here, for example "How do I upload a client\'s books?" or "Why are there no findings?"';
 
 const FOLLOWUP_PATTERN = /^(explain|why|more|elaborate|details?|go on|tell me more|how|what)[?.!]?$/i;
 const FOLLOWUP_REPLY =
-  'I don\'t keep track of earlier questions, so ask the full thing — e.g. "Why are there no ITC findings?" rather than just "why".';
+  'I don\'t keep track of earlier questions, so ask the full thing (e.g. "Why are there no ITC findings?" rather than just "why").';
 
 /**
  * A small, cheap snapshot of what this org actually has. Three indexed

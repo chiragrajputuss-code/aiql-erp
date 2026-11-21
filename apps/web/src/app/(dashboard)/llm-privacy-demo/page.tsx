@@ -222,7 +222,7 @@ export default function LlmPrivacyDemoPage() {
                 <span className="text-[10px] text-slate-600 leading-relaxed">
                   Also mask the system prompt
                   <span className="block text-slate-500">
-                    Default off — system is treated as &quot;our prompt, not customer data.&quot; Turn on if your system prompt itself contains vendor / customer / employee names.
+                    Default off. System is treated as &quot;our prompt, not customer data.&quot; Turn on if your system prompt itself contains vendor / customer / employee names.
                   </span>
                 </span>
               </label>
@@ -520,7 +520,7 @@ function AuditTrail() {
             <Eye className="h-3.5 w-3.5" />
             Audit trail
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Last 10 calls — what left your box</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">Last 10 calls: what left your box</p>
         </div>
         <Button size="sm" variant="ghost" onClick={load} disabled={loading}>
           {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Refresh"}
@@ -557,7 +557,7 @@ function AuditTrail() {
                 <td className="px-3 py-1.5">
                   {it.knowledgeApplied > 0
                     ? <span className="text-emerald-700">{it.knowledgeApplied}</span>
-                    : <span className="text-slate-400">—</span>}
+                    : <span className="text-slate-400">-</span>}
                 </td>
                 <td className="px-3 py-1.5 text-right text-slate-600 tabular-nums">
                   {it.tokensIn} / {it.tokensOut}

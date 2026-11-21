@@ -115,7 +115,7 @@ export default function PracticePage() {
           Practice
         </h1>
         <p className="text-sm text-muted-foreground mt-0.5">
-          One row per client book — sorted by what needs attention first.
+          One row per client book, sorted by what needs attention first.
         </p>
       </div>
 
@@ -256,15 +256,15 @@ export default function PracticePage() {
                         <td className="px-3 py-3 text-center">
                           {c.criticalCount > 0
                             ? <Badge className="bg-red-100 text-red-700 border-red-200">{c.criticalCount}</Badge>
-                            : <span className="text-slate-300">—</span>}
+                            : <span className="text-slate-300">-</span>}
                         </td>
                         <td className="px-3 py-3 text-center">
                           {c.warningCount > 0
                             ? <Badge className="bg-amber-100 text-amber-700 border-amber-200">{c.warningCount}</Badge>
-                            : <span className="text-slate-300">—</span>}
+                            : <span className="text-slate-300">-</span>}
                         </td>
                         <td className="px-3 py-3 text-right font-medium text-slate-800">
-                          {c.totalImpactRs > 0 ? formatINR(c.totalImpactRs) : <span className="text-slate-300">—</span>}
+                          {c.totalImpactRs > 0 ? formatINR(c.totalImpactRs) : <span className="text-slate-300">-</span>}
                         </td>
                         <td className="px-3 py-3 text-right">
                           {/* Present on every row; the tour spotlights the

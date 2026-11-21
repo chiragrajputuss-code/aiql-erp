@@ -23,13 +23,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Know what deserves your attention before it costs you money.
           </h2>
           <p className="text-white/70 mt-4 leading-relaxed">
-            AcctQAI investigates your books and surfaces the risks, compliance gaps and opportunities that matter — each with the evidence and the action to take.
+            AcctQAI investigates your books and surfaces the risks, compliance gaps and opportunities that matter. Each comes with the evidence and the action to take.
           </p>
 
           {/* Mini finding preview */}
           <div className="mt-8 space-y-2.5">
             {[
-              { icon: <AlertCircle className="h-4 w-4 text-red-300" />, t: "₹1,24,500 ITC at risk — 3 vendors haven't filed" },
+              { icon: <AlertCircle className="h-4 w-4 text-red-300" />, t: "₹1,24,500 ITC at risk: 3 vendors haven't filed" },
               { icon: <AlertCircle className="h-4 w-4 text-red-300" />, t: "Possible duplicate payment of ₹68,000" },
               { icon: <TrendingUp className="h-4 w-4 text-emerald-300" />, t: "₹25,000 of unclaimed credit available" },
             ].map((f) => (

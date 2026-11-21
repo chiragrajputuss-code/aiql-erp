@@ -223,14 +223,14 @@ function VendorFollowUps({ drafts }: { drafts: VendorDraft[] }) {
         className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:text-emerald-900"
       >
         <MessageSquareText className="h-3.5 w-3.5" />
-        Vendor follow-up — {drafts.length} message{drafts.length === 1 ? "" : "s"} ready to send
+        Vendor follow-up: {drafts.length} message{drafts.length === 1 ? "" : "s"} ready to send
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div className="mt-2 space-y-2">
           {drafts.map((d, i) => <DraftCard key={i} d={d} />)}
           <p className="text-[10px] text-muted-foreground">
-            Generated from this finding&apos;s evidence — review before sending. No AI involved; the text contains only what the evidence contains.
+            Generated from this finding&apos;s evidence. Review before sending. No AI involved; the text contains only what the evidence contains.
           </p>
         </div>
       )}
@@ -619,7 +619,7 @@ export default function InvestigationsPage() {
             Investigations
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            We investigate your books and surface what deserves attention — with the evidence and the action to take.
+            We investigate your books and surface what deserves attention, with the evidence and the action to take.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -662,7 +662,7 @@ export default function InvestigationsPage() {
           >
             {clients.map((c) => (
               <option key={c.connectionId} value={c.connectionId}>
-                {c.displayName}{c.periodEnd ? ` — ${c.periodEnd.slice(0, 7)}` : ""}
+                {c.displayName}{c.periodEnd ? ` (${c.periodEnd.slice(0, 7)})` : ""}
               </option>
             ))}
           </select>
@@ -684,7 +684,7 @@ export default function InvestigationsPage() {
                 {history.map((h, i) => (
                   <option key={h.runId} value={h.runId}>
                     {h.period}{i === 0 ? " (latest)" : ""}
-                    {h.criticalCount > 0 ? ` — ${h.criticalCount} critical` : ""}
+                    {h.criticalCount > 0 ? `, ${h.criticalCount} critical` : ""}
                   </option>
                 ))}
               </select>
@@ -709,7 +709,7 @@ export default function InvestigationsPage() {
             <Search className="h-10 w-10 text-slate-300 mx-auto mb-3" />
             <p className="font-medium text-slate-600">No investigation has run yet</p>
             <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
-              Upload your GL and GSTR-2B, then run an investigation. We&apos;ll check vendor ITC risk and tell you which credits are in danger — before the reversal hits.
+              Upload your GL and GSTR-2B, then run an investigation. We&apos;ll check vendor ITC risk and tell you which credits are in danger, before the reversal hits.
             </p>
             <Button onClick={runInvestigation} disabled={running} className="mt-4 gap-2">
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
@@ -723,7 +723,7 @@ export default function InvestigationsPage() {
         <>
           {run.status !== "CURRENT" && (
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              Viewing {run.period} — a past period, superseded by a later run. Switch the period selector above to jump back to the latest.
+              Viewing {run.period}, a past period superseded by a later run. Switch the period selector above to jump back to the latest.
             </div>
           )}
 
@@ -851,7 +851,7 @@ export default function InvestigationsPage() {
           {run.outcomes.some((o) => o.status === "skipped") && (
             <div className="text-xs text-muted-foreground">
               {run.outcomes.filter((o) => o.status === "skipped").map((o) => (
-                <p key={o.investigationId}>Skipped <strong>{o.investigationId}</strong> — {o.reason}</p>
+                <p key={o.investigationId}>Skipped <strong>{o.investigationId}</strong>: {o.reason}</p>
               ))}
             </div>
           )}

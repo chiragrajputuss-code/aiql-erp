@@ -80,7 +80,7 @@ export function Step2Intent(props: Step2Props) {
       <div>
         <Label htmlFor="userIntent" className="flex items-center gap-1.5">
           What&apos;s special about this close?
-          <HelpTip text="In English, Hindi or Hinglish — anything you'd tell your CA. The AI builds custom watch tasks from this." />
+          <HelpTip text="In English, Hindi or Hinglish: anything you'd tell your CA. The AI builds custom watch tasks from this." />
         </Label>
         <p className="text-xs text-slate-500 mt-0.5">
           One or two sentences. Mention what to focus on, what to skip, or any one-off events.
@@ -139,7 +139,7 @@ export function Step2Intent(props: Step2Props) {
         </div>
 
         {!hints && !loadingHints && (
-          <p className="text-xs text-slate-500">No suggestions available yet — pick uploads in Step 1 to load context.</p>
+          <p className="text-xs text-slate-500">No suggestions available yet. Pick uploads in Step 1 to load context.</p>
         )}
 
         {hints && hints.suggestions.length === 0 && (
