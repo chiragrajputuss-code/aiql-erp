@@ -1,0 +1,391 @@
+{
+ "gstin": "27AABCB1234K1ZX",
+ "fp": "102026",
+ "version": "GST3.2.1",
+ "hash": "hash",
+ "b2b": [
+  {
+   "ctin": "27AAACM5521Q1Z5",
+   "inv": [
+    {
+     "inum": "BA/101",
+     "idt": "15-10-2026",
+     "val": 141600,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 120000,
+        "camt": 10800,
+        "samt": 10800,
+        "csamt": 0
+       }
+      }
+     ]
+    },
+    {
+     "inum": "BA/102",
+     "idt": "15-10-2026",
+     "val": 53100,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 45000,
+        "camt": 3550,
+        "samt": 3550,
+        "csamt": 0
+       }
+      }
+     ]
+    },
+    {
+     "inum": "BA/107",
+     "idt": "15-10-2026",
+     "val": 24780,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 21000,
+        "camt": 1890,
+        "samt": 1890,
+        "csamt": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ctin": "24AAGCP3312H1ZS",
+   "inv": [
+    {
+     "inum": "BA/103",
+     "idt": "15-10-2026",
+     "val": 103840,
+     "pos": "24",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 88000,
+        "iamt": 15840,
+        "csamt": 0
+       }
+      }
+     ]
+    },
+    {
+     "inum": "BA/110",
+     "idt": "15-10-2026",
+     "val": 30680,
+     "pos": "24",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 26000,
+        "camt": 2340,
+        "samt": 2340,
+        "csamt": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ctin": "27AAKFR9090B1ZZ",
+   "inv": [
+    {
+     "inum": "BA/104",
+     "idt": "15-10-2026",
+     "val": 16380,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 5,
+        "txval": 15600,
+        "camt": 390,
+        "samt": 390,
+        "csamt": 0
+       }
+      }
+     ]
+    },
+    {
+     "inum": "BA/108",
+     "idt": "15-10-2026",
+     "val": 10080,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 12,
+        "txval": 9000,
+        "camt": 540,
+        "samt": 540,
+        "csamt": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ctin": "27AADFS7788L1ZA",
+   "inv": [
+    {
+     "inum": "BA/105",
+     "idt": "15-10-2026",
+     "val": 75520,
+     "pos": "27",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 64000,
+        "camt": 5760,
+        "samt": 5760,
+        "csamt": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ctin": "29AAJCK4545E1ZD",
+   "inv": [
+    {
+     "inum": "BA/106",
+     "idt": "15-10-2026",
+     "val": 37760,
+     "pos": "29",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 32000,
+        "iamt": 5760,
+        "csamt": 0
+       }
+      }
+     ]
+    },
+    {
+     "inum": "BA/109",
+     "idt": "15-10-2026",
+     "val": 14160,
+     "pos": "29",
+     "rchrg": "N",
+     "inv_typ": "R",
+     "itms": [
+      {
+       "num": 1,
+       "itm_det": {
+        "rt": 18,
+        "txval": 12000,
+        "iamt": 2160,
+        "csamt": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "b2cs": [
+  {
+   "sply_ty": "INTRA",
+   "pos": "27",
+   "typ": "OE",
+   "rt": 18,
+   "txval": 18500,
+   "camt": 1665,
+   "samt": 1665,
+   "csamt": 0
+  }
+ ],
+ "hsn": {
+  "hsn_b2b": [
+   {
+    "num": 1,
+    "hsn_sc": "8708",
+    "desc": "Auto parts",
+    "uqc": "NOS",
+    "qty": 400,
+    "rt": 18,
+    "txval": 120000,
+    "iamt": 0,
+    "camt": 10800,
+    "samt": 10800,
+    "csamt": 0
+   },
+   {
+    "num": 2,
+    "hsn_sc": "4016",
+    "desc": "Rubber gaskets",
+    "uqc": "NOS",
+    "qty": 900,
+    "rt": 18,
+    "txval": 45000,
+    "iamt": 0,
+    "camt": 4050,
+    "samt": 4050,
+    "csamt": 0
+   },
+   {
+    "num": 3,
+    "hsn_sc": "8708",
+    "desc": "Auto parts",
+    "uqc": "NOS",
+    "qty": 260,
+    "rt": 18,
+    "txval": 88000,
+    "iamt": 15840,
+    "camt": 0,
+    "samt": 0,
+    "csamt": 0
+   },
+   {
+    "num": 4,
+    "hsn_sc": "4011",
+    "desc": "Tyres",
+    "uqc": "NOS",
+    "qty": 12,
+    "rt": 5,
+    "txval": 15600,
+    "iamt": 0,
+    "camt": 390,
+    "samt": 390,
+    "csamt": 0
+   },
+   {
+    "num": 5,
+    "hsn_sc": "8483",
+    "desc": "Bearings",
+    "uqc": "NOS",
+    "qty": 160,
+    "rt": 18,
+    "txval": 64000,
+    "iamt": 0,
+    "camt": 5760,
+    "samt": 5760,
+    "csamt": 0
+   },
+   {
+    "num": 6,
+    "hsn_sc": "870899",
+    "desc": "Brake pads",
+    "uqc": "NOS",
+    "qty": 80,
+    "rt": 18,
+    "txval": 32000,
+    "iamt": 5760,
+    "camt": 0,
+    "samt": 0,
+    "csamt": 0
+   },
+   {
+    "num": 7,
+    "hsn_sc": "84A1",
+    "desc": "Fasteners",
+    "uqc": "KGS",
+    "qty": 140,
+    "rt": 18,
+    "txval": 21000,
+    "iamt": 0,
+    "camt": 1890,
+    "samt": 1890,
+    "csamt": 0
+   },
+   {
+    "num": 8,
+    "hsn_sc": "998",
+    "desc": "Delivery charges",
+    "uqc": "NA",
+    "qty": 0,
+    "rt": 12,
+    "txval": 9000,
+    "iamt": 0,
+    "camt": 540,
+    "samt": 540,
+    "csamt": 0
+   },
+   {
+    "num": 9,
+    "hsn_sc": "8499",
+    "desc": "Machine parts",
+    "uqc": "NOS",
+    "qty": 30,
+    "rt": 18,
+    "txval": 12000,
+    "iamt": 2160,
+    "camt": 0,
+    "samt": 0,
+    "csamt": 0
+   },
+   {
+    "num": 10,
+    "hsn_sc": "4010",
+    "desc": "Conveyor belts",
+    "uqc": "NOS",
+    "qty": 4,
+    "rt": 18,
+    "txval": 26000,
+    "iamt": 0,
+    "camt": 2340,
+    "samt": 2340,
+    "csamt": 0
+   }
+  ],
+  "hsn_b2c": [
+   {
+    "num": 1,
+    "hsn_sc": "8708",
+    "desc": "Auto parts",
+    "uqc": "NOS",
+    "qty": 50,
+    "rt": 18,
+    "txval": 18500,
+    "iamt": 0,
+    "camt": 1665,
+    "samt": 1665,
+    "csamt": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "status": "PE",
+ "error_msg": "Processed with error",
+ "error_report": {
+  "b2b": [
+   {
+    "ctin": "27AADFS7788L1ZA",
+    "inv": [
+     {
+      "inum": "BA/105",
+      "idt": "15-10-2026",
+      "error_cd": "RET191113",
+      "error_msg": "The GSTIN is invalid"
+     }
+    ]
+   },
+   {
+    "ctin": "29AAJCK4545E1ZD",
+    "inv": [
+     {
+      "inum": "BA/106",
+      "idt": "15-10-2026",
+      "error_cd": "RET191113",
+      "error_msg": "Recipient GSTIN is cancelled"
+     },
+     {
+      "inum": "BA/109",
+      "idt": "15-10-2026",
+      "error_cd": "RET191113",
+      "error_msg": "Recipient GSTIN is cancelled"
+     }
+    ]
+   },
+   {
+    "ctin": "27AAKFR9090B1ZZ",
+    "inv": [
+     {
+      "inum": "BA/104",
+      "idt": "15-10-2026",
+      "error_cd": "RET191106",
+      "error_msg": "Invoice date is beyond the tax period"
+     }
+    ]
+   }
+  ],
+  "hsn": {
+   "hsn_b2b": [
+    {
+     "num": 7,
+     "hsn_sc": "84A1",
+     "error_msg": "The HSN code entered is not valid"
+    },
+    {
+     "num": 8,
+     "hsn_sc": "998",
+     "error_msg": "The HSN code entered is not valid"
+    },
+    {
+     "num": 9,
+     "hsn_sc": "8499",
+     "error_msg": "The HSN code entered is not valid"
+    }
+   ]
+  }
+ }
+}

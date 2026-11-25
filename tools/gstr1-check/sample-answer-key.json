@@ -1,0 +1,13 @@
+{
+ "badGstinInvoice": "BA/105",
+ "badGstin": "27AADFS7788L1ZA",
+ "badHsnLines": [
+  "84A1",
+  "998",
+  "8499"
+ ],
+ "taxMismatchInvoice": "BA/102",
+ "posMismatchInvoice": "BA/110",
+ "duplicateHsnCombo": "8708 NOS 18% appears on lines 1 and 3",
+ "serviceUqcOk": "998 uses NA, which is right for a service; it is flagged for its digit count"
+}

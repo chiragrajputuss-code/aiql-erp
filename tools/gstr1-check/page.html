@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSTR-1 Check | AcctQAI</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #14202e; --muted: #5b6878; --line: #e3e7ec;
+    --navy: #1b3a5c; --red: #b42318; --red-bg: #fef3f2; --amber: #b54708; --amber-bg: #fffaeb;
+    --green: #067647; --green-bg: #ecfdf3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; opacity: .8; font-size: 13px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  select, input[type=file] { font: inherit; }
+  .drop { border: 2px dashed #b8c2cf; border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; flex: 1; min-width: 260px; background: #fbfcfd; }
+  .drop.over { border-color: var(--navy); background: #eef3f8; }
+  .drop strong { display: block; font-size: 16px; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .privacy { font-size: 13px; color: var(--green); margin-top: 10px; }
+  .headline { border-left: 6px solid var(--red); background: var(--red-bg); }
+  .headline.clean { border-left-color: var(--green); background: var(--green-bg); }
+  .headline h2 { margin: 0 0 6px; font-size: 20px; }
+  .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 150px; }
+  .kpi b { display: block; font-size: 20px; }
+  .kpi span { font-size: 12px; color: var(--muted); }
+  h3 { margin: 0 0 10px; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 13px; margin: -6px 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .tag.dropped { background: var(--red-bg); color: var(--red); }
+  .tag.warn { background: var(--amber-bg); color: var(--amber); }
+  .bad { color: var(--red); font-weight: 600; }
+  .ok { color: var(--green); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .hidden { display: none; }
+  .note { font-size: 13px; color: var(--muted); }
+  .st { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .st.active { color: var(--green); } .st.cancelled { color: var(--red); } .st.unknown { color: var(--muted); }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .acts button { padding: 4px 10px; font-size: 13px; }
+  .progress { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 4px 0 12px; font-size: 14px; }
+  .fix { color: var(--muted); font-size: 13px; }
+  #home::placeholder { text-transform: none; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+  @media print {
+    header, .controls, button { display: none !important; }
+    body { background: #fff; }
+    .card { border: none; padding: 0 0 12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>GSTR-1 check before upload</h1>
+  <p>Find the bills and HSN lines the GST portal will drop, before they cause a total mismatch.</p>
+</header>
+<main>
+  <section class="card controls">
+    <div class="row">
+      <div class="drop" id="drop" tabindex="0">
+        <strong>Drop GSTR-1 files here</strong>
+        <span class="muted">JSON, CSV or Tally XML. Several files at once is fine (for example B2B and HSN sheets). Add the portal's error report (.zip) to see what it rejected.</span>
+        <input type="file" id="file" accept=".json,.csv,.xml,.txt,.zip,application/json,text/csv,text/xml,application/zip" multiple class="hidden">
+      </div>
+      <div>
+        <label for="home">Client's own GSTIN (needed for CSV files)</label>
+        <input id="home" placeholder="e.g. 27AABCB1234K1ZX" maxlength="15" style="font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;text-transform:uppercase">
+        <div style="height:12px"></div>
+        <label for="aato">Client turnover (last year)</label>
+        <select id="aato">
+          <option value="4">Up to ₹5 crore (4 digit HSN)</option>
+          <option value="6">Above ₹5 crore (6 digit HSN)</option>
+        </select>
+        <div style="height:12px"></div>
+        <label for="master">Newer HSN list from the portal (optional, CSV)</label>
+        <input type="file" id="master" accept=".csv,.txt">
+        <div class="note" id="masterNote">Loading the official HSN list…</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <select id="sampleKind" aria-label="Sample format">
+        <option value="json">Sample: GSTR-1 JSON</option>
+        <option value="offline">Sample: offline tool CSVs</option>
+        <option value="register">Sample: sales register CSV</option>
+        <option value="xml">Sample: Tally XML (beta)</option>
+        <option value="portal">Sample: JSON + portal error report</option>
+      </select>
+      <button id="sample">Try the sample</button>
+      <button id="csv" class="hidden">Download for Excel</button>
+      <button id="print" class="hidden">Print or save as PDF</button>
+    </div>
+    <div class="privacy">Runs only on this computer. The file is never uploaded anywhere.</div>
+  </section>
+
+  <div id="out"></div>
+
+  <footer>AcctQAI · Prototype · Checks are a guide, the CA makes the final call.</footer>
+</main>
+
+<script>/*CORE*/</script>
+<script>window.SAMPLE = /*SAMPLE*/null;</script>
+<script>window.HSN_MASTER = /*HSN*/null;</script>
+<script>window.SAMPLES = /*SAMPLES*/null;</script>
+<script>/*ERRORS*/</script>
+<script>/*FORMATS*/</script>
+<script>
+(function () {
+  const C = window.GSTR1Check;
+  const $ = (id) => document.getElementById(id);
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let master = null, last = null;
+  if (window.HSN_MASTER && window.HSN_MASTER.codes) {
+    master = new Map(Object.entries(window.HSN_MASTER.codes));
+    const d = new Date(window.HSN_MASTER.updated);
+    const when = isNaN(d) ? "" : `, GST portal list of ${d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`;
+    setTimeout(() => { $("masterNote").textContent = `Built in: ${master.size.toLocaleString("en-IN")} official HSN/SAC codes${when}.`; }, 0);
+  }
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const period = (fp) => /^\d{6}$/.test(fp || "") ? `${MONTHS[+fp.slice(0, 2) - 1] || fp.slice(0, 2)} ${fp.slice(2)}` : fp;
+
+  // GSTIN statuses the CA has checked, remembered on this computer only.
+  // Cancelled stays cancelled. Active is re-checked after 30 days.
+  const STORE = "acctqai.gstr1check.gstinStatus.v1";
+  const ACTIVE_DAYS = 30;
+  const PORTAL = "https://services.gst.gov.in/services/searchtp";
+  let memory = {};
+  try { memory = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { memory = {}; }
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(memory)); } catch (e) { /* private window: keep in memory only */ } };
+  const statusOf = (g) => {
+    const m = memory[g];
+    if (!m) return { status: "unknown" };
+    if (m.status === "active" && Date.now() - m.at > ACTIVE_DAYS * 864e5) return { status: "unknown", stale: true };
+    return m;
+  };
+  const cancelledMap = () => new Map(Object.entries(memory).filter(([, v]) => v.status === "cancelled").map(([g, v]) => [g, { date: v.date || null }]));
+  const daysAgo = (t) => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
+
+  const KIND = { portal: "Portal rejected", cancelled: "Cancelled buyer", pos: "Place of supply", gstin: "Buyer GSTIN", hsn: "HSN code", rate: "GST rate", tax: "Tax amount", uqc: "Unit (UQC)", duplicate: "Duplicate" };
+
+  // files: [{ name, text }] -> one GSTR-1 shape, then the checks.
+  let lastFiles = null;
+  function runFiles(files, label) {
+    lastFiles = { files, label };
+    const home = $("home").value.trim().toUpperCase();
+    const { json, report, portalErrors } = window.GSTR1Formats.fromFiles(files, { home });
+    // Buyers the portal rejected for their GSTIN are remembered as cancelled,
+    // so next month they are caught before upload.
+    let learned = 0;
+    for (const rec of portalErrors || []) {
+      if (rec.kind === "gstin" && rec.ctin && C.checkGstin(rec.ctin).ok && !memory[rec.ctin]) {
+        memory[rec.ctin] = { status: "cancelled", date: null, at: Date.now(), source: "portal" };
+        learned++;
+      }
+    }
+    if (learned) save();
+    run(json, label || files.map((f) => f.name).join(", "), { report, portalErrors, learned, freshPortal: true });
+  }
+
+  function run(json, name, opts = {}) {
+    const same = last && last.json === json;
+    last = { json, name, report: opts.report || (same ? last.report : null), portalErrors: opts.portalErrors || (same ? last.portalErrors : null), learned: opts.learned ?? (same ? last.learned : 0), firstPortal: same ? last.firstPortal : null };
+    let r;
+    // The first comparison with the portal is kept as it was: it is the honest
+    // score of what the checker predicted before learning from the report.
+    try {
+      const opts2 = { minDigits: Number($("aato").value), master, portalErrors: last.portalErrors };
+      if (last.portalErrors && opts.freshPortal) {
+        const learnedNow = new Set(Object.entries(memory).filter(([, v]) => v.source === "portal" && Date.now() - v.at < 5000).map(([g]) => g));
+        last.firstPortal = C.analyse(json, { ...opts2, cancelled: new Map([...cancelledMap()].filter(([g]) => !learnedNow.has(g))) }).portal;
+      }
+      r = C.analyse(json, { ...opts2, cancelled: cancelledMap() });
+      if (last.firstPortal) r.portalFirst = last.firstPortal;
+    }
+    catch (e) { $("out").innerHTML = `<section class="card headline"><h2>Could not read this file</h2><p>${esc(e.message)}. Is it a GSTR-1 JSON?</p></section>`; return; }
+    render(r, name, opts.keepScroll, last.report, json._derivedHsn);
+    last.result = r;
+    $("print").classList.remove("hidden");
+    $("csv").classList.remove("hidden");
+  }
+
+  function render(r, name, keepScroll, report, derivedHsn) {
+    const dropped = r.issues.filter((i) => i.dropped);
+    const warns = r.issues.filter((i) => !i.dropped);
+    const gap = r.totals.reduce((a, t) => a + Math.abs(t.diffAfterPortal.txval), 0);
+    const clean = dropped.length === 0;
+
+    let h = "";
+    if (report && report.length) {
+      h += `<section class="card"><h3>Files read</h3><div class="scroll"><table><tr><th>File</th><th>Read as</th><th>What was found</th></tr>
+        ${report.map((f) => `<tr><td>${esc(f.name)}</td><td>${esc(f.kind.toUpperCase())}${f.beta ? ' <span class="tag warn">beta</span>' : ""}</td><td>${f.problem ? `<span class="bad">${esc(f.problem)}</span>` : esc(f.note)}</td></tr>`).join("")}
+      </table></div>
+      ${derivedHsn ? `<p class="note">These files have no separate HSN summary, so it was built from the bills. Invalid HSN codes are still caught. The "difference as filed" column will be zero by design.</p>` : ""}
+      ${!r.gstin && !(last.json && last.json._homeState) ? `<p class="note">Add the client's own GSTIN above for the place of supply check.</p>` : ""}
+      </section>`;
+    }
+    if (r.portal) {
+      const f = r.portalFirst || r.portal;
+      h += `<section class="card"><h3>Portal error report vs this checker</h3>
+        <div class="kpis" style="margin-top:0">
+          <div class="kpi"><b>${f.total}</b><span>records the portal rejected</span></div>
+          <div class="kpi"><b class="ok">${f.predicted}</b><span>the checker had predicted</span></div>
+          <div class="kpi"><b class="${f.missed ? "bad" : "ok"}">${f.missed}</b><span>the checker missed</span></div>
+          ${f.unmatched.length ? `<div class="kpi"><b>${f.unmatched.length}</b><span>not found in your GSTR-1 file</span></div>` : ""}
+        </div>
+        <p class="note">${f.missed ? "Missed ones are marked Portal rejected below. Please share this report with AcctQAI so the checker learns that rule." : "Every rejection was predicted before upload."} After fixing, upload only the corrected invoices: re-uploading the whole file creates duplicates.
+        ${last.learned ? ` ${last.learned} buyer GSTIN${last.learned === 1 ? "" : "s"} rejected by the portal ${last.learned === 1 ? "is" : "are"} now remembered as cancelled, so next month ${last.learned === 1 ? "it is" : "they are"} caught before upload.` : ""}</p>
+        ${r.portal.unmatched.length ? `<div class="scroll"><table><tr><th>Section</th><th>Buyer GSTIN</th><th>Invoice / HSN</th><th>Portal message</th></tr>
+          ${r.portal.unmatched.map((u) => `<tr><td>${esc(u.section.toUpperCase())}</td><td>${esc(u.ctin)}</td><td>${esc(u.inum || u.hsn)}</td><td>${esc(u.code ? u.code + ": " : "")}${esc(u.msg)}</td></tr>`).join("")}</table></div>` : ""}
+      </section>`;
+    }
+    h += `<section class="card headline ${clean ? "clean" : ""}">
+      <h2>${clean ? "No lines will be dropped by the portal" : `${dropped.length} ${dropped.length === 1 ? "entry" : "entries"} will be dropped by the portal`}</h2>
+      <div>${esc(name)}${r.gstin ? ` · GSTIN ${esc(r.gstin)}` : ""}${r.period ? ` · Period ${esc(period(r.period))}` : ""}</div>
+      <div class="kpis">
+        <div class="kpi"><b class="${r.droppedBills.count ? "bad" : "ok"}">${inr(r.droppedBills.txval)}</b><span>${r.droppedBills.count} ${r.droppedBills.count === 1 ? "bill" : "bills"} dropped (taxable)</span></div>
+        <div class="kpi"><b class="${r.droppedHsn.count ? "bad" : "ok"}">${inr(r.droppedHsn.txval)}</b><span>${r.droppedHsn.count} HSN ${r.droppedHsn.count === 1 ? "line" : "lines"} dropped (taxable)</span></div>
+        <div class="kpi"><b>${warns.length}</b><span>Other things to check</span></div>
+        <div class="kpi"><b>${r.counts.b2b}</b><span>B2B invoices · ${r.counts.hsnLines} HSN lines</span></div>
+      </div>
+      ${clean ? "" : `<p style="margin:12px 0 0">Fix these before uploading. Otherwise the portal leaves them out and the HSN summary will not match the invoices${gap ? `, a gap of ${inr(gap)} taxable value` : ""}.</p>`}
+    </section>`;
+
+    if (dropped.length) {
+      h += `<section class="card"><h3>Fix before upload</h3><p class="sub">The portal does not accept these. Each one is part of your total mismatch.</p><div class="scroll"><table>
+        <tr><th>Problem</th><th>Where</th><th>What is wrong / what to do</th><th class="num">Taxable</th><th class="num">Tax</th></tr>
+        ${dropped.map((i) => `<tr><td><span class="tag dropped">${KIND[i.kind] || i.kind}</span>${i.confirmed && !i.missedByUs ? `<div class="st active" style="margin-top:4px">Portal confirmed</div>` : ""}</td><td>${esc(i.where)}</td><td>${esc(i.reason)}<div class="fix">${esc(i.fix)}</div>${i.portalMsg ? `<div class="fix">Portal: ${esc(i.portalMsg)}</div>` : ""}</td><td class="num">${inr(i.txval)}</td><td class="num">${inr(i.tax)}</td></tr>`).join("")}
+      </table></div></section>`;
+    }
+
+    h += `<section class="card"><h3>Totals: invoices vs HSN summary</h3><p class="sub">What you filed, and what the portal will see after it drops the entries above.</p><div class="scroll"><table>
+      <tr><th>Tab</th><th class="num">Invoices</th><th class="num">HSN summary</th><th class="num">Difference as filed</th><th class="num">Invoices after drop</th><th class="num">HSN after drop</th><th class="num">Difference after drop</th></tr>
+      ${r.totals.map((t) => `<tr><td><b>${esc(t.label)}</b></td>
+        <td class="num">${inr(t.docs.txval)}</td><td class="num">${inr(t.hsn.txval)}</td>
+        <td class="num ${Math.abs(t.diffAsFiled.txval) > r.tolerance ? "bad" : "ok"}">${inr(t.diffAsFiled.txval)}</td>
+        <td class="num">${inr(t.docsAfterPortal.txval)}</td><td class="num">${inr(t.hsnAfterPortal.txval)}</td>
+        <td class="num ${Math.abs(t.diffAfterPortal.txval) > r.tolerance ? "bad" : "ok"}">${inr(t.diffAfterPortal.txval)}</td></tr>`).join("")}
+    </table></div><p class="note">Taxable values shown. The portal compares tax amounts the same way.</p></section>`;
+
+    if (warns.length) {
+      h += `<section class="card"><h3>Also worth checking</h3><p class="sub">These may not be dropped, but they often cause warnings or wrong tax.</p><div class="scroll"><table>
+        <tr><th>Type</th><th>Where</th><th>Note</th><th class="num">Taxable</th></tr>
+        ${warns.map((i) => `<tr><td><span class="tag warn">${KIND[i.kind] || i.kind}</span></td><td>${esc(i.where)}</td><td>${esc(i.reason)}<div class="fix">${esc(i.fix)}</div></td><td class="num">${inr(i.txval)}</td></tr>`).join("")}
+      </table></div></section>`;
+    }
+
+    if (r.hsnLines.length) {
+      h += `<section class="card"><h3>HSN codes used (${r.hsnLines.length})</h3><p class="sub">Your item name next to what the code officially means. A code can be valid and still be wrong for the item, so read this column once.</p><div class="scroll"><table>
+        <tr><th>Line</th><th>HSN</th><th>Your item</th><th>Official meaning of this code</th><th class="num">Taxable</th></tr>
+        ${r.hsnLines.map((l) => `<tr><td>${esc(l.num)}${l.section !== "all" ? ` <span class="muted">${esc(l.section.toUpperCase())}</span>` : ""}</td><td class="${l.ok ? "" : "bad"}">${esc(l.hsn)}</td><td>${esc(l.desc)}</td><td class="${l.official ? "" : "muted"}">${l.official ? esc(l.official.length > 160 ? l.official.slice(0, 160) + "…" : l.official) : (l.ok ? "-" : "Not a valid code")}</td><td class="num">${inr(l.txval)}</td></tr>`).join("")}
+      </table></div></section>`;
+    }
+
+    const list = r.buyerGstins.filter((b) => b.formatOk).sort((x, y) => y.txval - x.txval);
+    const st = list.map((b) => ({ ...b, s: statusOf(b.gstin) }));
+    const nAct = st.filter((b) => b.s.status === "active").length;
+    const nCan = st.filter((b) => b.s.status === "cancelled").length;
+    const nUnk = st.length - nAct - nCan;
+    h += `<section class="card"><h3>Buyer GSTINs: cancelled or active? (${list.length})</h3>
+      <p class="sub">A cancelled buyer GSTIN is the other common reason for dropped bills. Click Check on portal: the GSTIN is copied and the GST search page opens. Paste it, read the status, then mark it here. This computer remembers it, so next month only new buyers need checking.</p>
+      <div class="progress">
+        <span class="st active">${nAct} active</span><span class="st cancelled">${nCan} cancelled</span><span class="st unknown">${nUnk} not checked</span>
+        ${nUnk ? `<button id="next" class="primary">Check next unchecked</button>` : `<span class="ok">All buyers checked</span>`}
+        <button id="copy">Copy all GSTINs</button>
+        ${Object.keys(memory).length ? `<button id="forget">Forget remembered statuses (${Object.keys(memory).length})</button>` : ""}
+      </div>
+      <div class="scroll"><table><tr><th>GSTIN</th><th class="num">Bills</th><th class="num">B2B taxable</th><th>Status</th><th>Actions</th></tr>
+      ${st.map((b) => `<tr>
+        <td>${esc(b.gstin)}</td><td class="num">${b.invoices}</td><td class="num">${inr(b.txval)}</td>
+        <td>${b.s.status === "active" ? `<span class="st active">Active</span> <span class="muted">${daysAgo(b.s.at)}</span>`
+          : b.s.status === "cancelled" ? `<span class="st cancelled">Cancelled${b.s.date ? " from " + esc(b.s.date) : ""}</span>${b.s.source === "portal" ? ` <span class="muted">from portal report</span>` : ""}`
+          : `<span class="st unknown">${b.s.stale ? "Re-check (over 30 days)" : "Not checked"}</span>`}</td>
+        <td><div class="acts">
+          <button data-portal="${esc(b.gstin)}">Check on portal</button>
+          <button data-mark="active" data-g="${esc(b.gstin)}">Active</button>
+          <button data-mark="cancelled" data-g="${esc(b.gstin)}">Cancelled</button>
+          ${b.s.status !== "unknown" ? `<button data-mark="clear" data-g="${esc(b.gstin)}">Undo</button>` : ""}
+        </div></td></tr>`).join("")}</table></div>
+      <p class="note">Only you see these marks. Nothing is sent anywhere. Automatic checking of every GSTIN at once is possible with a paid verification service.</p></section>`;
+
+    if (!r.masterLoaded) {
+      h += `<p class="note">The official HSN list is not available, so codes were checked for format only.</p>`;
+    }
+
+    $("out").innerHTML = h;
+    const copy = $("copy");
+    if (copy) copy.onclick = () => {
+      navigator.clipboard?.writeText(list.map((b) => b.gstin).join("\n"));
+      copy.textContent = "Copied";
+    };
+    const fg = $("forget");
+    if (fg) fg.onclick = () => {
+      if (!confirm("Forget every GSTIN status remembered on this computer?")) return;
+      memory = {}; save();
+      run(last.json, last.name, { keepScroll: true });
+    };
+    const openPortal = (g) => {
+      try { navigator.clipboard?.writeText(g); } catch (e) { /* clipboard blocked: GSTIN is visible to copy by hand */ }
+      window.open(PORTAL, "gstportal");
+    };
+    $("out").querySelectorAll("[data-portal]").forEach((el) => { el.onclick = () => { openPortal(el.dataset.portal); el.textContent = "Copied, opened"; }; });
+    const nx = $("next");
+    if (nx) nx.onclick = () => {
+      const g = st.find((b) => b.s.status === "unknown");
+      if (!g) return;
+      openPortal(g.gstin);
+      nx.textContent = `Copied ${g.gstin}, now mark it below`;
+    };
+    $("out").querySelectorAll("[data-mark]").forEach((el) => {
+      el.onclick = () => {
+        const g = el.dataset.g, kind = el.dataset.mark;
+        if (kind === "clear") delete memory[g];
+        else if (kind === "active") memory[g] = { status: "active", at: Date.now() };
+        else {
+          const d = prompt(`Cancellation date shown on the portal for ${g} (DD-MM-YYYY).\nLeave blank if not shown.`, "");
+          if (d === null) return;
+          const date = /^\d{2}-\d{2}-\d{4}$/.test(d.trim()) ? d.trim() : null;
+          memory[g] = { status: "cancelled", date, at: Date.now() };
+        }
+        save();
+        const y = window.scrollY;
+        run(last.json, last.name, { keepScroll: true, report: last.report });
+        window.scrollTo(0, y);
+      };
+    });
+    if (!keepScroll) window.scrollTo({ top: $("out").offsetTop - 10, behavior: "smooth" });
+  }
+
+  function readFiles(list) {
+    const files = [...list];
+    if (!files.length) return;
+    const inflateRaw = async (u8) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    const load = async (f) => {
+      const head = new Uint8Array(await f.slice(0, 2).arrayBuffer());
+      if (/\.zip$/i.test(f.name) || (head[0] === 0x50 && head[1] === 0x4b)) {
+        const inner = await window.GSTR1Errors.unzip(new Uint8Array(await f.arrayBuffer()), inflateRaw);
+        return inner.filter((x) => /\.(json|csv|xml|txt)$/i.test(x.name)).map((x) => ({ name: `${f.name} › ${x.name}`, text: x.text }));
+      }
+      return [{ name: f.name, text: await f.text() }];
+    };
+    Promise.all(files.map(load))
+      .then((loaded) => runFiles(loaded.flat()))
+      .catch((e) => { $("out").innerHTML = `<section class="card headline"><h2>Could not read the file</h2><p>${esc(e.message)}</p></section>`; });
+  }
+
+  const drop = $("drop");
+  drop.onclick = () => $("file").click();
+  drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") $("file").click(); };
+  $("file").onchange = (e) => readFiles(e.target.files);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); readFiles(e.dataTransfer.files); };
+  $("sample").onclick = () => {
+    const k = $("sampleKind").value;
+    if (k === "json") return runFiles([{ name: "sample-gstr1.json", text: JSON.stringify(window.SAMPLE) }], "Sample: Bharat Auto Traders, Oct 2026 · GSTR-1 JSON");
+    const S = window.SAMPLES || {};
+    const sets = {
+      offline: ["offline-b2b.csv", "offline-b2cs.csv", "offline-hsn-b2b.csv", "offline-hsn-b2c.csv"],
+      register: ["sales-register.csv"],
+      xml: ["tally-daybook.xml"],
+      portal: ["portal-error-report.json"],
+    };
+    if (k === "portal") {
+      return runFiles([{ name: "sample-gstr1.json", text: JSON.stringify(window.SAMPLE) }, { name: "portal-error-report.json", text: S["portal-error-report.json"] || "" }], "Sample: Bharat Auto Traders, Oct 2026 · with portal error report");
+    }
+    if (k === "offline" && !$("home").value) $("home").value = window.SAMPLE.gstin;
+    runFiles(sets[k].map((n) => ({ name: n, text: S[n] || "" })), `Sample: Bharat Auto Traders, Oct 2026 · ${$("sampleKind").selectedOptions[0].text.replace("Sample: ", "")}`);
+  };
+  $("home").onchange = () => lastFiles && runFiles(lastFiles.files, lastFiles.label);
+  $("aato").onchange = () => last && run(last.json, last.name, { report: last.report });
+  $("print").onclick = () => window.print();
+  $("csv").onclick = () => {
+    if (!last || !last.result) return;
+    const blob = new Blob([C.toCsv(last.result)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `gstr1-check-${last.result.gstin || "file"}-${last.result.period || ""}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("master").onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const fresh = C.loadMaster(rd.result);
+      if (fresh.size) master = new Map([...fresh].map((k) => [k, (master && master.get && master.get(k)) || ""]));
+      $("masterNote").textContent = fresh.size ? `Using your file: ${fresh.size.toLocaleString("en-IN")} HSN codes.` : "No HSN codes found in that file. Still using the built-in list.";
+      if (last) run(last.json, last.name, { report: last.report });
+    };
+    rd.readAsText(f);
+  };
+})();
+</script>
+</body>
+</html>
