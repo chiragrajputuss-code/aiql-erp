@@ -20,8 +20,8 @@ function makeExcel(headers: string[], rows: unknown[][]): Buffer {
 // ─── Canonical schema ─────────────────────────────────────────────────────────
 
 describe("CANONICAL_SCHEMA", () => {
-  it("has exactly 24 columns", () => {
-    expect(Object.keys(CANONICAL_SCHEMA)).toHaveLength(24);
+  it("has exactly 25 columns", () => {
+    expect(Object.keys(CANONICAL_SCHEMA)).toHaveLength(25);
   });
 
   it("transaction_date is required", () => {
@@ -329,6 +329,30 @@ describe("redundancy-resolver", () => {
 });
 
 // ─── Validator ────────────────────────────────────────────────────────────────
+
+describe("Tally voucher register with GST columns", () => {
+  const money = ["8512.68", "2497.42", "6090.94", "2749.95", "156.31", "10.48"];
+
+  it("does not guess CGST / SGST / IGST / Gross Total as the voucher amount", () => {
+    for (const h of ["CGST", "SGST", "IGST", "Gross Total", "Round Off", "CGST Amount", "Party GSTIN", "HSN/SAC"]) {
+      expect(mapColumn(h, money).canonicalName, h).toBeNull();
+    }
+  });
+
+  it("maps Total GST to tax_amount", () => {
+    expect(mapColumn("Total GST", money).canonicalName).toBe("tax_amount");
+  });
+
+  it("drops every net_amount column when debit and credit exist", () => {
+    const resolved = resolveRedundancy([
+      { originalName: "Debit", canonicalName: "debit_amount", confidence: 1, detectionMethod: "exact" },
+      { originalName: "Credit", canonicalName: "credit_amount", confidence: 1, detectionMethod: "exact" },
+      { originalName: "Net Amount", canonicalName: "net_amount", confidence: 1, detectionMethod: "exact" },
+      { originalName: "Invoice Value", canonicalName: "net_amount", confidence: 0.9, detectionMethod: "inference" },
+    ]);
+    expect(resolved.filter((m) => m.canonicalName === "net_amount" && !m.dropped)).toHaveLength(0);
+  });
+});
 
 describe("validator", () => {
   function resolvedFrom(pairs: Array<[string, string | null, boolean]>) {

@@ -47,7 +47,16 @@ function buildNotFiledFinding(gaps: ReconGap[], period: string): Finding | null 
   const relevant = gaps.filter((g) => g.code === "G2BGL-002");
   if (relevant.length === 0) return null;
 
-  const totalAtRisk = sumVariance(relevant);
+  // ITC is the GST on the bills. When the ledger carries a tax column we
+  // report that; otherwise we only know the purchase value and say so, rather
+  // than call the whole bill "ITC".
+  const itcKnown    = relevant.every((g) => typeof g.itcAmount === "number");
+  const totalAtRisk = itcKnown
+    ? relevant.reduce((s, g) => s + (g.itcAmount ?? 0), 0)
+    : sumVariance(relevant);
+  const atRiskText  = itcKnown
+    ? `${rupees(totalAtRisk)} ITC at risk`
+    : `ITC on ${rupees(totalAtRisk)} of purchases at risk`;
   const vendors = [...new Set(relevant.map((g) => g.party).filter(Boolean))] as string[];
   const anyCritical = relevant.some((g) => g.severity === "critical");
   const severity: FindingSeverity = anyCritical ? "critical" : "warning";
@@ -58,7 +67,7 @@ function buildNotFiledFinding(gaps: ReconGap[], period: string): Finding | null 
     code:     "GST-ITC-002",
     category: "compliance",
     severity,
-    title:    `${relevant.length} purchase invoice${relevant.length > 1 ? "s" : ""} not in GSTR-2B: ${rupees(totalAtRisk)} ITC at risk`,
+    title:    `${relevant.length} purchase invoice${relevant.length > 1 ? "s" : ""} not in GSTR-2B: ${atRiskText}`,
     impactRs: totalAtRisk,
     businessQuestion: BUSINESS_QUESTION,
     evidence: relevant.map((g) => evidenceFromGap(g, "gl_vs_gstr2b")),
@@ -66,14 +75,16 @@ function buildNotFiledFinding(gaps: ReconGap[], period: string): Finding | null 
       action:          `Follow up with ${vendorLabel} to file their GSTR-1 for ${period}; hold further payments until the invoices appear in GSTR-2B.`,
       owner:           "Finance Manager",
       priority:        anyCritical ? "today" : "this_week",
-      expectedBenefit: `Protect ${rupees(totalAtRisk)} of Input Tax Credit from being blocked or reversed.`,
+      expectedBenefit: itcKnown
+        ? `Protect ${rupees(totalAtRisk)} of Input Tax Credit from being blocked or reversed.`
+        : `Protect the Input Tax Credit on ${rupees(totalAtRisk)} of purchases from being blocked or reversed.`,
       deadline:        "Before this month's GSTR-3B filing",
     },
     verificationSteps: [
       "Open the GSTN portal → Returns → GSTR-2B for the period and search each invoice number.",
       "Confirm the supplier's GSTIN status is Active and their GSTR-1 for the period is filed.",
     ],
-    conclusion:   `${relevant.length} invoice${relevant.length > 1 ? "s" : ""} booked in your GL (${vendorLabel}) do not appear in GSTR-2B for ${period}. The likely cause is that the supplier has not filed GSTR-1, putting ${rupees(totalAtRisk)} of ITC at risk.`,
+    conclusion:   `${relevant.length} invoice${relevant.length > 1 ? "s" : ""} booked in your GL (${vendorLabel}) do not appear in GSTR-2B for ${period}. The likely cause is that the supplier has not filed GSTR-1, putting ${itcKnown ? `${rupees(totalAtRisk)} of ITC` : `the ITC on ${rupees(totalAtRisk)} of purchases`} at risk.`,
     resolvesWhen: `All listed invoices appear in GSTR-2B for ${period} (i.e. the suppliers file their GSTR-1).`,
     status:       "open",
   };
@@ -110,7 +121,9 @@ function buildExpectedLaterFinding(
     category: "operations",
     severity: "info",
     title:    `${gaps.length} invoice${gaps.length > 1 ? "s" : ""} not yet in GSTR-2B: expected next period, not at risk`,
-    impactRs: totalPending,
+    // 0 = no ₹ impact. The amount is in the evidence; putting it here would add
+    // "not at risk" money to the practice-wide "at risk" total.
+    impactRs: 0,
     businessQuestion: BUSINESS_QUESTION,
     evidence,
     recommendation: {
@@ -169,7 +182,12 @@ function buildUnbookedFinding(gaps: ReconGap[], period: string): Finding | null 
   const relevant = gaps.filter((g) => g.code === "G2BGL-003");
   if (relevant.length === 0) return null;
 
-  const totalAvailable = sumVariance(relevant);
+  // GST on these invoices (from 2B itself), not their bill value. A practising
+  // CA's point (22 Nov 2026): the credit can usually be claimed later, so the
+  // real question is whether the expense is missing from the books or the
+  // invoice is not the client's at all. Say that, not "money left on the table".
+  const purchaseValue  = sumVariance(relevant);
+  const totalAvailable = relevant.reduce((s, g) => s + (g.itcAmount ?? 0), 0) || purchaseValue;
   const vendors = [...new Set(relevant.map((g) => g.party).filter(Boolean))] as string[];
   const vendorLabel = vendors.length > 0 ? vendors.slice(0, 3).join(", ") : "suppliers";
 
@@ -177,15 +195,15 @@ function buildUnbookedFinding(gaps: ReconGap[], period: string): Finding | null 
     code:     "GST-ITC-003",
     category: "opportunity",
     severity: "opportunity",
-    title:    `${rupees(totalAvailable)} ITC available in GSTR-2B but not booked in GL`,
+    title:    `${relevant.length} invoice${relevant.length > 1 ? "s" : ""} in GSTR-2B not in the books: ${rupees(purchaseValue)} of purchases, ${rupees(totalAvailable)} GST`,
     impactRs: totalAvailable,
     businessQuestion: BUSINESS_QUESTION,
     evidence: relevant.map((g) => evidenceFromGap(g, "gl_vs_gstr2b")),
     recommendation: {
-      action:          `Book the missing purchase invoices from ${vendorLabel} so the available ITC can be claimed.`,
+      action:          `Ask the client about each invoice from ${vendorLabel}. If the purchase is real, book it: the expense is also missing from profit. If it is not theirs, reject it in IMS.`,
       owner:           "Accountant",
       priority:        "this_week",
-      expectedBenefit: `Claim ${rupees(totalAvailable)} of Input Tax Credit currently left on the table.`,
+      expectedBenefit: `Books that match GSTR-2B: ${rupees(purchaseValue)} of expenses accounted for and ${rupees(totalAvailable)} of credit decided, not left open.`,
       deadline:        "Before this month's GSTR-3B filing",
     },
     verificationSteps: [
@@ -238,7 +256,9 @@ function buildOverallVarianceFinding(gaps: ReconGap[], period: string): Finding 
     category: "compliance",
     severity: gap.severity === "critical" ? "warning" : "info",
     title:    `Overall GL purchases differ from GSTR-2B taxable value by ${rupees(gap.variance)}`,
-    impactRs: gap.variance,
+    // The individual gaps above already carry their amounts; counting the
+    // month's total difference again would double the practice-wide figure.
+    impactRs: null,
     businessQuestion: BUSINESS_QUESTION,
     evidence: [evidenceFromGap(gap, "gl_vs_gstr2b")],
     recommendation: {
@@ -274,7 +294,10 @@ export const GST_VENDOR_ITC: InvestigationDefinition = {
     const [glRows, gstrRows, trailingRows] = await Promise.all([
       gl.getRawRows(), itc.getRows(), itc.getTrailingRows(6),
     ]);
-    const recon = reconcileGlGstr2B(glRows, gstrRows, gl.getConnectionId());
+    const recon = reconcileGlGstr2B(glRows, gstrRows, gl.getConnectionId(), {
+      periodStart: ctx.period.start,
+      periodEnd:   ctx.period.end,
+    });
     const period = ctx.period.label;
 
     // Split "not filed" gaps by filing pattern: a vendor with a habitual-late

@@ -126,6 +126,71 @@ describe("buildBusinessContext — explicit connectionId (practice mode)", () =>
   });
 });
 
+// A client's book with GSTR-2B files attached to it (WorkspaceDocuments).
+function book(id: string, twoB: Array<{ start: string; end: string; table?: string; createdAt?: string }>) {
+  return {
+    id,
+    uploadedFile: { documentType: "GL", tableName: `upload_${id}`, periodStart: new Date("2026-04-01"), periodEnd: new Date("2026-10-31"), createdAt: new Date("2026-11-01") },
+    workspaceDocuments: twoB.map((d, i) => ({
+      documentType: "GSTR_2B", tableName: d.table ?? `doc_${id}_${i}`,
+      periodStart: new Date(d.start), periodEnd: new Date(d.end), createdAt: new Date(d.createdAt ?? "2026-11-01"),
+    })),
+  };
+}
+
+describe("buildBusinessContext — GSTR-2B attached to a client's own book", () => {
+  it("uses the client's attached 2B even when other clients have one for the same month", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      book("gl-A", [{ start: "2026-10-01", end: "2026-10-31", table: "doc_A_oct" }]),
+      book("gl-B", [{ start: "2026-10-01", end: "2026-10-31", table: "doc_B_oct" }]),
+    ]);
+    const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-B", year: 2026, month: 10 });
+    expect(ctx.itc).not.toBeNull();
+    expect(ctx.itc!.getConnectionId()).toBe("gl-B");
+    await ctx.itc!.getRows();
+    expect(mockPrisma.$queryRawUnsafe.mock.calls.some((c) => String(c[0]).includes("doc_B_oct"))).toBe(true);
+    expect(mockPrisma.$queryRawUnsafe.mock.calls.some((c) => String(c[0]).includes("doc_A_oct"))).toBe(false);
+  });
+
+  it("CORRECTNESS: never uses a 2B attached to another client's book", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      book("gl-A", []),
+      book("gl-B", [{ start: "2026-10-01", end: "2026-10-31" }]),
+    ]);
+    const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 10 });
+    expect(ctx.itc).toBeNull();
+  });
+
+  it("a re-upload for the same client and month resolves to the newest file", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      book("gl-A", [
+        { start: "2026-10-01", end: "2026-10-31", table: "doc_old", createdAt: "2026-11-02" },
+        { start: "2026-10-01", end: "2026-10-31", table: "doc_new", createdAt: "2026-11-20" },
+      ]),
+    ]);
+    const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 10 });
+    await ctx.itc!.getRows();
+    expect(mockPrisma.$queryRawUnsafe.mock.calls.some((c) => String(c[0]).includes("doc_new"))).toBe(true);
+  });
+
+  it("builds late-filer history from the client's own earlier months", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      book("gl-A", [
+        { start: "2026-08-01", end: "2026-08-31", table: "doc_A_aug" },
+        { start: "2026-09-01", end: "2026-09-30", table: "doc_A_sep" },
+        { start: "2026-10-01", end: "2026-10-31", table: "doc_A_oct" },
+      ]),
+      book("gl-B", [{ start: "2026-09-01", end: "2026-09-30", table: "doc_B_sep" }]),
+    ]);
+    const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 10 });
+    await ctx.itc!.getTrailingRows(6);
+    const tables = mockPrisma.$queryRawUnsafe.mock.calls.map((c) => String(c[0]));
+    expect(tables.some((t) => t.includes("doc_A_aug"))).toBe(true);
+    expect(tables.some((t) => t.includes("doc_A_sep"))).toBe(true);
+    expect(tables.some((t) => t.includes("doc_B_sep"))).toBe(false);
+  });
+});
+
 describe("buildBusinessContext — itc.getTrailingRows (Phase 3.4)", () => {
   // parseGstr2B is mocked as identity, so we can tag rows by their source
   // table to prove which months actually got pulled in.

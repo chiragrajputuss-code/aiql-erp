@@ -45,15 +45,29 @@ function groupByInvoice(rows: Gstr2BRow[]): Map<string, InvoiceSummary> {
   return map;
 }
 
+export interface Gstr2BReconOptions {
+  // The month this GSTR-2B covers. A CA uploads a year-to-date ledger and one
+  // month's 2B: only that month's bills should be expected in it. Without a
+  // period every bill in the file is compared, which is right only when the
+  // ledger itself is a single month.
+  periodStart?: Date | null;
+  periodEnd?:   Date | null;
+}
+
 export function reconcileGlGstr2B(
   glRawRows:    Record<string, unknown>[],
   gstr2bRows:   Gstr2BRow[],
   connectionId: string,
+  opts:         Gstr2BReconOptions = {},
 ): ReconResult {
   const t0 = Date.now();
   const gaps: ReconGap[] = [];
 
-  const glRows   = filterPurchaseRows(parseGlRows(glRawRows));
+  const allPurchases = filterPurchaseRows(parseGlRows(glRawRows));
+  const { periodStart, periodEnd } = opts;
+  const inPeriod = (d: Date | null) =>
+    !d || ((!periodStart || d >= periodStart) && (!periodEnd || d <= periodEnd));
+  const glRows   = allPurchases.filter((r) => inPeriod(r.transaction_date));
   const glTotal  = sumAmount(glRows);
   const docTotal = gstr2bRows.reduce((acc, r) => acc + r.taxableValue, 0);
 
@@ -86,6 +100,7 @@ export function reconcileGlGstr2B(
     if (!invoiceMap.has(ref)) {
       const amount = effectiveAmount(gl);
       gaps.push({
+        itcAmount:   gl.tax_amount > 0 ? gl.tax_amount : null,
         code:        "G2BGL-002",
         severity:    amount > CRITICAL_THRESHOLD ? "critical" : "review",
         title:       `Invoice ${ref} in GL not found in GSTR-2B: vendor may not have filed`,
@@ -102,12 +117,16 @@ export function reconcileGlGstr2B(
   }
 
   // ── Check 3: GSTR-2B invoices with no GL entry — ITC available but unclaimed
+  // Looked up across the whole ledger, not just this month: a late-filing
+  // supplier's bill booked last month shows up in this month's 2B and is not
+  // missing from the books.
   const glRefSet = new Set(
-    glRows.map((r) => normalizeInvoiceNo(r.reference_number)).filter(Boolean)
+    allPurchases.map((r) => normalizeInvoiceNo(r.reference_number)).filter(Boolean)
   );
   for (const [invoiceNo, inv] of invoiceMap) {
     if (!glRefSet.has(invoiceNo)) {
       gaps.push({
+        itcAmount:   inv.totalTax,
         code:        "G2BGL-003",
         severity:    "review",
         title:       `Invoice ${invoiceNo} in GSTR-2B not found in GL`,

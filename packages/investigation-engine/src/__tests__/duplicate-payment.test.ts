@@ -55,6 +55,15 @@ describe("Duplicate Payment investigation", () => {
     expect(findings).toHaveLength(0);
   });
 
+  it("reports a duplicate only in the month the repeat payment went out", async () => {
+    // A year-to-date ledger: the duplicate happened in April, the run is for May.
+    const ctx = makeContext([
+      pay({ vendor_name: "Mehta Steel Industries", reference_number: "INV-MSI-041", net_amount: 68000, transaction_date: "2026-04-07" }),
+      pay({ vendor_name: "Mehta Steel Industries", reference_number: "INV-MSI-041", net_amount: 68000, transaction_date: "2026-04-21" }),
+    ]);
+    expect(await DUPLICATE_PAYMENT.run(ctx)).toHaveLength(0);
+  });
+
   it("flags a critical duplicate when same vendor + amount + reference is paid twice", async () => {
     const ctx = makeContext([
       pay({ vendor_name: "Mehta Steel Industries", reference_number: "INV-MSI-041", net_amount: 68000, transaction_date: "2026-05-07" }),

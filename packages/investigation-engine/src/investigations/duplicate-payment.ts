@@ -164,7 +164,16 @@ export const DUPLICATE_PAYMENT: InvestigationDefinition = {
       }))
       .filter((p) => p.payee.length > 0 && p.amount > 0);
 
-    const clusters = clusterByAmount(pmts);
+    // The ledger may hold many months. Report a duplicate in the month its
+    // repeat payment went out, so it is not raised again in every later run.
+    const { start, end } = ctx.period;
+    const inPeriod = (c: { rows: Pmt[] }) => {
+      const times = c.rows.map((r) => r.date?.getTime()).filter((t): t is number => typeof t === "number");
+      if (times.length === 0) return true;
+      const last = Math.max(...times);
+      return last >= start.getTime() && last <= end.getTime() + 86_399_999;
+    };
+    const clusters = clusterByAmount(pmts).filter(inPeriod);
     const confirmed = clusters.filter((c) => c.exactRef);
     const probable  = clusters.filter((c) => !c.exactRef && c.within);
 

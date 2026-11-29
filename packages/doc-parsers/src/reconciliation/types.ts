@@ -12,6 +12,7 @@ export interface ReconGap {
   variance:    number;           // |glAmount - docAmount|, or full amount if one side missing
   party:       string | null;    // Deductee / customer name if available
   reference:   string | null;    // PAN / GSTIN / invoice number
+  itcAmount?:  number | null;    // GST on the bill when the books carry it (GSTR-2B checks)
   glRows:      Record<string, unknown>[];
   docRows:     Record<string, unknown>[];
 }
@@ -45,6 +46,7 @@ export interface GlRow {
   debit_amount:     number;
   credit_amount:    number;
   net_amount:       number;
+  tax_amount:       number;          // total GST on the voucher, 0 when the file has none
   description:      string | null;
   reference_number: string | null;
   voucher_type:     string | null;

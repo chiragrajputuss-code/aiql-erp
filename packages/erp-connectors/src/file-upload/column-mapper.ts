@@ -111,6 +111,11 @@ export const COLUMN_ALIASES: Record<string, string> = {
   // Hindi
   "राशि": "net_amount", "rashi": "net_amount",
 
+  // ── tax_amount (total GST on the voucher) ─────────────────────────────────
+  "tax amount": "tax_amount", "gst amount": "tax_amount", "total gst": "tax_amount",
+  "total tax": "tax_amount", "gst total": "tax_amount", "tax total": "tax_amount",
+  "total gst amount": "tax_amount", "gst amt": "tax_amount",
+
   // ── opening_balance ───────────────────────────────────────────────────────
   "opening balance": "opening_balance", "op balance": "opening_balance",
   "ob": "opening_balance", "opening bal": "opening_balance", "open bal": "opening_balance",
@@ -229,6 +234,22 @@ function levenshtein(a: string, b: string): number {
 
 // ─── Step 1: Exact / alias match ──────────────────────────────────────────────
 
+// Columns a GST voucher register always carries that are NOT the voucher amount.
+// They look like money (or codes), so without this the sample-value guess turns
+// CGST or "Gross Total" into net_amount and purchases are read at 9% of their
+// value. Recognised here and deliberately left unmapped. Keys are normalised
+// (see normalizeColumnName: "/" and "." removed, "_" and "-" become spaces).
+const KNOWN_NOT_AMOUNT = new Set([
+  "cgst", "sgst", "igst", "utgst", "cess", "sgst utgst",
+  "cgst amount", "sgst amount", "igst amount", "utgst amount", "cess amount",
+  "cgst amt", "sgst amt", "igst amt",
+  "central tax", "state tax", "state ut tax", "stateut tax", "integrated tax",
+  "round off", "rounding off", "gross total", "gross amount",
+  "gstin", "gstinuin", "gstin uin", "party gstin", "supplier gstin", "customer gstin", "buyer gstin",
+  "hsn", "hsnsac", "hsn sac", "hsn code", "sac", "sac code",
+  "quantity", "qty", "rate", "gst rate", "tax rate", "gst %",
+]);
+
 function exactMatch(normalized: string): string | null {
   return COLUMN_ALIASES[normalized] ?? null;
 }
@@ -314,6 +335,11 @@ export function mapColumn(columnName: string, sampleValues: unknown[] = []): Col
   const exact = exactMatch(normalized);
   if (exact) {
     return { originalName: columnName, canonicalName: exact, confidence: 1.0, detectionMethod: "exact" };
+  }
+
+  // Step 1b: a known GST/tax column that is not the voucher amount.
+  if (KNOWN_NOT_AMOUNT.has(normalized)) {
+    return { originalName: columnName, canonicalName: null, confidence: 0, detectionMethod: "unmapped" };
   }
 
   // Step 2: Fuzzy match

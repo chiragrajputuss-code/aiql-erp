@@ -27,8 +27,9 @@ export function resolveRedundancy(
 
   // R1: debit + credit → drop net_amount
   if (canonical("debit_amount") && canonical("credit_amount")) {
-    const netCol = resolved.find((m) => m.canonicalName === "net_amount");
-    if (netCol) {
+    // Every net_amount column, not just the first: a second one is usually a
+    // money-looking column guessed from its values, never the voucher amount.
+    for (const netCol of resolved.filter((m) => m.canonicalName === "net_amount")) {
       netCol.dropped = true;
       netCol.dropReason = "redundant: debit_amount + credit_amount already present";
     }

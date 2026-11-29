@@ -122,3 +122,44 @@ describe("reconcileGlGstr2B", () => {
     expect(result.totalGaps).toBe(result.gaps.length);
   });
 });
+
+describe("reconcileGlGstr2B on a year-to-date ledger", () => {
+  const may = { periodStart: new Date(2026, 4, 1), periodEnd: new Date(2026, 4, 31) };
+
+  it("expects only the period's bills in that period's 2B", () => {
+    const gl = [
+      glRow({ transaction_date: "2026-04-12", reference_number: "APR-1", vendor_name: "Patel Pipes", net_amount: 40000 }),
+      glRow({ transaction_date: "2026-05-09", reference_number: "MAY-1", vendor_name: "Patel Pipes", net_amount: 30000 }),
+    ];
+    const doc = [gstr2bRow({ invoiceNo: "MAY-1", supplierName: "Patel Pipes", taxableValue: 30000 })];
+    const result = reconcileGlGstr2B(gl, doc, "conn-1", may);
+    expect(result.gaps.filter((g) => g.code === "G2BGL-002")).toHaveLength(0);
+    expect(result.gaps.find((g) => g.code === "G2BGL-001")).toBeUndefined();
+  });
+
+  it("does not call a late filer's earlier-month bill 'not booked' when it reaches this month's 2B", () => {
+    const gl = [glRow({ transaction_date: "2026-04-28", reference_number: "APR-9", vendor_name: "Late Brass", net_amount: 25000 })];
+    const doc = [gstr2bRow({ invoiceNo: "APR-9", supplierName: "Late Brass", taxableValue: 25000 })];
+    const result = reconcileGlGstr2B(gl, doc, "conn-1", may);
+    expect(result.gaps.filter((g) => g.code === "G2BGL-003")).toHaveLength(0);
+  });
+
+  it("ignores salaries and electricity under 'Indirect Expenses' when the file has voucher types", () => {
+    const gl = [
+      glRow({ reference_number: "MAY-1", vendor_name: "Patel Pipes", net_amount: 30000, voucher_type: "Purchase" }),
+      glRow({ reference_number: null, account_name: "Salaries & Wages", account_group: "Indirect Expenses", voucher_type: "Payment", net_amount: 640000, description: "Salary for May" }),
+      glRow({ reference_number: "ELEC-05", account_name: "Electricity Charges", account_group: "Indirect Expenses", voucher_type: "Payment", net_amount: 18000, description: "Electricity bill" }),
+    ];
+    const doc = [gstr2bRow({ invoiceNo: "MAY-1", supplierName: "Patel Pipes", taxableValue: 30000 })];
+    const result = reconcileGlGstr2B(gl, doc, "conn-1", may);
+    expect(result.gaps).toHaveLength(0);
+  });
+
+  it("carries the GST of the bill on not-filed and not-booked gaps", () => {
+    const gl = [glRow({ reference_number: "MAY-2", vendor_name: "Shah Traders", net_amount: 50000, tax_amount: 9000 })];
+    const doc = [gstr2bRow({ invoiceNo: "MAY-3", supplierName: "Desai Ceramics", taxableValue: 20000, cgst: 1800, sgst: 1800 })];
+    const result = reconcileGlGstr2B(gl, doc, "conn-1", may);
+    expect(result.gaps.find((g) => g.code === "G2BGL-002")!.itcAmount).toBe(9000);
+    expect(result.gaps.find((g) => g.code === "G2BGL-003")!.itcAmount).toBe(3600);
+  });
+});

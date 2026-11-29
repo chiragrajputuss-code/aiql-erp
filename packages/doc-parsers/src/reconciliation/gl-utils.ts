@@ -25,6 +25,7 @@ export function parseGlRows(rows: Record<string, unknown>[]): GlRow[] {
     debit_amount:     num(r["debit_amount"]),
     credit_amount:    num(r["credit_amount"]),
     net_amount:       num(r["net_amount"]),
+    tax_amount:       num(r["tax_amount"]),
     description:      str(r["description"]),
     reference_number: str(r["reference_number"]),
     voucher_type:     str(r["voucher_type"]),
@@ -87,7 +88,16 @@ const PURCHASE_VOUCHER_TYPES = [
   "purchase", "purchase invoice", "bill", "purc", "purchase a/c", "gst purchase",
 ];
 
+// When the export carries voucher types (every Tally export does), a purchase is
+// a Purchase voucher. Keyword matching is only the fallback for files without
+// them: on a full ledger it would also catch salaries and electricity, whose
+// group ("Indirect Expenses") contains "expense", and payments to creditors.
+const isPurchaseVoucher = (vt: string | null) =>
+  PURCHASE_VOUCHER_TYPES.some((t) => (vt ?? "").toLowerCase().includes(t));
+
 export function filterPurchaseRows(rows: GlRow[]): GlRow[] {
+  const byVoucher = rows.filter((row) => isPurchaseVoucher(row.voucher_type));
+  if (byVoucher.length > 0) return byVoucher;
   return rows.filter((row) => {
     const fields = [row.account_name, row.account_group, row.description]
       .filter(Boolean).map((f) => f!.toLowerCase());

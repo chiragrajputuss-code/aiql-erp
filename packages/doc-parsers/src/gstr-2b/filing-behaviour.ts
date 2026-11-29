@@ -132,7 +132,16 @@ export function lookupProfile(
 ): SupplierFilingProfile | null {
   const key = (gstin || name || "").trim().toUpperCase();
   if (!key) return null;
-  return profiles.get(key) ?? null;
+  const direct = profiles.get(key);
+  if (direct) return direct;
+  // Profiles are keyed by GSTIN whenever 2B carries one (it always does), but a
+  // ledger often has only the party name. Match on the 2B trade name then.
+  const n = (name || "").trim().toUpperCase();
+  if (!n) return null;
+  for (const p of profiles.values()) {
+    if ((p.supplierName || "").trim().toUpperCase() === n) return p;
+  }
+  return null;
 }
 
 /**

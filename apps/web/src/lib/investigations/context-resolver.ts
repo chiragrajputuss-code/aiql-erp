@@ -113,6 +113,35 @@ function itcSourcesForPeriod(sources: DataSource[], year: number, month: number)
   });
 }
 
+/**
+ * The GSTR-2B to use for one client and month. A 2B attached to the client's
+ * own book (a WorkspaceDocument on its GL connection) IS the explicit link the
+ * org-wide search lacks, so it wins outright; re-uploads for the same month
+ * resolve to the newest. Without one, only standalone 2B connections (holding
+ * no GL book) are considered, never a document attached to another client's
+ * book, and two or more of those is still ambiguous.
+ */
+function itcSourceForClient(
+  sources:  DataSource[],
+  year:     number,
+  month:    number,
+  clientId: string | undefined,
+): { source: DataSource | null; ambiguous: string[] | null } {
+  const all = itcSourcesForPeriod(sources, year, month);
+  if (!clientId) {
+    return all.length > 1 ? { source: null, ambiguous: all.map((s) => s.connectionId) } : { source: all[0] ?? null, ambiguous: null };
+  }
+  const own = all.filter((s) => s.connectionId === clientId);
+  if (own.length > 0) {
+    return { source: own.reduce((a, b) => (b.createdAt > a.createdAt ? b : a)), ambiguous: null };
+  }
+  const glBooks = new Set(sources.filter((s) => s.documentType === "GL").map((s) => s.connectionId));
+  const standalone = all.filter((s) => !glBooks.has(s.connectionId));
+  return standalone.length > 1
+    ? { source: null, ambiguous: standalone.map((s) => s.connectionId) }
+    : { source: standalone[0] ?? null, ambiguous: null };
+}
+
 function toPeriod(year: number, month: number): InvestigationPeriod {
   const start = new Date(year, month - 1, 1);
   const end   = new Date(year, month, 0);
@@ -188,9 +217,9 @@ export async function buildBusinessContext(params: ResolveParams): Promise<Busin
   // no per-client link yet — see AmbiguousItcSourceError above). Zero is
   // fine (no ITC capability); exactly one is safe and matches today's
   // single-business behaviour; two or more is unsafe to guess between.
-  const itcCandidates = itcSourcesForPeriod(sources, year!, month!);
-  if (itcCandidates.length > 1) {
-    throw new AmbiguousItcSourceError(period.label, itcCandidates.map((s) => s.connectionId));
+  const picked = itcSourceForClient(sources, year!, month!, params.connectionId);
+  if (picked.ambiguous) {
+    throw new AmbiguousItcSourceError(period.label, picked.ambiguous);
   }
   // Zero period-covering candidates: only the legacy (no explicit client)
   // path falls back to "most recent GSTR-2B of any period" — safe there
@@ -198,7 +227,7 @@ export async function buildBusinessContext(params: ResolveParams): Promise<Busin
   // client is explicitly selected, reaching for some OTHER client's stale
   // 2B data would be silently wrong, so this run simply has no ITC
   // capability for the period instead of guessing.
-  const itcSource = itcCandidates[0]
+  const itcSource = picked.source
     ?? (params.connectionId ? null : pickSource(sources, "GSTR_2B", { year: year!, month: month! }));
 
   const capabilities = new Set<Capability>();
@@ -250,10 +279,10 @@ export async function buildBusinessContext(params: ResolveParams): Promise<Busin
         for (let i = 0; i < periods; i++) {
           m -= 1;
           if (m < 1) { m = 12; y -= 1; }
-          const candidates = itcSourcesForPeriod(sources, y, m);
-          if (candidates.length === 1) monthSources.push(candidates[0]);
-          // 0 candidates: nothing uploaded for that month, skip.
-          // 2+ candidates: ambiguous across clients, skip rather than guess.
+          const prior = itcSourceForClient(sources, y, m, params.connectionId);
+          if (prior.source) monthSources.push(prior.source);
+          // Nothing uploaded for that month: skip.
+          // Ambiguous across clients: skip rather than guess.
         }
         monthSources.reverse(); // oldest first
 

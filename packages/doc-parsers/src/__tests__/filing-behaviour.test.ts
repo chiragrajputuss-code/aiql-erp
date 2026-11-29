@@ -54,6 +54,16 @@ describe("Supplier filing behaviour profiles", () => {
     expect(p!.summary).toContain("later GSTR-2B");
   });
 
+  it("finds a GSTIN-keyed profile from the ledger's party name alone", () => {
+    const rows = parseGstr2B([
+      rec({ inum: "A1", supfildt: "18-05-2026" }),
+      rec({ inum: "A2", supfildt: "20-06-2026" }),
+    ]);
+    const p = lookupProfile(buildFilingProfiles(rows), null, "mahalaxmi steel");
+    expect(p).not.toBeNull();
+    expect(p!.pattern).toBe("habitual_late");
+  });
+
   it("classifies an on-time filer", () => {
     const rows = parseGstr2B([
       rec({ inum: "B-1", supfildt: "08-03-2026" }),

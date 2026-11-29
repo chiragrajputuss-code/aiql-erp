@@ -33,6 +33,7 @@ export const CANONICAL_SCHEMA: Record<string, CanonicalColumnDef> = {
   debit_amount:     { pgType: "numeric", required: false, category: "amount",      description: "Debit / DR amount" },
   credit_amount:    { pgType: "numeric", required: false, category: "amount",      description: "Credit / CR amount" },
   net_amount:       { pgType: "numeric", required: false, category: "amount",      description: "Single net / total amount column" },
+  tax_amount:       { pgType: "numeric", required: false, category: "amount",      description: "Total GST on the voucher (CGST + SGST + IGST + cess)" },
   opening_balance:  { pgType: "numeric", required: false, category: "amount",      description: "Opening balance" },
   closing_balance:  { pgType: "numeric", required: false, category: "amount",      description: "Closing balance" },
 
