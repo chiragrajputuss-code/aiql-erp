@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field note 01: Where a GST firm's hours go</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; padding: 13mm 18mm 11mm;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2a37; background: #fbfaf7; font-size: 9.8pt; line-height: 1.4;
+    display: flex; flex-direction: column;
+  }
+  .eyebrow { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #a86a14; font-weight: 700; margin: 0; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: 1.12; color: #1b3a5c; margin: 5pt 0 6pt; font-weight: 700; }
+  .dek { font-size: 11.5pt; color: #4a5568; margin: 0 0 11pt; max-width: 150mm; }
+  h2 { font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: #1b3a5c; margin: 9pt 0 4pt; padding-top: 6pt; border-top: 1px solid #d9d4c7; }
+  p { margin: 0 0 6pt; }
+  .rows { display: grid; grid-template-columns: 28mm 1fr 40mm; column-gap: 6mm; row-gap: 0; }
+  .rows > div { padding: 4pt 0; border-bottom: 1px solid #e7e2d6; }
+  .rows .h { font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; padding: 0 0 3pt; }
+  .rows .k { font-weight: 700; color: #1b3a5c; }
+  .rows .t { font-weight: 700; color: #a86a14; }
+  .pull { font-family: Georgia, "Times New Roman", serif; font-size: 13pt; line-height: 1.35; color: #1b3a5c; border-left: 3px solid #c9872b; padding: 2pt 0 2pt 10pt; margin: 10pt 0 2pt; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  ol li { display: grid; grid-template-columns: 8mm 1fr; padding: 4pt 0; }
+  ol li b.n { font-family: Georgia, serif; font-size: 13pt; color: #c9872b; line-height: 1.1; }
+  .ask { background: #f1ede2; border-radius: 4pt; padding: 8pt 11pt; margin-top: 9pt; }
+  .ask p { margin: 0; }
+  .pub { border-left: 3px solid #d9d4c7; padding: 1pt 0 1pt 9pt; margin: 5pt 0; }
+  .pub p { margin: 0; }
+  .pub .src { font-size: 8pt; color: #6b7280; margin-top: 1pt; }
+  .spacer { flex: 1; }
+  .foot { font-size: 8.6pt; color: #6b7280; border-top: 1px solid #d9d4c7; padding-top: 6pt; display: flex; justify-content: space-between; gap: 10mm; }
+  .foot p { margin: 0; }
+</style>
+</head>
+<body>
+  <p class="eyebrow">Field note 01 of 10 · updated December 2026</p>
+  <h1>Where a GST firm's hours go</h1>
+  <p class="dek">Not "what is your biggest problem", which every firm answers the same way. I am asking ten CA firms to walk me through one client's month, step by step, and say where the time goes. This is what the first firm said.</p>
+
+
+  <h2>What the first firm told me</h2>
+  <div class="rows">
+    <div class="h">Step</div><div class="h">What happens</div><div class="h">Time, in their words</div>
+
+    <div class="k">GSTR-1 upload</div>
+    <div>A trading client has 400 to 500 HSN lines and about 100 buyers. A couple of HSN codes are wrong, one or two buyer GSTINs are cancelled. After upload the totals do not match, and the team removes bills one at a time and uploads again until they do.</div>
+    <div class="t">"Happens every time"</div>
+
+    <div class="k">GSTR-9, Table 8</div>
+    <div>Explaining the gap between credit claimed and credit in 2B, client by client, at annual return time.</div>
+    <div class="t">30 to 60 minutes per client</div>
+
+    <div class="k">IMS</div>
+    <div>Accept, reject or keep pending is decided by hand, invoice by invoice. A genuine invoice sometimes gets rejected by mistake.</div>
+    <div class="t">Not measured</div>
+
+    <div class="k">Tools tried</div>
+    <div>They asked their software vendors to fix the upload problem. Nobody did.</div>
+    <div class="t">Still manual</div>
+  </div>
+
+  <p class="pull">None of this was described to me as a problem. It was described as the work.</p>
+  <p>That is the part I keep thinking about. The firm is full, nobody has measured what it is full of, and the hours that could be recovered are the ones nobody counts.</p>
+
+  <h2>What CAs are saying in public</h2>
+  <div class="pub">
+    <p><b>IMS, one invoice at a time.</b> The Karnataka State CA Association told the CBIC that IMS "action (accept/reject/hold) can be taken only by searching for individual invoices, which is highly impractical". The first firm said the same.</p>
+    <p class="src">KSCAA representation, 28 June 2025, via taxguru.in</p>
+  </div>
+  <div class="pub">
+    <p><b>April 2027.</b> A draft rule would make ITC in GSTR-3B equal GSTR-2B from the April 2027 return period, so a supplier's mistake must be caught before filing. Still a draft: consultation closed 30 November 2026.</p>
+    <p class="src">CBIC consultation note; BCAS representation, 30 November 2026</p>
+  </div>
+
+  <h2>Three things you would know better than I do</h2>
+  <ol>
+    <li><b class="n">A</b><span>When a GST notice lands, how much of the reply is law, and how much is simply finding the old data: invoices, 2B, books, the client's version?</span></li>
+    <li><b class="n">B</b><span>Of the practising CAs you speak with, which routine task do they call "normal" that an outsider would call a loss?</span></li>
+    <li><b class="n">C</b><span>Are the CAs you speak with already changing how they check 2B and IMS each month because of the April 2027 draft, or waiting to see if it slips?</span></li>
+  </ol>
+
+  <div class="ask">
+    <p><b>A one line reply to A, B or C is plenty.</b> When all ten firms are done I will write up the numbers and send them to you first. If they are useful for The Tax Table, they are yours to use.</p>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot">
+    <p>Chirag · software engineer, not a CA. I build AcctQAI, a checking tool that CA firms use on their own files. This note is about the hours, not the tool.</p>
+    <p>One firm is a signal, not proof. Firm details removed.</p>
+  </div>
+</body>
+</html>

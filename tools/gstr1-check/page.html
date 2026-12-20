@@ -56,10 +56,20 @@
   .fix { color: var(--muted); font-size: 13px; }
   #home::placeholder { text-transform: none; }
   footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+  .summary h2 { margin: 0 0 4px; font-size: 20px; }
+  .summary .lead { font-size: 16px; margin: 8px 0; }
+  .summary .look { border-left: 5px solid var(--amber); background: var(--amber-bg); padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+  .summary .time { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .summary .time div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+  .summary .time b { display: block; font-size: 18px; }
+  .sumbar { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+  .credit-in input { font: inherit; width: 150px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
   @media print {
-    header, .controls, button { display: none !important; }
+    header, .controls, button, .sumbar { display: none !important; }
     body { background: #fff; }
     .card { border: none; padding: 0 0 12px; }
+    body.print-summary #out > section:not(.summary), body.print-summary #out > p, body.print-summary footer { display: none !important; }
+    body.print-summary main { padding: 0; }
   }
 </style>
 </head>
@@ -91,6 +101,14 @@
         <div class="note" id="masterNote">Loading the official HSN list…</div>
       </div>
     </div>
+    <details class="credit-in" style="margin-top:12px">
+      <summary style="cursor:pointer">Credit check (optional): is the client's credit being used or piling up?</summary>
+      <div class="row" style="margin-top:8px">
+        <div><label for="opening">Opening credit balance (₹)</label><input id="opening" inputmode="decimal" placeholder="from last month"></div>
+        <div><label for="itc">ITC this month (₹)</label><input id="itc" inputmode="decimal" placeholder="from GSTR-2B / sheet"></div>
+        <div class="note" style="max-width:420px">Take both from your computation sheet. The tax used is taken from this GSTR-1. Totals only: the IGST, CGST and SGST set-off order is not worked out here.</div>
+      </div>
+    </details>
     <div class="row" style="margin-top:12px">
       <select id="sampleKind" aria-label="Sample format">
         <option value="json">Sample: GSTR-1 JSON</option>
@@ -153,11 +171,13 @@
   const KIND = { portal: "Portal rejected", cancelled: "Cancelled buyer", pos: "Place of supply", gstin: "Buyer GSTIN", hsn: "HSN code", rate: "GST rate", tax: "Tax amount", uqc: "Unit (UQC)", duplicate: "Duplicate" };
 
   // files: [{ name, text }] -> one GSTR-1 shape, then the checks.
-  let lastFiles = null;
+  let lastFiles = null, readMs = 0;
   function runFiles(files, label) {
     lastFiles = { files, label };
     const home = $("home").value.trim().toUpperCase();
+    const t0 = performance.now();
     const { json, report, portalErrors } = window.GSTR1Formats.fromFiles(files, { home });
+    readMs = performance.now() - t0;
     // Buyers the portal rejected for their GSTIN are remembered as cancelled,
     // so next month they are caught before upload.
     let learned = 0;
@@ -183,7 +203,9 @@
         const learnedNow = new Set(Object.entries(memory).filter(([, v]) => v.source === "portal" && Date.now() - v.at < 5000).map(([g]) => g));
         last.firstPortal = C.analyse(json, { ...opts2, cancelled: new Map([...cancelledMap()].filter(([g]) => !learnedNow.has(g))) }).portal;
       }
+      const t1 = performance.now();
       r = C.analyse(json, { ...opts2, cancelled: cancelledMap() });
+      r.ms = Math.max(1, Math.round(readMs + performance.now() - t1));
       if (last.firstPortal) r.portalFirst = last.firstPortal;
     }
     catch (e) { $("out").innerHTML = `<section class="card headline"><h2>Could not read this file</h2><p>${esc(e.message)}. Is it a GSTR-1 JSON?</p></section>`; return; }
@@ -193,13 +215,103 @@
     $("csv").classList.remove("hidden");
   }
 
+  // ── One-page summary ─────────────────────────────────────────────────────
+  // What was found in ₹, what the department's systems compare and where this
+  // file stands, and the time taken next to a blank for the team's own time.
+  const LANG = "acctqai.gstr1check.lang.v1";
+  let lang = "en";
+  try { lang = localStorage.getItem(LANG) || "en"; } catch (e) { /* ignore */ }
+  const amt = (v) => { const n = parseFloat(String(v || "").replace(/[₹,\s]/g, "")); return Number.isFinite(n) ? n : null; };
+  const cr = (n) => n >= 1e7 ? `₹${(n / 1e7).toFixed(1)} crore` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1)} lakh` : inr(n);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  function creditNow(r) {
+    const o = amt($("opening").value), i = amt($("itc").value);
+    if (o === null && i === null) return null;
+    return C.creditView({ opening: o || 0, itc: i || 0, outputTax: r.sales.tax, exemptShare: r.sales.exemptShare, fp: r.period });
+  }
+  const T = {
+    en: {
+      title: (p) => `GSTR-1 check${p ? ", " + p : ""}`,
+      dropped: (n) => n ? `${n} ${n === 1 ? "entry" : "entries"} will be dropped by the portal. Fix before upload.` : "No entry will be dropped by the portal ✓",
+      sales: (s) => `Sales ${inr(s.total)} (taxable ${inr(s.taxable)}, exempt or nil ${inr(s.nilExempt)}${s.nonGst ? `, non-GST ${inr(s.nonGst)}` : ""}). Tax ${inr(s.tax)}.`,
+      look: "Worth a look: the client's credit is piling up",
+      deptHead: "What the department's system compares, and where this return stands",
+      st: { ok: "✓", check: "Confirm", warn: "⚠ Fix", need: "Needs document" },
+      rows: {
+        bills_vs_hsn: ["Bills vs HSN summary", (x) => x.status === "ok" ? "Totals match" : `Gap of ${inr(x.gap)}`],
+        buyer_gstin: ["Buyer GSTINs", (x) => x.bad ? `${x.bad} of ${x.buyers} have a wrong format` : `${x.buyers} buyers, format correct (cancelled or not is checked on the portal)`],
+        hsn_digits: ["HSN digits vs turnover", (x) => x.bad ? `${x.bad} HSN ${x.bad === 1 ? "line" : "lines"} will be dropped` : x.hint ? `This month's sales x 12 is about ${cr(x.hint.yearly)}. If last year's turnover was above ₹5 crore, ${x.hint.shortLines} HSN ${x.hint.shortLines === 1 ? "line" : "lines"} (${x.hint.shortCodes.join(", ")}) need 6 digits. Please confirm.` : "Codes valid for the chosen turnover"],
+        credit: ["Credit: used or piling up", (x) => x.credit ? creditText("en", x.credit, true) : `${pct(x.exemptShare)} of sales are exempt or nil. Add opening credit and this month's ITC above to see if credit is piling up.`],
+        gstr1_vs_3b: ["GSTR-1 vs GSTR-3B", () => "Needs this month's GSTR-3B"],
+        gstr2b_vs_books: ["GSTR-2B vs purchases", () => "Needs GSTR-2B and the purchase register"],
+      },
+      notApproval: "The portal accepting a return is not approval. These are the comparisons the system runs later, automatically.",
+      tool: "AcctQAI check", team: "Your team's time for this client's month",
+      ms: (ms) => ms < 1000 ? `under 1 second (${ms} ms)` : `${(ms / 1000).toFixed(1)} seconds`,
+      foot: "Checks are a guide, the CA makes the final call. Checked on this computer only, the file was not uploaded anywhere.",
+      print: "Print this page only",
+    },
+    hi: {
+      title: (p) => `GSTR-1 check${p ? ", " + p : ""}`,
+      dropped: (n) => n ? `${n} entry portal chhod dega. Upload se pehle theek karein.` : "Portal koi entry nahi chhodega ✓",
+      sales: (s) => `Sales ${inr(s.total)} (taxable ${inr(s.taxable)}, exempt ya nil ${inr(s.nilExempt)}${s.nonGst ? `, non-GST ${inr(s.nonGst)}` : ""}). Tax ${inr(s.tax)}.`,
+      look: "Dekhne layak: client ka credit jama ho raha hai",
+      deptHead: "Department ka system kya milata hai, aur ye return kahan khada hai",
+      st: { ok: "✓", check: "Confirm karein", warn: "⚠ Theek karein", need: "Document chahiye" },
+      rows: {
+        bills_vs_hsn: ["Bills vs HSN summary", (x) => x.status === "ok" ? "Total match" : `${inr(x.gap)} ka fark`],
+        buyer_gstin: ["Buyer GSTIN", (x) => x.bad ? `${x.buyers} mein se ${x.bad} ka format galat` : `${x.buyers} buyer GSTIN ka format sahi (cancel hai ya nahi, ye portal par dekhna hota hai)`],
+        hsn_digits: ["HSN digits vs turnover", (x) => x.bad ? `${x.bad} HSN line portal chhod dega` : x.hint ? `Is mahine ki sales x 12 lagbhag ${cr(x.hint.yearly)}. Agar pichhle saal ka turnover ₹5 crore se upar tha, to ${x.hint.shortLines} HSN line (${x.hint.shortCodes.join(", ")}) 6 digit chahiye. Confirm kar lein.` : "Chune gaye turnover ke hisaab se codes sahi"],
+        credit: ["Credit: use ho raha hai ya jama", (x) => x.credit ? creditText("hi", x.credit, true) : `Sales ka ${pct(x.exemptShare)} exempt ya nil hai. Upar opening credit aur is mahine ka ITC daalein, to dikhega credit jama ho raha hai ya nahi.`],
+        gstr1_vs_3b: ["GSTR-1 vs GSTR-3B", () => "Is mahine ka GSTR-3B chahiye"],
+        gstr2b_vs_books: ["GSTR-2B vs kharid", () => "GSTR-2B aur purchase register chahiye"],
+      },
+      notApproval: "Portal par accept hona approval nahi hai. Ye wahi milan hain jo system baad mein apne aap karta hai.",
+      tool: "AcctQAI check", team: "Aapki team ka time, is client ka ek mahina",
+      ms: (ms) => ms < 1000 ? `1 second se kam (${ms} ms)` : `${(ms / 1000).toFixed(1)} second`,
+      foot: "Ye checks madad ke liye hain, faisla CA ka. File sirf is computer par check hui, kahin upload nahi hui.",
+      print: "Sirf ye page print karein",
+    },
+  };
+  // short: the one-line version for the table, when the box above has the rest.
+  function creditText(l, c, short = false) {
+    const eq = `${inr(c.opening)} + ${inr(c.itc)} − ${inr(c.used)} = ${inr(c.closing)}`;
+    const months = c.monthsCovered != null ? (l === "hi" ? `, lagbhag ${Math.round(c.monthsCovered)} mahine ka tax` : `, about ${Math.round(c.monthsCovered)} months of tax`) : "";
+    const proj = c.projected != null && c.monthsLeft ? (l === "hi" ? ` Isi raftaar se March ${c.fyEndYear} tak lagbhag ${cr(c.projected)}.` : ` At this pace, about ${cr(c.projected)} by March ${c.fyEndYear}.`) : "";
+    const ex = c.exemptShare >= 0.2 ? (l === "hi" ? ` Sales ka ${pct(c.exemptShare)} exempt hai: credit kin kharid se aa raha hai, ek baar dekh lein.` : ` ${pct(c.exemptShare)} of sales are exempt: worth confirming which purchases this credit comes from.`) : "";
+    if (short && c.worthALook) return l === "hi" ? `${eq} (is mahine +${inr(c.growth)}). Upar dekhein.` : `${eq} (+${inr(c.growth)} this month). See above.`;
+    if (c.growth <= 0) return l === "hi" ? `Credit use ho raha hai: ${eq}${c.cash ? `, cash mein ${inr(c.cash)}` : ""}.` : `Credit is being used: ${eq}${c.cash ? `, ${inr(c.cash)} paid in cash` : ""}.`;
+    return l === "hi" ? `Credit jama ho raha hai: ${eq} (is mahine +${inr(c.growth)}${months}).${proj}${ex}`
+                      : `Credit is piling up: ${eq} (+${inr(c.growth)} this month${months}).${proj}${ex}`;
+  }
+  function summaryHtml(r, name, dropped) {
+    const t = T[lang] || T.en;
+    const credit = creditNow(r);
+    const rows = C.departmentView(r, credit);
+    const stCls = { ok: "ok", check: "", warn: "bad", need: "muted" };
+    return `<div class="sumbar"><select id="lang" aria-label="Language"><option value="en"${lang === "en" ? " selected" : ""}>English</option><option value="hi"${lang === "hi" ? " selected" : ""}>Hinglish</option></select><button id="printSummary">${t.print}</button></div>
+    <section class="card summary">
+      <h2>${esc(t.title(period(r.period)))}</h2>
+      <div class="muted">${r.gstin ? `GSTIN ${esc(r.gstin)} · ` : ""}${esc(name)}</div>
+      <p class="lead"><b class="${dropped.length ? "bad" : "ok"}">${esc(t.dropped(dropped.length))}</b><br>${esc(t.sales(r.sales))}</p>
+      ${credit && credit.worthALook ? `<div class="look"><b>${esc(t.look)}</b><br>${esc(creditText(lang, credit))}</div>` : ""}
+      <h3 style="margin-top:14px">${esc(t.deptHead)}</h3>
+      <div class="scroll"><table>
+        ${rows.map((x) => { const [label, fn] = t.rows[x.key]; return `<tr><td><b>${esc(label)}</b></td><td class="${stCls[x.status]}" style="white-space:nowrap">${esc(t.st[x.status])}</td><td>${esc(fn(x))}</td></tr>`; }).join("")}
+      </table></div>
+      <p class="note">${esc(t.notApproval)}</p>
+      <div class="time"><div><span class="muted">${esc(t.tool)}</span><b>${esc(t.ms(r.ms || 1))}</b></div><div><span class="muted">${esc(t.team)}</span><b>? ${lang === "hi" ? "minute" : "minutes"}</b></div></div>
+      <p class="note">${esc(t.foot)}</p>
+    </section>`;
+  }
+
   function render(r, name, keepScroll, report, derivedHsn) {
     const dropped = r.issues.filter((i) => i.dropped);
     const warns = r.issues.filter((i) => !i.dropped);
     const gap = r.totals.reduce((a, t) => a + Math.abs(t.diffAfterPortal.txval), 0);
     const clean = dropped.length === 0;
 
-    let h = "";
+    let h = summaryHtml(r, name, dropped);
     if (report && report.length) {
       h += `<section class="card"><h3>Files read</h3><div class="scroll"><table><tr><th>File</th><th>Read as</th><th>What was found</th></tr>
         ${report.map((f) => `<tr><td>${esc(f.name)}</td><td>${esc(f.kind.toUpperCase())}${f.beta ? ' <span class="tag warn">beta</span>' : ""}</td><td>${f.problem ? `<span class="bad">${esc(f.problem)}</span>` : esc(f.note)}</td></tr>`).join("")}
@@ -217,7 +329,7 @@
           <div class="kpi"><b class="${f.missed ? "bad" : "ok"}">${f.missed}</b><span>the checker missed</span></div>
           ${f.unmatched.length ? `<div class="kpi"><b>${f.unmatched.length}</b><span>not found in your GSTR-1 file</span></div>` : ""}
         </div>
-        <p class="note">${f.missed ? "Missed ones are marked Portal rejected below. Please share this report with AcctQAI so the checker learns that rule." : "Every rejection was predicted before upload."} After fixing, upload only the corrected invoices: re-uploading the whole file creates duplicates.
+        <p class="note">${f.missed ? "Missed ones are marked Portal rejected below. Tell AcctQAI which rule it was (the file is not needed) so the checker can learn it." : "Every rejection was predicted before upload."} After fixing, upload only the corrected invoices: re-uploading the whole file creates duplicates.
         ${last.learned ? ` ${last.learned} buyer GSTIN${last.learned === 1 ? "" : "s"} rejected by the portal ${last.learned === 1 ? "is" : "are"} now remembered as cancelled, so next month ${last.learned === 1 ? "it is" : "they are"} caught before upload.` : ""}</p>
         ${r.portal.unmatched.length ? `<div class="scroll"><table><tr><th>Section</th><th>Buyer GSTIN</th><th>Invoice / HSN</th><th>Portal message</th></tr>
           ${r.portal.unmatched.map((u) => `<tr><td>${esc(u.section.toUpperCase())}</td><td>${esc(u.ctin)}</td><td>${esc(u.inum || u.hsn)}</td><td>${esc(u.code ? u.code + ": " : "")}${esc(u.msg)}</td></tr>`).join("")}</table></div>` : ""}
@@ -297,6 +409,10 @@
     }
 
     $("out").innerHTML = h;
+    const lg = $("lang");
+    if (lg) lg.onchange = () => { lang = lg.value; try { localStorage.setItem(LANG, lang); } catch (e) { /* ignore */ } run(last.json, last.name, { keepScroll: true, report: last.report }); };
+    const ps = $("printSummary");
+    if (ps) ps.onclick = () => { document.body.classList.add("print-summary"); window.print(); setTimeout(() => document.body.classList.remove("print-summary"), 500); };
     const copy = $("copy");
     if (copy) copy.onclick = () => {
       navigator.clipboard?.writeText(list.map((b) => b.gstin).join("\n"));
@@ -383,6 +499,7 @@
   $("home").onchange = () => lastFiles && runFiles(lastFiles.files, lastFiles.label);
   $("aato").onchange = () => last && run(last.json, last.name, { report: last.report });
   $("print").onclick = () => window.print();
+  for (const id of ["opening", "itc"]) $(id).oninput = () => last && run(last.json, last.name, { keepScroll: true, report: last.report });
   $("csv").onclick = () => {
     if (!last || !last.result) return;
     const blob = new Blob([C.toCsv(last.result)], { type: "text/csv;charset=utf-8" });

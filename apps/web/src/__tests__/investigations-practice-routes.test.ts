@@ -21,6 +21,7 @@ vi.mock("@/lib/investigations/context-resolver", async () => {
 });
 vi.mock("@/lib/investigations/persist", () => ({ persistRun: mockPersistRun }));
 vi.mock("@/lib/investigations/llm-fn", () => ({ makeInvestigationLlmFn: () => null }));
+vi.mock("@/lib/audit-report-pdf", () => ({ buildAuditPdf: vi.fn(async () => Buffer.from("%PDF-test")) }));
 vi.mock("@aiql/investigation-engine", async () => {
   const actual = await vi.importActual<typeof import("@aiql/investigation-engine")>("@aiql/investigation-engine");
   return { ...actual, runReport: mockRunReport, getInvestigations: () => [], getDefaultProfile: () => ({ id: "indian-sme-default", investigationIds: [] }) };
@@ -31,6 +32,7 @@ import { POST as runPOST } from "@/app/api/v1/investigations/run/route";
 import { GET as reportGET } from "@/app/api/v1/investigations/report/route";
 import { GET as clientsGET } from "@/app/api/v1/investigations/clients/route";
 import { GET as historyGET } from "@/app/api/v1/investigations/history/route";
+import { GET as exportGET } from "@/app/api/v1/investigations/report/export/route";
 
 const validateRequestMock = validateRequest as ReturnType<typeof vi.fn>;
 const AUTH = { user: { id: "u1", orgId: "org-1", email: "x@y.com" } };
@@ -53,6 +55,8 @@ beforeEach(() => {
   mockPersistRun.mockResolvedValue({ runId: "run-1" });
   mockPrisma.investigationFinding.findMany.mockResolvedValue([]);
   mockPrisma.investigationFinding.aggregate.mockResolvedValue({ _sum: { impactRs: 0 } });
+  mockPrisma.investigationRun.findMany.mockResolvedValue([]);
+  mockPrisma.organisation.findUnique.mockResolvedValue({ name: "Test Firm", reportBrandName: null, reportBrandContact: null });
   mockBuildBusinessContext.mockResolvedValue({
     organizationId: "org-1", connectionId: "conn-1",
     period: { label: "05-2026" }, snapshotId: "CTX-1", resolvedAt: new Date(),
@@ -100,6 +104,87 @@ describe("POST /api/v1/investigations/run — connection ownership", () => {
   });
 });
 
+describe("POST /api/v1/investigations/run — choosing the month", () => {
+  // A ledger covering April to October 2026.
+  const APR_TO_OCT = {
+    id: "conn-1",
+    uploadedFile: { documentType: "GL", periodStart: new Date("2026-04-01"), periodEnd: new Date("2026-10-31") },
+  };
+
+  it("passes a chosen month inside the ledger through to the resolver", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    const res = await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 8 }));
+    expect(res.status).toBe(200);
+    expect(mockBuildBusinessContext).toHaveBeenCalledWith({ orgId: "org-1", connectionId: "conn-1", year: 2026, month: 8 });
+  });
+
+  it("accepts the first and last month of the ledger", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    expect((await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 4 }))).status).toBe(200);
+    expect((await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 10 }))).status).toBe(200);
+  });
+
+  it("with no month given, leaves the choice to the resolver (the ledger's latest month, as before)", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    const res = await runPOST(postReq({ connectionId: "conn-1" }));
+    expect(res.status).toBe(200);
+    expect(mockBuildBusinessContext).toHaveBeenCalledWith({ orgId: "org-1", connectionId: "conn-1", year: undefined, month: undefined });
+  });
+
+  it("400s for a month the ledger does not cover, in plain words, and runs nothing", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    for (const [year, month] of [[2026, 3], [2026, 11], [2025, 8]]) {
+      const res = await runPOST(postReq({ connectionId: "conn-1", year, month }));
+      expect(res.status).toBe(400);
+    }
+    const res = await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 11 }));
+    expect((await res.json()).error).toBe("Nov 2026 is outside this client's ledger, which covers Apr 2026 to Oct 2026.");
+    expect(mockBuildBusinessContext).not.toHaveBeenCalled();
+    expect(mockPersistRun).not.toHaveBeenCalled();
+  });
+
+  it("does not range-check when the ledger has no period dates", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue({
+      id: "conn-1", uploadedFile: { documentType: "GL", periodStart: null, periodEnd: null },
+    });
+    const res = await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 8 }));
+    expect(res.status).toBe(200);
+  });
+
+  it("400s for an invalid month instead of quietly running the latest month", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    const res = await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 13 }));
+    expect(res.status).toBe(400);
+    expect(mockBuildBusinessContext).not.toHaveBeenCalled();
+  });
+
+  it("400s when only one of year and month is given", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    expect((await runPOST(postReq({ connectionId: "conn-1", month: 8 }))).status).toBe(400);
+    expect((await runPOST(postReq({ connectionId: "conn-1", year: 2026 }))).status).toBe(400);
+    expect(mockBuildBusinessContext).not.toHaveBeenCalled();
+  });
+
+  it("still runs with the defaults when there is no body at all", async () => {
+    const req = { url: "http://localhost/api/v1/investigations/run", method: "POST", json: async () => { throw new Error("no body"); } };
+    const res = await runPOST(req as unknown as Parameters<typeof runPOST>[0]);
+    expect(res.status).toBe(200);
+  });
+
+  it("returns the new run's id and month so the page can show exactly that run", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(APR_TO_OCT);
+    mockBuildBusinessContext.mockResolvedValue({
+      organizationId: "org-1", connectionId: "conn-1",
+      period: { label: "08-2026" }, snapshotId: "CTX-1", resolvedAt: new Date(),
+      isStale: false, capabilities: new Set(),
+    });
+    mockPersistRun.mockResolvedValue({ runId: "run-aug" });
+    const body = await (await runPOST(postReq({ connectionId: "conn-1", year: 2026, month: 8 }))).json();
+    expect(body.runId).toBe("run-aug");
+    expect(body.period).toBe("08-2026");
+  });
+});
+
 describe("GET /api/v1/investigations/report — connection scoping", () => {
   it("404s when connectionId belongs to another org", async () => {
     mockPrisma.erpConnection.findFirst.mockResolvedValue(null);
@@ -108,12 +193,27 @@ describe("GET /api/v1/investigations/report — connection scoping", () => {
     expect(mockPrisma.investigationRun.findFirst).not.toHaveBeenCalled();
   });
 
-  it("filters the run query by connectionId when given", async () => {
+  it("looks for the client's CURRENT runs by connectionId when given, and returns { run: null } when there are none", async () => {
     mockPrisma.erpConnection.findFirst.mockResolvedValue({ id: "conn-1" });
+    mockPrisma.investigationRun.findMany.mockResolvedValue([]);
+    const res = await reportGET(getReq("http://localhost/api/v1/investigations/report?connectionId=conn-1"));
+    expect(mockPrisma.investigationRun.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { orgId: "org-1", connectionId: "conn-1", status: "CURRENT" } }),
+    );
+    expect(mockPrisma.investigationRun.findFirst).not.toHaveBeenCalled();
+    expect(await res.json()).toEqual({ run: null });
+  });
+
+  it("opens on the client's latest MONTH, not the run made most recently (August run after October)", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue({ id: "conn-1" });
+    mockPrisma.investigationRun.findMany.mockResolvedValue([
+      { id: "run-aug", period: "08-2026", startedAt: new Date("2026-12-19") }, // made most recently
+      { id: "run-oct", period: "10-2026", startedAt: new Date("2026-11-10") },
+    ]);
     mockPrisma.investigationRun.findFirst.mockResolvedValue(null);
     await reportGET(getReq("http://localhost/api/v1/investigations/report?connectionId=conn-1"));
     expect(mockPrisma.investigationRun.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: expect.objectContaining({ connectionId: "conn-1" }) }),
+      expect.objectContaining({ where: { id: "run-oct", orgId: "org-1" } }),
     );
   });
 
@@ -189,6 +289,50 @@ describe("GET /api/v1/investigations/report?runId= — history (Phase 3.6)", () 
   });
 });
 
+describe("GET /api/v1/investigations/report/export — which run becomes the PDF", () => {
+  const RUN = {
+    id: "run-aug", orgId: "org-1", connectionId: null, period: "08-2026", status: "CURRENT",
+    healthScore: 90, executiveSummary: "ok", boardBriefJson: null, findings: [],
+  };
+
+  it("renders exactly the run the page is showing when given runId, scoped to the caller's org", async () => {
+    mockPrisma.investigationRun.findFirst.mockResolvedValue(RUN);
+    const res = await exportGET(getReq("http://localhost/api/v1/investigations/report/export?runId=run-aug"));
+    expect(res.status).toBe(200);
+    expect(mockPrisma.investigationRun.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: "run-aug", orgId: "org-1" } }),
+    );
+    expect(res.headers.get("Content-Disposition")).toContain("AcctQAI-Health-Check-08-2026.pdf");
+  });
+
+  it("404s for a runId that is not this org's", async () => {
+    mockPrisma.investigationRun.findFirst.mockResolvedValue(null);
+    const res = await exportGET(getReq("http://localhost/api/v1/investigations/report/export?runId=someone-elses-run"));
+    expect(res.status).toBe(404);
+  });
+
+  it("with only connectionId, renders the client's latest MONTH, not the run made most recently", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue({ id: "conn-1" });
+    mockPrisma.investigationRun.findMany.mockResolvedValue([
+      { id: "run-aug", period: "08-2026", startedAt: new Date("2026-12-19") },
+      { id: "run-oct", period: "10-2026", startedAt: new Date("2026-11-10") },
+    ]);
+    mockPrisma.investigationRun.findFirst.mockResolvedValue({ ...RUN, id: "run-oct", period: "10-2026" });
+    const res = await exportGET(getReq("http://localhost/api/v1/investigations/report/export?connectionId=conn-1"));
+    expect(res.status).toBe(200);
+    expect(mockPrisma.investigationRun.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: "run-oct", orgId: "org-1" } }),
+    );
+  });
+
+  it("404s when connectionId belongs to another org", async () => {
+    mockPrisma.erpConnection.findFirst.mockResolvedValue(null);
+    const res = await exportGET(getReq("http://localhost/api/v1/investigations/report/export?connectionId=not-mine"));
+    expect(res.status).toBe(404);
+    expect(mockPrisma.investigationRun.findFirst).not.toHaveBeenCalled();
+  });
+});
+
 describe("GET /api/v1/investigations/history", () => {
   it("404s when connectionId belongs to another org", async () => {
     mockPrisma.erpConnection.findFirst.mockResolvedValue(null);
@@ -256,7 +400,47 @@ describe("GET /api/v1/investigations/clients", () => {
     const res = await clientsGET({} as never);
     const body = await res.json();
     expect(body.clients).toEqual([
-      { connectionId: "conn-1", displayName: "Mahalaxmi Steel — May", periodStart: "2026-05-01", periodEnd: "2026-05-31" },
+      {
+        connectionId: "conn-1", displayName: "Mahalaxmi Steel — May", periodStart: "2026-05-01", periodEnd: "2026-05-31",
+        runnableMonths: [{ year: 2026, month: 5, label: "May 2026" }],
+      },
     ]);
+  });
+
+  it("lists every month the ledger covers, newest first, so the page can offer them", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      { id: "conn-1", displayName: "Apr to Oct", uploadedFile: { periodStart: new Date("2026-04-01"), periodEnd: new Date("2026-10-31") } },
+    ]);
+    const body = await (await clientsGET({} as never)).json();
+    expect(body.clients[0].runnableMonths.map((m: { label: string }) => m.label)).toEqual([
+      "Oct 2026", "Sep 2026", "Aug 2026", "Jul 2026", "Jun 2026", "May 2026", "Apr 2026",
+    ]);
+    expect(body.clients[0].runnableMonths[2]).toEqual({ year: 2026, month: 8, label: "Aug 2026" });
+  });
+
+  it("spans a financial year across the calendar year boundary", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      { id: "conn-1", displayName: "FY", uploadedFile: { periodStart: new Date("2025-11-01"), periodEnd: new Date("2026-02-28") } },
+    ]);
+    const body = await (await clientsGET({} as never)).json();
+    expect(body.clients[0].runnableMonths.map((m: { label: string }) => m.label)).toEqual([
+      "Feb 2026", "Jan 2026", "Dec 2025", "Nov 2025",
+    ]);
+  });
+
+  it("offers no months when the ledger has no period dates (the page then sends none)", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      { id: "conn-1", displayName: "Undated", uploadedFile: { periodStart: null, periodEnd: null } },
+    ]);
+    const body = await (await clientsGET({} as never)).json();
+    expect(body.clients[0].runnableMonths).toEqual([]);
+  });
+
+  it("offers the single known month when only one end of the period is known", async () => {
+    mockPrisma.erpConnection.findMany.mockResolvedValue([
+      { id: "conn-1", displayName: "End only", uploadedFile: { periodStart: null, periodEnd: new Date("2026-10-31") } },
+    ]);
+    const body = await (await clientsGET({} as never)).json();
+    expect(body.clients[0].runnableMonths).toEqual([{ year: 2026, month: 10, label: "Oct 2026" }]);
   });
 });

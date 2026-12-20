@@ -72,6 +72,9 @@ interface UploadState {
     isAmbiguous: boolean;
   };
   period?: ExtractedPeriod;
+  // Only for a GSTR-2B downloaded from the GST portal: what was read from
+  // which sheet, and what was not.
+  notes?: string[];
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -344,6 +347,15 @@ function DocTypeCard({
   );
 }
 
+// A period bound arrives as an ISO instant built at local midnight wherever the
+// server ran (e.g. 2026-09-30T18:30:00Z for 1 Oct in IST). Slicing the ISO
+// string would show the day before. Read it as the day whose UTC midnight is
+// nearest, which is right for any server within 12 hours of UTC.
+function calendarDayIso(value: string | Date): string {
+  const t = new Date(value).getTime();
+  return new Date(Math.round(t / 86_400_000) * 86_400_000).toISOString().slice(0, 10);
+}
+
 function StepMapping({ state, onBack, onConfirm }: {
   state: UploadState;
   onBack: () => void;
@@ -359,10 +371,10 @@ function StepMapping({ state, onBack, onConfirm }: {
   const [userConfirmedType, setUserConfirmedType] = useState(false);
   const [dataIntent, setDataIntent] = useState<"CURRENT_OPERATIONAL" | "HISTORICAL">("CURRENT_OPERATIONAL");
   const [periodStart, setPeriodStart] = useState(
-    state.period?.periodStart ? new Date(state.period.periodStart).toISOString().slice(0, 10) : ""
+    state.period?.periodStart ? calendarDayIso(state.period.periodStart) : ""
   );
   const [periodEnd, setPeriodEnd] = useState(
-    state.period?.periodEnd ? new Date(state.period.periodEnd).toISOString().slice(0, 10) : ""
+    state.period?.periodEnd ? calendarDayIso(state.period.periodEnd) : ""
   );
   const [applyToAllClients, setApplyToAllClients] = useState(false);
 
@@ -425,6 +437,17 @@ function StepMapping({ state, onBack, onConfirm }: {
         setPeriodEnd={setPeriodEnd}
         onUserEdited={() => setUserConfirmedType(true)}
       />
+
+      {/* Portal GSTR-2B workbook: say exactly what was read and what was not */}
+      {state.notes && state.notes.length > 0 && (
+        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+          <p className="font-medium">Read from the GST portal&apos;s GSTR-2B file</p>
+          <ul className="mt-1 list-disc pl-5 text-xs text-slate-600 space-y-0.5">
+            {state.notes.map((n, i) => <li key={i}>{n}</li>)}
+          </ul>
+          <p className="mt-1 text-xs text-slate-500">Check the month above matches the file before you confirm.</p>
+        </div>
+      )}
 
       {/* Non-GL documents (GSTR-2B, GSTR-1, 26Q…) are stored with their native columns */}
       {docType !== "GL" && (

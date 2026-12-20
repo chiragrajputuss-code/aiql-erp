@@ -9,6 +9,7 @@
 import type { Gstr2BRow } from "../types";
 import type { ReconGap, ReconResult } from "./types";
 import { parseGlRows, filterPurchaseRows, effectiveAmount, sumAmount, nameSimilarity, normalizeInvoiceNo } from "./gl-utils";
+import { calendarDay } from "../coerce";
 
 const TOLERANCE = 100; // ₹100 — invoices can round differently
 const CRITICAL_THRESHOLD = 10_000; // ITC at risk above this is critical, not just a review item
@@ -49,7 +50,8 @@ export interface Gstr2BReconOptions {
   // The month this GSTR-2B covers. A CA uploads a year-to-date ledger and one
   // month's 2B: only that month's bills should be expected in it. Without a
   // period every bill in the file is compared, which is right only when the
-  // ledger itself is a single month.
+  // ledger itself is a single month. Both are calendar days and the end day
+  // is included in full, whatever time of day or timezone the Date carries.
   periodStart?: Date | null;
   periodEnd?:   Date | null;
 }
@@ -65,8 +67,15 @@ export function reconcileGlGstr2B(
 
   const allPurchases = filterPurchaseRows(parseGlRows(glRawRows));
   const { periodStart, periodEnd } = opts;
-  const inPeriod = (d: Date | null) =>
-    !d || ((!periodStart || d >= periodStart) && (!periodEnd || d <= periodEnd));
+  // Whole calendar days, both ends inclusive. Comparing instants here made the
+  // result depend on the machine's timezone: see calendarDate() in coerce.ts.
+  const firstDay = periodStart ? calendarDay(periodStart) : -Infinity;
+  const lastDay  = periodEnd   ? calendarDay(periodEnd)   : Infinity;
+  const inPeriod = (d: Date | null) => {
+    if (!d) return true;
+    const day = calendarDay(d);
+    return day >= firstDay && day <= lastDay;
+  };
   const glRows   = allPurchases.filter((r) => inPeriod(r.transaction_date));
   const glTotal  = sumAmount(glRows);
   const docTotal = gstr2bRows.reduce((acc, r) => acc + r.taxableValue, 0);

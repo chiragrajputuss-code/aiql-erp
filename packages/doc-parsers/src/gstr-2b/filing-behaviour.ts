@@ -18,6 +18,7 @@
 // Pure: no DB, no network, no dates from the system clock.
 
 import type { Gstr2BRow } from "../types";
+import { calendarDate, calendarDay, dayNumber } from "../coerce";
 
 /** GSTR-1 monthly due date. Filing after this lands the invoice in a later 2B. */
 export const GSTR1_DUE_DAY = 11;
@@ -65,9 +66,11 @@ function parsePeriod(p: string | null): { month: number; year: number } | null {
  */
 function isLate(filed: Date, period: string | null): boolean {
   const p = parsePeriod(period);
-  if (!p) return filed.getDate() > GSTR1_DUE_DAY;
-  const due = new Date(p.year, p.month, GSTR1_DUE_DAY, 23, 59, 59); // month index p.month = the next month
-  return filed.getTime() > due.getTime();
+  if (!p) return calendarDate(filed).day > GSTR1_DUE_DAY;
+  // Calendar days, not instants: a filing date is a day, and it must not
+  // change sides of the due date with the machine's timezone.
+  const due = dayNumber(p.year, p.month + 1, GSTR1_DUE_DAY); // the 11th of the next month
+  return calendarDay(filed) > due;
 }
 
 /** One filing event per return period: its key and the first filing date seen. */
@@ -77,9 +80,10 @@ function filingsByPeriod(rows: Gstr2BRow[]): Array<{ period: string | null; file
     if (!(r.supplierFiledDate instanceof Date)) continue;
     const d = r.supplierFiledDate;
     // Without a period, a filing month stands in for it.
-    const key = r.supplierFiledPeriod?.trim() || `filed-${d.getFullYear()}-${d.getMonth()}`;
+    const c = calendarDate(d);
+    const key = r.supplierFiledPeriod?.trim() || `filed-${c.year}-${c.month}`;
     const seen = byPeriod.get(key);
-    if (!seen || d < seen.filed) byPeriod.set(key, { period: r.supplierFiledPeriod?.trim() || null, filed: d });
+    if (!seen || calendarDay(d) < calendarDay(seen.filed)) byPeriod.set(key, { period: r.supplierFiledPeriod?.trim() || null, filed: d });
   }
   return [...byPeriod.values()];
 }
@@ -111,7 +115,7 @@ export function buildFilingProfiles(rows: Gstr2BRow[]): Map<string, SupplierFili
 
     const latestFilingDay = observations === 0
       ? null
-      : Math.max(...filings.map((f) => f.filed.getDate()));
+      : Math.max(...filings.map((f) => calendarDate(f.filed).day));
 
     let pattern: FilingPattern;
     if (observations < 2) {

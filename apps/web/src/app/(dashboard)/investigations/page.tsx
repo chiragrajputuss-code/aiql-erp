@@ -9,6 +9,7 @@ import {
   MessageSquareText, Copy, Check,
 } from "lucide-react";
 import { buildVendorDrafts, type VendorDraft } from "@/lib/investigations/vendor-drafts";
+import { formatPeriodShort, periodOrder, toPeriodLabel } from "@/lib/investigations/periods";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -110,11 +111,21 @@ interface BoardBrief {
   narratedSummary:       string;
 }
 
+// One month the client's ledger covers, e.g. { year: 2026, month: 8, label: "Aug 2026" }.
+interface RunnableMonth {
+  year:  number;
+  month: number;
+  label: string;
+}
+
 interface ClientOption {
   connectionId: string;
   displayName:  string;
   periodStart:  string | null;
   periodEnd:    string | null;
+  // Every month the ledger covers, newest first. Empty when the ledger has
+  // no period dates.
+  runnableMonths: RunnableMonth[];
 }
 
 interface Run {
@@ -153,6 +164,31 @@ function periodToLabel(period: string): string {
   const m = period.match(/^(\d{1,2})-(\d{4})$/);
   if (!m) return period;
   return `${MONTH_NAMES[parseInt(m[1], 10) - 1] ?? m[1]} ${m[2]}`;
+}
+
+function monthKey(m: { year: number; month: number }): string {
+  return `${m.year}-${String(m.month).padStart(2, "0")}`;
+}
+
+// "Apr 2026 to Oct 2026", or just "Oct 2026" for a one-month ledger.
+function ledgerRangeLabel(months: RunnableMonth[]): string {
+  if (months.length === 0) return "";
+  const last  = months[0].label;
+  const first = months[months.length - 1].label;
+  return first === last ? last : `${first} to ${last}`;
+}
+
+function formatDayMonth(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+}
+
+// A check that could not run, said plainly. The stored reason is internal
+// wording ("Missing required data: INPUT_TAX_CREDIT"), so it is not shown.
+function skippedNote(o: Outcome, month: string): string {
+  if (o.investigationId === "gst-vendor-itc" && (o.reason ?? "").includes("INPUT_TAX_CREDIT")) {
+    return `The input tax credit check did not run for ${month} because we did not find a GSTR-2B for that month. Upload it, then run ${month} again.`;
+  }
+  return `One of the checks did not run for ${month} because some of the data it needs is not uploaded.`;
 }
 
 function formatINR(n: number): string {
@@ -256,7 +292,7 @@ function FindingCard({ f, clientName, periodLabel }: { f: Finding; clientName?: 
               )}
               {f.changeStatus === "carried" && f.firstSeenPeriod && (
                 <Badge className="text-[10px] bg-slate-100 text-slate-600 border-slate-200">
-                  CARRIED since {f.firstSeenPeriod}
+                  CARRIED since {formatPeriodShort(f.firstSeenPeriod)}
                 </Badge>
               )}
               {f.impactRs !== null && f.impactRs > 0 && (
@@ -396,7 +432,7 @@ function BoardView({ run, onBack }: { run: Run; onBack: () => void }) {
         <div className="flex items-center justify-between border-b-2 border-[#1B3A5C] pb-4 mb-6">
           <div>
             <h1 className="text-2xl font-bold text-[#1B3A5C]">Board Briefing</h1>
-            <p className="text-sm text-slate-500">Financial investigation · {b.headline.period}</p>
+            <p className="text-sm text-slate-500">Financial investigation · {formatPeriodShort(b.headline.period)}</p>
           </div>
           <div className="text-right">
             <p className="text-3xl font-extrabold text-slate-900">{b.headline.healthScore}<span className="text-base text-slate-400">/100</span></p>
@@ -475,14 +511,35 @@ export default function InvestigationsPage() {
 
   // ── Period selector (history) ──
   const [history, setHistory]     = useState<HistoryRun[]>([]);
-  const [selectedRunId, setSelectedRunId] = useState<string | null>(null); // null = latest
+  const [selectedRunId, setSelectedRunId] = useState<string | null>(null); // null = the client's latest month
+
+  // ── Month to run ──
+  // Which month of the selected client's ledger the Run button checks.
+  // "" = the latest month the ledger covers (the default, and what the
+  // button always did before there was a choice).
+  const [runMonthKey, setRunMonthKey] = useState("");
+
+  const selectedClient = clients.find((c) => c.connectionId === connectionId) ?? null;
+  const monthOptions   = selectedClient?.runnableMonths ?? [];
+  const monthToRun     = monthOptions.find((m) => monthKey(m) === runMonthKey) ?? monthOptions[0] ?? null;
+
+  // History for display: by the month a run covers, newest month first, and
+  // within a month the newest run first. The API returns runs in the order
+  // they were made, which stops matching month order as soon as an older
+  // month is run after a newer one.
+  const historyByMonth = [...history].sort(
+    (a, b) => periodOrder(b.period) - periodOrder(a.period) || b.startedAt.localeCompare(a.startedAt),
+  );
+  const latestMonthRun = historyByMonth.find((h) => h.status === "CURRENT") ?? null;
+  const monthToRunPeriod = monthToRun ? toPeriodLabel(monthToRun) : null;
+  const monthAlreadyRun  = monthToRunPeriod !== null && history.some((h) => h.period === monthToRunPeriod);
 
   async function loadClients(): Promise<ClientOption[]> {
     try {
       const res = await fetch("/api/v1/investigations/clients");
       if (!res.ok) return [];
       const data = await res.json();
-      return data.clients as ClientOption[];
+      return (data.clients as ClientOption[]).map((c) => ({ ...c, runnableMonths: c.runnableMonths ?? [] }));
     } catch {
       return [];
     } finally {
@@ -493,7 +550,7 @@ export default function InvestigationsPage() {
   async function loadHistory(forConnectionId: string | null) {
     try {
       const qs  = forConnectionId ? `?connectionId=${encodeURIComponent(forConnectionId)}` : "";
-      const res = await fetch(`/api/v1/investigations/history${qs}`);
+      const res = await fetch(`/api/v1/investigations/history${qs}${qs ? "&" : "?"}limit=60`);
       if (!res.ok) { setHistory([]); return; }
       const data = await res.json();
       setHistory(data.runs as HistoryRun[]);
@@ -547,18 +604,32 @@ export default function InvestigationsPage() {
     setRunning(true);
     setError(null);
     try {
+      // Name the month only when a client book is selected and its ledger
+      // says which months it covers. Otherwise the server picks its default.
+      const payload: { connectionId?: string; year?: number; month?: number } = {};
+      if (connectionId) payload.connectionId = connectionId;
+      if (connectionId && monthToRun) {
+        payload.year  = monthToRun.year;
+        payload.month = monthToRun.month;
+      }
+
       const res = await fetch("/api/v1/investigations/run", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify(connectionId ? { connectionId } : {}),
+        body:    JSON.stringify(payload),
       });
+      const body = await res.json().catch(() => null);
       if (!res.ok) {
-        const body = await res.json().catch(() => null);
         const msg = body?.detail ? `${body.error}: ${body.detail}` : body?.error;
-        throw new Error(msg ?? (await res.text()));
+        throw new Error(msg ?? "The investigation could not be run. Please try again.");
       }
-      setSelectedRunId(null); // a fresh run is always the latest
-      await Promise.all([loadReport(connectionId), loadHistory(connectionId)]);
+
+      // Show the run that was just made, whichever month it covers. Loading
+      // "the latest" instead would show a different month whenever an older
+      // month is run after a newer one.
+      const newRunId: string | null = typeof body?.runId === "string" ? body.runId : null;
+      setSelectedRunId(newRunId);
+      await Promise.all([loadReport(connectionId, newRunId), loadHistory(connectionId)]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Investigation failed");
     } finally {
@@ -569,6 +640,7 @@ export default function InvestigationsPage() {
   function selectClient(id: string | null) {
     setConnectionId(id);
     setSelectedRunId(null);
+    setRunMonthKey(""); // back to the new client's latest month
     try {
       if (id) localStorage.setItem(LAST_CLIENT_KEY, id);
       else localStorage.removeItem(LAST_CLIENT_KEY);
@@ -622,11 +694,11 @@ export default function InvestigationsPage() {
             We investigate your books and surface what deserves attention, with the evidence and the action to take.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
           {run && (
             <a
               data-tour="download-pdf"
-              href={`/api/v1/investigations/report/export${connectionId ? `?connectionId=${encodeURIComponent(connectionId)}` : ""}`}
+              href={`/api/v1/investigations/report/export?runId=${encodeURIComponent(run.id)}`}
               className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm font-medium hover:bg-slate-50"
               title="Download the client-facing Health Check PDF"
             >
@@ -638,9 +710,37 @@ export default function InvestigationsPage() {
               <Presentation className="h-4 w-4" /> Board Meeting Mode
             </Button>
           )}
-          <Button data-tour="run-investigation" onClick={runInvestigation} disabled={running} className="gap-2 bg-[#1B3A5C] hover:bg-[#1B3A5C]/90">
+          {/* Month to run — any month the selected client's ledger covers.
+              Hidden for a one-month ledger (nothing to choose) and when the
+              ledger has no period dates. */}
+          {monthOptions.length > 1 && monthToRun && (
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="run-month" className="text-xs text-muted-foreground shrink-0">Month to check:</label>
+              <select
+                id="run-month"
+                data-tour="run-month"
+                value={monthKey(monthToRun)}
+                onChange={(e) => setRunMonthKey(e.target.value)}
+                disabled={running}
+                className="text-sm border border-slate-200 rounded-md px-2 py-2 bg-white"
+              >
+                {monthOptions.map((m, i) => (
+                  <option key={monthKey(m)} value={monthKey(m)}>
+                    {m.label}{i === 0 ? " (latest)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <Button
+            data-tour="run-investigation"
+            onClick={runInvestigation}
+            disabled={running}
+            title={monthToRun ? `Run ${monthToRun.label}${monthAlreadyRun ? " again" : ""}` : undefined}
+            className="gap-2 bg-[#1B3A5C] hover:bg-[#1B3A5C]/90"
+          >
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-            {run ? "Run Again" : "Run Investigation"}
+            {monthToRun ? (monthAlreadyRun ? "Run Again" : "Run Investigation") : (run ? "Run Again" : "Run Investigation")}
           </Button>
         </div>
       </div>
@@ -662,14 +762,15 @@ export default function InvestigationsPage() {
           >
             {clients.map((c) => (
               <option key={c.connectionId} value={c.connectionId}>
-                {c.displayName}{c.periodEnd ? ` (${c.periodEnd.slice(0, 7)})` : ""}
+                {c.displayName}{c.runnableMonths.length > 0 ? ` (${ledgerRangeLabel(c.runnableMonths)})` : ""}
               </option>
             ))}
           </select>
 
           {/* Period selector — jump to any past run for this client, CURRENT
               or SUPERSEDED, so history stays reachable instead of only ever
-              showing the latest. */}
+              showing the latest. Listed by month, newest month first; a
+              month run more than once lists its earlier runs under it. */}
           {history.length > 1 && (
             <>
               <Clock className="h-4 w-4 text-muted-foreground shrink-0 ml-2" />
@@ -677,13 +778,15 @@ export default function InvestigationsPage() {
               <select
                 id="period-selector"
                 data-tour="period-selector"
-                value={selectedRunId ?? history[0]?.runId ?? ""}
+                value={selectedRunId ?? run?.id ?? ""}
                 onChange={(e) => selectPeriod(e.target.value || null)}
                 className="text-sm border border-slate-200 rounded-md px-2 py-1.5 bg-white max-w-xs"
               >
-                {history.map((h, i) => (
+                {historyByMonth.map((h) => (
                   <option key={h.runId} value={h.runId}>
-                    {h.period}{i === 0 ? " (latest)" : ""}
+                    {formatPeriodShort(h.period)}
+                    {h.status !== "CURRENT" ? `, earlier run on ${formatDayMonth(h.startedAt)}` : ""}
+                    {h.runId === latestMonthRun?.runId ? " (latest)" : ""}
                     {h.criticalCount > 0 ? `, ${h.criticalCount} critical` : ""}
                   </option>
                 ))}
@@ -723,7 +826,25 @@ export default function InvestigationsPage() {
         <>
           {run.status !== "CURRENT" && (
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              Viewing {run.period}, a past period superseded by a later run. Switch the period selector above to jump back to the latest.
+              You are viewing an earlier run for {formatPeriodShort(run.period)}. A newer run for the same month has replaced it. Pick it from the Period list above.
+            </div>
+          )}
+
+          {/* Viewing a month's current report while a later month has also
+              been run: say so, so an older month is never mistaken for where
+              the client stands now. */}
+          {run.status === "CURRENT" && connectionId && latestMonthRun &&
+            periodOrder(latestMonthRun.period) > periodOrder(run.period) && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 flex items-center justify-between gap-3 flex-wrap">
+              <span>
+                You are viewing {formatPeriodShort(run.period)}. The latest month checked for this client is {formatPeriodShort(latestMonthRun.period)}.
+              </span>
+              <button
+                onClick={() => selectPeriod(latestMonthRun.runId)}
+                className="font-medium text-indigo-600 hover:text-indigo-800"
+              >
+                Open {formatPeriodShort(latestMonthRun.period)}
+              </button>
             </div>
           )}
 
@@ -776,8 +897,12 @@ export default function InvestigationsPage() {
             <Card className="border-emerald-200 bg-emerald-50/20">
               <CardContent className="py-10 text-center">
                 <ShieldCheck className="h-10 w-10 text-emerald-400 mx-auto mb-2" />
-                <p className="font-medium text-slate-700">No issues found for {run.period}</p>
-                <p className="text-sm text-muted-foreground mt-1">Your books look clean across the checks we ran.</p>
+                <p className="font-medium text-slate-700">No issues found for {formatPeriodShort(run.period)}</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {run.outcomes.some((o) => o.status === "skipped")
+                    ? "The checks that ran found nothing, but not every check ran. See the note below."
+                    : "Your books look clean across the checks we ran."}
+                </p>
               </CardContent>
             </Card>
           ) : (
@@ -851,7 +976,7 @@ export default function InvestigationsPage() {
           {run.outcomes.some((o) => o.status === "skipped") && (
             <div className="text-xs text-muted-foreground">
               {run.outcomes.filter((o) => o.status === "skipped").map((o) => (
-                <p key={o.investigationId}>Skipped <strong>{o.investigationId}</strong>: {o.reason}</p>
+                <p key={o.investigationId}>{skippedNote(o, formatPeriodShort(run.period))}</p>
               ))}
             </div>
           )}

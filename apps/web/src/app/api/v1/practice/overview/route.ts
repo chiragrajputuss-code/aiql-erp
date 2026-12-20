@@ -1,15 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateRequest } from "@/lib/auth";
 import { prisma } from "@aiql/db";
+import { pickLatestPeriodRun } from "@/lib/investigations/periods";
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT      = 50;
-
-interface RunRow {
-  id: string; connectionId: string; period: string; startedAt: Date;
-  healthScore: number | null; totalImpactRs: number;
-  criticalCount: number; warningCount: number; opportunityCount: number;
-}
 
 function periodsOverlap(aStart: Date | null, aEnd: Date | null, bStart: Date | null, bEnd: Date | null): boolean {
   if (!aStart || !bStart) return false;
@@ -23,8 +18,18 @@ function periodsOverlap(aStart: Date | null, aEnd: Date | null, bStart: Date | n
 // weekly-habit screen. Deliberately bounded to a handful of aggregate
 // queries regardless of client count — no N+1 across connections:
 //   1. every ACTIVE connection + its documents (org-scoped, one query)
-//   2. latest CURRENT InvestigationRun per connection (one raw DISTINCT ON)
-//   3. open finding counts for just those runs (one groupBy)
+//   2. every CURRENT InvestigationRun for the org's client books (one query;
+//      a client holds one CURRENT run per month it has been run for), from
+//      which each client's row is chosen in code
+//   3. open finding counts for just the chosen runs (one groupBy)
+//
+// Which run is a client's row? The CURRENT run for the latest MONTH, not the
+// run created most recently. A CA can run any month of a ledger, in any
+// order: running August after October must not make the row show August's
+// counts and ₹ as if they were the client's present position. The row keeps
+// showing October, and lastRunAt + period say which month that is and when it
+// was checked. /api/v1/investigations/report?connectionId= picks the same
+// run, so "View" opens the report this row describes.
 // hasGstr2b is a simple period-overlap check against the org's GSTR-2B
 // uploads — a lighter version of context-resolver's ambiguity resolution,
 // good enough for a dashboard glance (the investigation run itself is the
@@ -54,17 +59,32 @@ export async function GET(req: NextRequest) {
     .filter((d) => d !== null && d.documentType === "GSTR_2B")
     .map((d) => ({ periodStart: d!.periodStart, periodEnd: d!.periodEnd }));
 
-  const runs = glConnections.length > 0
-    ? await prisma.$queryRaw<RunRow[]>`
-        SELECT DISTINCT ON ("connectionId")
-          "id", "connectionId", "period", "startedAt", "healthScore", "totalImpactRs",
-          "criticalCount", "warningCount", "opportunityCount"
-        FROM "investigation_runs"
-        WHERE "orgId" = ${user.orgId} AND status = 'CURRENT' AND "connectionId" IS NOT NULL
-        ORDER BY "connectionId", "startedAt" DESC
-      `
+  const currentRuns = glConnections.length > 0
+    ? await prisma.investigationRun.findMany({
+        where: {
+          orgId:        user.orgId,
+          status:       "CURRENT",
+          connectionId: { in: glConnections.map((c) => c.id) },
+        },
+        select: {
+          id: true, connectionId: true, period: true, startedAt: true,
+          healthScore: true, totalImpactRs: true,
+          criticalCount: true, warningCount: true, opportunityCount: true,
+        },
+      })
     : [];
-  const runByConnection = new Map(runs.map((r) => [r.connectionId, r]));
+
+  const runsByConnection = new Map<string, typeof currentRuns>();
+  for (const r of currentRuns) {
+    if (!r.connectionId) continue;
+    const list = runsByConnection.get(r.connectionId);
+    if (list) list.push(r);
+    else runsByConnection.set(r.connectionId, [r]);
+  }
+  const runByConnection = new Map(
+    [...runsByConnection].map(([id, list]) => [id, pickLatestPeriodRun(list)!] as const),
+  );
+  const runs = [...runByConnection.values()];
 
   const runIds = runs.map((r) => r.id);
   const openCounts = runIds.length > 0

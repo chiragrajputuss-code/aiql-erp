@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateRequest } from "@/lib/auth";
 import { prisma, getOrgMappings } from "@aiql/db";
-import { parseExcel, parseCsv, mapColumn, shouldSkipColumn } from "@aiql/erp-connectors";
+import {
+  parseExcelUpload, parseCsv, mapColumn, shouldSkipColumn,
+  Gstr2bLayoutError, gstr2bPeriodFromFilename,
+} from "@aiql/erp-connectors";
 import { detectDocumentType, extractPeriod } from "@aiql/document-types";
+import type { DetectionCandidate, DetectionResult, ExtractedPeriod } from "@aiql/document-types";
 import { z } from "zod";
 
 // ─── GET — list all connections for org ───────────────────────────────────────
@@ -68,14 +72,29 @@ export async function POST(req: NextRequest) {
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
     const buffer = Buffer.from(await file.arrayBuffer());
 
+    // parseExcelUpload reads a GST-portal GSTR-2B workbook (Read me sheet,
+    // title rows, two-row merged headings, one sheet per section) into flat
+    // rows; every other Excel file is read exactly as before.
     let parsed;
     try {
       parsed = ext === "csv" || ext === "tsv"
         ? parseCsv(buffer)
-        : parseExcel(buffer);
+        : parseExcelUpload(buffer);
     } catch (e) {
+      if (e instanceof Gstr2bLayoutError) {
+        // The file is recognisably a GSTR-2B but could not be read safely.
+        // Say exactly what was missing — never fall back to a guess.
+        return NextResponse.json({
+          error:        `This looks like a GSTR-2B from the GST portal, but it could not be read safely. ${e.message}`,
+          code:         e.code,
+          sheet:        e.sheet,
+          missing:      e.missing,
+          headingsSeen: e.headingsSeen,
+        }, { status: 422 });
+      }
       return NextResponse.json({ error: `File parse error: ${(e as Error).message}` }, { status: 422 });
     }
+    const isPortalGstr2b = parsed.recognisedLayout === "GSTR_2B_PORTAL";
 
     // Load prior confirmed mappings for this org (empty object if none saved yet)
     const priorMappings = await getOrgMappings(user.orgId);
@@ -125,7 +144,24 @@ export async function POST(req: NextRequest) {
     });
 
     // Auto-detect document type from column headers (deterministic heuristics, no LLM)
-    const detection = detectDocumentType(parsed.headers, file.name);
+    let detection: DetectionResult = detectDocumentType(parsed.headers, file.name);
+    if (isPortalGstr2b) {
+      // The workbook's own structure identified it (B2B sheet with the
+      // portal's headings) — that is stronger evidence than column scoring.
+      const best: DetectionCandidate = {
+        type:            "GSTR_2B",
+        confidence:      1,
+        matchedColumns:  parsed.headers,
+        missingRequired: [],
+        schemaVersion:   null,
+      };
+      detection = {
+        ...detection,
+        best,
+        candidates:  [best, ...detection.candidates.filter((c) => c.type !== "GSTR_2B")],
+        isAmbiguous: false,
+      };
+    }
 
     // Extract period from filename + date column sample
     const dateSample: Record<string, string[]> = {};
@@ -138,7 +174,31 @@ export async function POST(req: NextRequest) {
         .map((r: Record<string, unknown>) => String(r[col] ?? ""))
         .filter(Boolean);
     }
-    const period = extractPeriod({ filename: file.name, columns: parsed.headers, dateSample });
+    let period: ExtractedPeriod = extractPeriod({ filename: file.name, columns: parsed.headers, dateSample });
+    if (isPortalGstr2b) {
+      // A GSTR-2B covers exactly one month. The portal states it in the file
+      // name ("<MMYYYY>_<GSTIN>_GSTR2B_<date>") and, where present, inside the
+      // workbook. The generic extractor must not be trusted with that name:
+      // it reads "102026_27…" (October 2026, a Maharashtra GSTIN) as financial
+      // year 2026-27. Dates are UTC midnight so the day shown does not move
+      // with the server's timezone.
+      const fromName = gstr2bPeriodFromFilename(file.name);
+      const stated   = fromName ?? parsed.gstr2b?.returnPeriod ?? null;
+      if (stated) {
+        period = {
+          periodStart: new Date(Date.UTC(stated.year, stated.month - 1, 1)),
+          periodEnd:   new Date(Date.UTC(stated.year, stated.month, 0)),
+          source:      fromName ? "filename" : "date_column",
+          confidence:  0.95,
+          rawHint:     fromName ? file.name : "Tax Period / Financial Year stated in the workbook",
+        };
+      } else if (period.source === "filename") {
+        // A financial-year reading of the name is wrong for a one-month
+        // statement. Fall back to the dates in the data, as for any file
+        // whose name says nothing.
+        period = extractPeriod({ filename: "", columns: parsed.headers, dateSample });
+      }
+    }
 
     return NextResponse.json({
       connectionId:     connection.id,
@@ -149,6 +209,9 @@ export async function POST(req: NextRequest) {
       fileName:         file.name,
       detection,
       period,
+      // Present only for a recognised GSTR-2B portal workbook: what was read
+      // from which sheet, and what was not.
+      ...(isPortalGstr2b ? { notes: parsed.notes ?? [], gstr2b: parsed.gstr2b } : {}),
     });
   }
 

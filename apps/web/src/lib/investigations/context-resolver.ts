@@ -6,6 +6,7 @@
 // accessors backed by Prisma + the pure doc-parsers. The engine never sees
 // Prisma — only the resolved context.
 
+import { formatPeriodShort } from "./periods";
 import { prisma } from "@aiql/db";
 import { parseGstr2B, type Gstr2BRow } from "@aiql/doc-parsers";
 import {
@@ -65,6 +66,57 @@ async function gatherDataSources(orgId: string): Promise<DataSource[]> {
   return sources;
 }
 
+// ─── Which months a stored document covers ───────────────────────────────────
+//
+// periodStart / periodEnd are calendar days stored as timestamps, and the
+// machine that wrote them is not always the one reading them. A laptop in
+// India writes 1 Oct as `new Date(2026, 9, 1)` = 2026-09-30T18:30Z; the upload
+// form writes it as 2026-10-01T00:00Z; a server in UTC then reads both. So the
+// reader's own timezone must play no part here (no local getters, no bounds
+// built with `new Date(y, m, d)`), and a bound can still be a day out.
+//
+// Two rules, both in whole-day numbers:
+//   1. A stored bound is read as the calendar day whose UTC midnight is
+//      nearest. That is the right day for a midnight written anywhere within
+//      12 hours of UTC, India included.
+//   2. One day at the edge of a range is not trusted. A document covers a
+//      month only when at least two of that month's days are in its range, so
+//      a range that is a day out (30 Sep to 30 Oct for October) still belongs
+//      to October and never to September. A range of one or two days has no
+//      spare day to give, so any overlap counts for it.
+
+const MS_PER_DAY = 86_400_000;
+
+function storedDay(d: Date): number {
+  return Math.round(d.getTime() / MS_PER_DAY);
+}
+
+function coversMonth(s: DataSource, year: number, month: number): boolean {
+  if (!s.periodStart) return false;
+  const first = storedDay(s.periodStart);
+  const last  = Math.max(first, storedDay(s.periodEnd ?? s.periodStart));
+  const lo = Date.UTC(year, month - 1, 1) / MS_PER_DAY;
+  const hi = Date.UTC(year, month, 0) / MS_PER_DAY; // day 0 of the next month = last day of this one
+  const overlap = Math.min(last, hi) - Math.max(first, lo) + 1;
+  const needed  = last - first + 1 > 2 ? 2 : 1;
+  return overlap >= needed;
+}
+
+// The month a run defaults to: the last month the source covers. Taken from
+// the end of its period, stepping back one month when the range only touches
+// that month by a single day (an end bound that came out a day late).
+function latestMonth(s: DataSource): { year: number; month: number } | null {
+  const ref = s.periodEnd ?? s.periodStart;
+  if (!ref) return null;
+  const d = new Date(storedDay(ref) * MS_PER_DAY);
+  let year = d.getUTCFullYear(), month = d.getUTCMonth() + 1;
+  if (s.periodStart && !coversMonth(s, year, month)) {
+    month -= 1;
+    if (month < 1) { month = 12; year -= 1; }
+  }
+  return { year, month };
+}
+
 // Pick the best source for a document type: prefer one whose period covers the
 // requested month; otherwise the most recently uploaded (sources are already
 // sorted newest-first within each connection, but workspace docs interleave, so
@@ -80,14 +132,7 @@ function pickSource(
   if (candidates.length === 0) return null;
 
   if (period) {
-    const covering = candidates.find((s) => {
-      if (!s.periodStart) return false;
-      const start = s.periodStart;
-      const end   = s.periodEnd ?? s.periodStart;
-      const lo = new Date(period.year, period.month - 1, 1);
-      const hi = new Date(period.year, period.month, 0);
-      return start <= hi && end >= lo;
-    });
+    const covering = candidates.find((s) => coversMonth(s, period.year, period.month));
     if (covering) return covering;
   }
   return candidates[0];
@@ -104,13 +149,7 @@ function pickSource(
  * just skips the month (a softer signal, degrading is fine).
  */
 function itcSourcesForPeriod(sources: DataSource[], year: number, month: number): DataSource[] {
-  return sources.filter((s) => {
-    if (s.documentType !== "GSTR_2B") return false;
-    if (!s.periodStart) return false;
-    const start = s.periodStart, end = s.periodEnd ?? s.periodStart;
-    const lo = new Date(year, month - 1, 1), hi = new Date(year, month, 0);
-    return start <= hi && end >= lo;
-  });
+  return sources.filter((s) => s.documentType === "GSTR_2B" && coversMonth(s, year, month));
 }
 
 /**
@@ -142,6 +181,9 @@ function itcSourceForClient(
     : { source: standalone[0] ?? null, ambiguous: null };
 }
 
+// start / end are calendar days (first and last of the month, the last one
+// included in full). The engine reads them with calendarDay(), so the same
+// rows fall in the month whatever timezone this process runs in.
 function toPeriod(year: number, month: number): InvestigationPeriod {
   const start = new Date(year, month - 1, 1);
   const end   = new Date(year, month, 0);
@@ -178,14 +220,15 @@ export interface ResolveParams {
  * (e.g. archive the stale connection) until explicit GL<->2B linking ships.
  */
 export class AmbiguousItcSourceError extends Error {
+  readonly candidateConnectionIds: string[];
   constructor(period: string, candidateConnectionIds: string[]) {
     super(
-      `Multiple GSTR-2B files cover ${period} across this organisation ` +
-      `(connections: ${candidateConnectionIds.join(", ")}). AcctQAI cannot yet ` +
-      `auto-match a GSTR-2B to a specific client's GL. This is on our roadmap. ` +
-      `Keep only one active GSTR-2B connection per period per client until then.`
+      `Multiple GSTR-2B files cover ${formatPeriodShort(period)} and AcctQAI cannot tell which client ` +
+      `each one belongs to. Attach each month's GSTR-2B to its client, or remove the extra file, ` +
+      `then run again.`
     );
     this.name = "AmbiguousItcSourceError";
+    this.candidateConnectionIds = candidateConnectionIds; // for logs, not for the customer
   }
 }
 
@@ -207,8 +250,8 @@ export async function buildBusinessContext(params: ResolveParams): Promise<Busin
   let year  = params.year;
   let month = params.month;
   if ((!year || !month)) {
-    const ref = glSource?.periodEnd ?? glSource?.periodStart ?? null;
-    if (ref) { year = ref.getFullYear(); month = ref.getMonth() + 1; }
+    const latest = glSource ? latestMonth(glSource) : null;
+    if (latest) { year = latest.year; month = latest.month; }
     else { const now = new Date(); year = now.getFullYear(); month = now.getMonth() + 1; }
   }
   const period = toPeriod(year!, month!);

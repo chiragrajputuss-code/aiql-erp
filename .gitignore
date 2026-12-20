@@ -16,3 +16,7 @@ dist/
 
 # Stale in-place TS build artifacts — packages resolve via src/*.ts (see package.json "main")
 packages/*/src/**/*.js
+
+# editor settings and TypeScript build cache (change on every run; would block deploy-manual.sh)
+.vscode/
+*.tsbuildinfo

@@ -11,7 +11,7 @@
 // pure doc-parsers helpers. No LLM, no DB. Confidence is deterministic — lower
 // when the payee match relied on fuzzy name similarity.
 
-import { parseGlRows, filterPaymentRows, effectiveAmount, nameSimilarity, normaliseName, normalizeInvoiceNo } from "@aiql/doc-parsers";
+import { parseGlRows, filterPaymentRows, effectiveAmount, nameSimilarity, normaliseName, normalizeInvoiceNo, calendarDay } from "@aiql/doc-parsers";
 import type { GlRow } from "@aiql/doc-parsers";
 import type { BusinessContext } from "../context";
 import { Capability } from "../capabilities";
@@ -73,8 +73,10 @@ function clusterByAmount(pmts: Pmt[]): Cluster[] {
       const refs = members.map((m) => m.ref).filter(Boolean);
       const exactRef = refs.length >= 2 && new Set(refs).size < refs.length;
 
-      const dates = members.map((m) => m.date?.getTime()).filter((t): t is number => typeof t === "number");
-      const within = dates.length >= 2 && (Math.max(...dates) - Math.min(...dates)) / 86_400_000 <= WINDOW_DAYS;
+      // Calendar-day numbers, not instants: the gap is then the same in every
+      // timezone and across a daylight saving change.
+      const days = members.map((m) => (m.date ? calendarDay(m.date) : null)).filter((t): t is number => t !== null);
+      const within = days.length >= 2 && Math.max(...days) - Math.min(...days) <= WINDOW_DAYS;
 
       clusters.push({ payee: members[0].payee, amount, rows: members, fuzzy, exactRef, within });
     }
@@ -166,12 +168,14 @@ export const DUPLICATE_PAYMENT: InvestigationDefinition = {
 
     // The ledger may hold many months. Report a duplicate in the month its
     // repeat payment went out, so it is not raised again in every later run.
-    const { start, end } = ctx.period;
+    // Whole calendar days, both ends inclusive (see calendarDate in doc-parsers).
+    const firstDay = calendarDay(ctx.period.start);
+    const lastDay  = calendarDay(ctx.period.end);
     const inPeriod = (c: { rows: Pmt[] }) => {
-      const times = c.rows.map((r) => r.date?.getTime()).filter((t): t is number => typeof t === "number");
-      if (times.length === 0) return true;
-      const last = Math.max(...times);
-      return last >= start.getTime() && last <= end.getTime() + 86_399_999;
+      const days = c.rows.map((r) => (r.date ? calendarDay(r.date) : null)).filter((t): t is number => t !== null);
+      if (days.length === 0) return true;
+      const last = Math.max(...days);
+      return last >= firstDay && last <= lastDay;
     };
     const clusters = clusterByAmount(pmts).filter(inPeriod);
     const confirmed = clusters.filter((c) => c.exactRef);

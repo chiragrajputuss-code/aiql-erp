@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 
 // Hoisted mocks (vi.mock factories run before module code)
 const { mockPrisma } = vi.hoisted(() => ({
@@ -281,4 +281,163 @@ describe("buildBusinessContext — itc.getTrailingRows (Phase 3.4)", () => {
     expect(callsAfterFirst).toBeGreaterThan(callsBefore);
     expect(callsAfterSecond).toBe(callsAfterFirst); // no new queries on the repeat call
   });
+});
+
+// ─── Timezone independence ───────────────────────────────────────────────────
+//
+// A document's period is a pair of calendar days stored as timestamps, and the
+// machine that wrote them is not always the one reading them. Whatever zone
+// this process runs in, and whichever way the days were written, a month's
+// GSTR-2B must be found for that month and never for the one next to it.
+
+const ZONES = [
+  { tz: "UTC",                 janOffset: 0 },
+  { tz: "Asia/Kolkata",        janOffset: -330 },
+  { tz: "America/Los_Angeles", janOffset: 480 },
+];
+
+// The same calendar day, as each kind of writer stores it.
+const WRITERS: Record<string, (y: number, m: number, d: number) => Date> = {
+  // `new Date(y, m - 1, d)` on a laptop in India: 18:30 UTC the day before.
+  "a laptop in India":       (y, m, d) => new Date(Date.UTC(y, m - 1, d) - 5.5 * 3_600_000),
+  // A date-only string ("2026-10-01"): midnight UTC.
+  "the upload form":         (y, m, d) => new Date(Date.UTC(y, m - 1, d)),
+  // `new Date(y, m - 1, d)` on a machine in California: 07:00 UTC that day.
+  "a machine in California": (y, m, d) => new Date(Date.UTC(y, m - 1, d) + 7 * 3_600_000),
+  // A date that lost a day on its way through a form (local midnight in India
+  // cut to its UTC date): midnight UTC of the day before.
+  "a form that lost a day":  (y, m, d) => new Date(Date.UTC(y, m - 1, d - 1)),
+};
+
+interface Doc { table: string; start: Date; end: Date | null; createdAt: string }
+
+function bookWith(id: string, gl: { start: Date | null; end: Date | null }, docs: Doc[]) {
+  return {
+    id,
+    uploadedFile: { documentType: "GL", tableName: `upload_${id}`, periodStart: gl.start, periodEnd: gl.end, createdAt: new Date("2026-11-01") },
+    workspaceDocuments: docs.map((d) => ({
+      documentType: "GSTR_2B", tableName: d.table, periodStart: d.start, periodEnd: d.end, createdAt: new Date(d.createdAt),
+    })),
+  };
+}
+
+function queriedTables(): string[] {
+  return mockPrisma.$queryRawUnsafe.mock.calls
+    .map((c) => /FROM "([^"]+)"/.exec(String(c[0]))?.[1] ?? "")
+    .filter((t) => t.startsWith("doc_") || t.startsWith("t_"));
+}
+
+describe("buildBusinessContext — same result in every timezone", () => {
+  const ORIGINAL_TZ = process.env.TZ;
+  afterAll(() => {
+    if (ORIGINAL_TZ === undefined) delete process.env.TZ;
+    else process.env.TZ = ORIGINAL_TZ;
+  });
+  function enter(zone: { tz: string; janOffset: number }) {
+    process.env.TZ = zone.tz;
+    // Proves the switch took effect; otherwise every zone would run as the machine's own.
+    expect(new Date(2026, 0, 15).getTimezoneOffset()).toBe(zone.janOffset);
+  }
+
+  for (const zone of ZONES) {
+    for (const [writer, at] of Object.entries(WRITERS)) {
+      it(`${zone.tz} reading periods written by ${writer}: each month gets its own GSTR-2B`, async () => {
+        enter(zone);
+        // The neighbours are the newer uploads, so a wrong match would win.
+        const docs: Doc[] = [
+          { table: "doc_sep", start: at(2026, 9, 1),  end: at(2026, 9, 30),  createdAt: "2026-11-20" },
+          { table: "doc_oct", start: at(2026, 10, 1), end: at(2026, 10, 31), createdAt: "2026-11-05" },
+          { table: "doc_nov", start: at(2026, 11, 1), end: at(2026, 11, 30), createdAt: "2026-12-20" },
+        ];
+        for (const [month, table] of [[9, "doc_sep"], [10, "doc_oct"], [11, "doc_nov"]] as const) {
+          mockPrisma.$queryRawUnsafe.mockClear();
+          mockPrisma.erpConnection.findMany.mockResolvedValue([
+            bookWith("gl-A", { start: at(2026, 4, 1), end: at(2026, 11, 30) }, docs),
+          ]);
+          const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month });
+          expect(ctx.itc, `month ${month}`).not.toBeNull();
+          await ctx.itc!.getRows();
+          expect(queriedTables(), `month ${month}`).toEqual([table]);
+        }
+      });
+
+      it(`${zone.tz} reading periods written by ${writer}: history is the earlier months, once each`, async () => {
+        enter(zone);
+        mockPrisma.erpConnection.findMany.mockResolvedValue([
+          bookWith("gl-A", { start: at(2026, 4, 1), end: at(2026, 11, 30) }, [
+            { table: "doc_sep", start: at(2026, 9, 1),  end: at(2026, 9, 30),  createdAt: "2026-11-20" },
+            { table: "doc_oct", start: at(2026, 10, 1), end: at(2026, 10, 31), createdAt: "2026-11-05" },
+            { table: "doc_nov", start: at(2026, 11, 1), end: at(2026, 11, 30), createdAt: "2026-12-20" },
+          ]),
+        ]);
+        const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 11 });
+        await ctx.itc!.getTrailingRows(6);
+        expect(queriedTables()).toEqual(["doc_sep", "doc_oct"]); // oldest first, November itself excluded
+      });
+
+      it(`${zone.tz} reading periods written by ${writer}: next month's standalone 2B is not a second candidate`, async () => {
+        enter(zone);
+        // Two standalone filings for neighbouring months. Treating October's
+        // as also covering September would make September ambiguous and stop the run.
+        mockPrisma.erpConnection.findMany.mockResolvedValue([
+          bookWith("gl-A", { start: at(2026, 4, 1), end: at(2026, 10, 31) }, []),
+          { id: "itc-sep", workspaceDocuments: [], uploadedFile: { documentType: "GSTR_2B", tableName: "t_sep", periodStart: at(2026, 9, 1),  periodEnd: at(2026, 9, 30),  createdAt: new Date("2026-10-05") } },
+          { id: "itc-oct", workspaceDocuments: [], uploadedFile: { documentType: "GSTR_2B", tableName: "t_oct", periodStart: at(2026, 10, 1), periodEnd: at(2026, 10, 31), createdAt: new Date("2026-11-05") } },
+        ]);
+        const sep = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 9 });
+        expect(sep.itc!.getConnectionId()).toBe("itc-sep");
+        const oct = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 10 });
+        expect(oct.itc!.getConnectionId()).toBe("itc-oct");
+      });
+
+      it(`${zone.tz} reading periods written by ${writer}: the default month is the book's last month`, async () => {
+        enter(zone);
+        mockPrisma.erpConnection.findMany.mockResolvedValue([
+          bookWith("gl-A", { start: at(2026, 4, 1), end: at(2026, 10, 31) }, []),
+        ]);
+        const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A" });
+        expect(ctx.period.label).toBe("10-2026");
+        // The period handed to the engine is the whole month, as calendar days.
+        expect([ctx.period.start.getFullYear(), ctx.period.start.getMonth() + 1, ctx.period.start.getDate()]).toEqual([2026, 10, 1]);
+        expect([ctx.period.end.getFullYear(), ctx.period.end.getMonth() + 1, ctx.period.end.getDate()]).toEqual([2026, 10, 31]);
+      });
+    }
+
+    it(`${zone.tz}: a 2B stored with only a start day, written in India, belongs to that day's month`, async () => {
+      enter(zone);
+      const at = WRITERS["a laptop in India"];
+      const docs: Doc[] = [{ table: "doc_oct", start: at(2026, 10, 1), end: null, createdAt: "2026-11-05" }];
+      const gl = { start: at(2026, 4, 1), end: at(2026, 10, 31) };
+
+      mockPrisma.erpConnection.findMany.mockResolvedValue([bookWith("gl-A", gl, docs)]);
+      expect((await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 10 })).itc).not.toBeNull();
+      expect((await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month: 9 })).itc).toBeNull();
+    });
+
+    it(`${zone.tz}: a book stored with only a start day, written in India, defaults to that day's month`, async () => {
+      enter(zone);
+      const at = WRITERS["a laptop in India"];
+      mockPrisma.erpConnection.findMany.mockResolvedValue([bookWith("gl-A", { start: at(2026, 10, 1), end: null }, [])]);
+      expect((await buildBusinessContext({ orgId: ORG, connectionId: "gl-A" })).period.label).toBe("10-2026");
+    });
+
+    it(`${zone.tz}: a book whose end came out a day late (1 Nov) still defaults to October`, async () => {
+      enter(zone);
+      const at = WRITERS["the upload form"];
+      mockPrisma.erpConnection.findMany.mockResolvedValue([bookWith("gl-A", { start: at(2026, 4, 1), end: at(2026, 11, 1) }, [])]);
+      expect((await buildBusinessContext({ orgId: ORG, connectionId: "gl-A" })).period.label).toBe("10-2026");
+    });
+
+    it(`${zone.tz}: a document that really spans two months covers both`, async () => {
+      enter(zone);
+      const at = WRITERS["the upload form"];
+      const docs: Doc[] = [{ table: "doc_q", start: at(2026, 9, 15), end: at(2026, 10, 14), createdAt: "2026-11-05" }];
+      const gl = { start: at(2026, 4, 1), end: at(2026, 10, 31) };
+      for (const [month, found] of [[8, false], [9, true], [10, true], [11, false]] as const) {
+        mockPrisma.erpConnection.findMany.mockResolvedValue([bookWith("gl-A", gl, docs)]);
+        const ctx = await buildBusinessContext({ orgId: ORG, connectionId: "gl-A", year: 2026, month });
+        expect(ctx.itc !== null, `month ${month}`).toBe(found);
+      }
+    });
+  }
 });

@@ -1,5 +1,20 @@
 import { parse as csvParseSync } from "csv-parse/sync";
 import * as XLSX from "xlsx";
+import {
+  GSTR2B_READ_OPTIONS,
+  isGstr2bPortalWorkbook,
+  readGstr2bPortalWorkbook,
+  type Gstr2bWorkbookSummary,
+} from "./gstr2b-portal";
+
+export {
+  Gstr2bLayoutError,
+  isGstr2bPortalWorkbook,
+  readGstr2bPortalWorkbook,
+  parseGstr2bPortalExcel,
+  gstr2bPeriodFromFilename,
+} from "./gstr2b-portal";
+export type { Gstr2bSection, Gstr2bSheetSummary, Gstr2bWorkbookSummary } from "./gstr2b-portal";
 
 // ─── Result type ──────────────────────────────────────────────────────────────
 
@@ -9,6 +24,15 @@ export interface ParsedFile {
   rowCount:          number;
   sheetName?:        string;
   detectedDelimiter?: string;
+  /**
+   * Set only when the file was recognised as a known multi-sheet layout and
+   * flattened by a dedicated reader instead of being read as one plain table.
+   */
+  recognisedLayout?: "GSTR_2B_PORTAL";
+  /** Plain-English account of what was and was not read. Present with recognisedLayout. */
+  notes?:            string[];
+  /** Per-sheet detail for a GSTR-2B portal workbook. */
+  gstr2b?:           Gstr2bWorkbookSummary;
 }
 
 // ─── Indian number format ─────────────────────────────────────────────────────
@@ -30,15 +54,45 @@ function xlsxCellToValue(cell: XLSX.CellObject | undefined): unknown {
 
 // ─── Excel parser ─────────────────────────────────────────────────────────────
 
-export function parseExcel(buffer: Buffer, sheetIndex = 0): ParsedFile {
-  const workbook = XLSX.read(buffer, {
+/** How every generic Excel upload has always been opened. Do not change: ledgers depend on it. */
+function readGenericWorkbook(buffer: Buffer): XLSX.WorkBook {
+  return XLSX.read(buffer, {
     type:      "buffer",
     cellDates: true,    // convert serial dates to Date objects
     cellNF:    true,    // preserve number formats
     cellText:  true,    // preserve formatted text (for Indian number formats)
     raw:       false,   // use formatted output
   });
+}
 
+/** One sheet as a plain table: first row is the headings. */
+export function parseExcel(buffer: Buffer, sheetIndex = 0): ParsedFile {
+  return sheetToParsedFile(readGenericWorkbook(buffer), sheetIndex);
+}
+
+/**
+ * The entry point for an uploaded Excel file.
+ *
+ * A workbook laid out like the GST portal's GSTR-2B export (a "B2B" sheet
+ * whose top rows carry the "GSTIN of supplier" heading) is read by the
+ * GSTR-2B reader: every invoice-level sheet, two-row merged headings, title
+ * rows skipped. If such a workbook cannot be read safely this throws
+ * Gstr2bLayoutError — it is never handed to the generic reader, which would
+ * return the "Read me" sheet as data.
+ *
+ * Every other workbook is read exactly as parseExcel(buffer) reads it.
+ */
+export function parseExcelUpload(buffer: Buffer): ParsedFile {
+  const workbook = readGenericWorkbook(buffer);
+  if (isGstr2bPortalWorkbook(workbook)) {
+    // Re-open without date conversion: the GSTR-2B reader converts serial
+    // dates itself (see GSTR2B_READ_OPTIONS).
+    return readGstr2bPortalWorkbook(XLSX.read(buffer, GSTR2B_READ_OPTIONS));
+  }
+  return sheetToParsedFile(workbook, 0);
+}
+
+function sheetToParsedFile(workbook: XLSX.WorkBook, sheetIndex: number): ParsedFile {
   const sheetName = workbook.SheetNames[sheetIndex] ?? workbook.SheetNames[0];
   if (!sheetName) throw new Error("Excel file has no sheets");
 

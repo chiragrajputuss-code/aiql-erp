@@ -69,3 +69,17 @@ test("unrecognised CSV says which headings it saw instead of failing silently", 
   const { report } = F.fromFiles([{ name: "random.csv", text: "Foo,Bar,Baz\n1,2,3\n" }]);
   assert.match(report[0].problem, /not recognised: Foo, Bar, Baz/);
 });
+
+test("section-wise GSTR-1 JSON files (B2B, HSN, NIL as separate files) merge without losing Table 8", () => {
+  const files = [
+    { name: "X_GSTR1_B2B_NOV-2026.json", text: JSON.stringify({ gstin: "27AAPFU0939F1ZV", fp: "112026", b2b: [{ ctin: "27AAPFU0939F1ZV", inv: [{ inum: "1", idt: "02-11-2026", val: 1050, pos: "27", inv_typ: "R", itms: [{ num: 1, itm_det: { txval: 1000, rt: 5, iamt: 0, camt: 25, samt: 25, csamt: 0 } }] }] }] }) },
+    { name: "X_GSTR1_NIL_NOV-2026.json", text: JSON.stringify({ gstin: "27AAPFU0939F1ZV", fp: "112026", nil: { inv: [{ sply_ty: "INTRAB2B", nil_amt: 0, expt_amt: 3000, ngsup_amt: 0 }] } }) },
+    { name: "X_GSTR1_HSN_NOV-2026.json", text: JSON.stringify({ gstin: "27AAPFU0939F1ZV", fp: "112026", hsn: { hsn_b2b: [
+      { num: 1, hsn_sc: "1902", txval: 1000, rt: 5, iamt: 0, camt: 25, samt: 25, csamt: 0, uqc: "KGS", qty: 1 },
+      { num: 2, hsn_sc: "1103", txval: 3000, rt: 0, iamt: 0, camt: 0, samt: 0, csamt: 0, uqc: "BAG", qty: 1 }] } }) },
+  ];
+  const { json } = F.fromFiles(files, {});
+  assert.equal(json.nil.inv.length, 1);
+  const b2b = C.analyse(json).totals.find((t) => t.label === "B2B");
+  assert.deepEqual(b2b.diffAsFiled, { txval: 0, tax: 0 });
+});

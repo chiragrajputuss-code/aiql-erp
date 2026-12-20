@@ -1,0 +1,726 @@
+Date,Voucher Type,Ref No.,Party,Party GSTIN,Ledger,Group,Narration,Debit,Credit,Net Amount,CGST,SGST,IGST,Total GST,Gross Total
+1-Apr-2026,Sales,ASM/26-27/0001,Chamunda Caterers,24FKGFC4093K1ZM,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2211.57,2211.57,71.37,71.37,,142.74,2354.00
+1-Apr-2026,Sales,CS/20260401,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,128116.18,128116.18,3654.77,3654.77,,7309.54,135426.00
+1-Apr-2026,Purchase,TI/3261,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3261 dt 01-04-2026 from Jani Agencies Pvt Ltd, Surat",109689.82,,109689.82,2742.25,2742.25,,5484.50,115174.00
+1-Apr-2026,Purchase,R-04/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-04/26 dt 01-04-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Apr-2026,Sales,ASM/26-27/0002,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1091.54,1091.54,27.29,27.29,,54.58,1146.00
+2-Apr-2026,Sales,ASM/26-27/0003,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,1207.41,1207.41,30.19,30.19,,60.38,1268.00
+2-Apr-2026,Sales,ASM/26-27/0004,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1649.40,1649.40,56.65,56.65,,113.30,1763.00
+2-Apr-2026,Sales,CS/20260402,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,102273.17,102273.17,2823.76,2823.76,,5647.52,107922.00
+3-Apr-2026,Sales,ASM/26-27/0005,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,4076.63,4076.63,101.91,101.91,,203.82,4280.00
+3-Apr-2026,Sales,ASM/26-27/0006,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,681.09,681.09,17.02,17.02,,34.04,715.00
+3-Apr-2026,Sales,ASM/26-27/0007,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2432.08,2432.08,100.07,100.07,,200.14,2632.00
+3-Apr-2026,Sales,CS/20260403,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,88637.70,88637.70,2418.84,2418.84,,4837.68,93475.00
+4-Apr-2026,Sales,ASM/26-27/0008,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1137.37,1137.37,28.43,28.43,,56.86,1194.00
+4-Apr-2026,Sales,ASM/26-27/0009,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales (Multi-rate) Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1692.62,1692.62,50.98,50.98,,101.96,1795.00
+4-Apr-2026,Sales,CS/20260404,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,108578.92,108578.92,3319.67,3319.67,,6639.34,115216.00
+4-Apr-2026,Purchase,SON/2634/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2634/26-27 dt 04-04-2026 from Soni Distributors, Nadiad",138045.38,,138045.38,3451.13,3451.13,,6902.26,144948.00
+6-Apr-2026,Sales,ASM/26-27/0010,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2006.30,2006.30,50.16,50.16,,100.32,2107.00
+6-Apr-2026,Sales,CS/20260406,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,84652.38,84652.38,2556.49,2556.49,,5112.98,89765.00
+6-Apr-2026,Purchase,TI/3291,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3291 dt 06-04-2026 from Jani Agencies Pvt Ltd, Surat",195372.98,,195372.98,4884.32,4884.32,,9768.64,205142.00
+7-Apr-2026,Sales,ASM/26-27/0011,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1379.35,1379.35,56.86,56.86,,113.72,1493.00
+7-Apr-2026,Sales,CS/20260407,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,81896.79,81896.79,2493.38,2493.38,,4986.76,86886.00
+8-Apr-2026,Sales,CS/20260408,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107247.09,107247.09,3146.44,3146.44,,6292.88,113538.00
+8-Apr-2026,Purchase,TI/3983,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/3983 dt 08-04-2026 from Patel Agencies, Vadodara",84066.49,,84066.49,2101.66,2101.66,,4203.32,88270.00
+8-Apr-2026,Purchase,TI/0976,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/0976 dt 08-04-2026 from Om Sai Marketing, Himmatnagar",116586.70,,116586.70,2914.67,2914.67,,5829.34,122416.00
+9-Apr-2026,Sales,CS/20260409,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,138551.35,138551.35,3974.19,3974.19,,7948.38,146502.00
+10-Apr-2026,Sales,ASM/26-27/0012,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2439.75,2439.75,61.00,61.00,,122.00,2562.00
+10-Apr-2026,Sales,ASM/26-27/0013,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1247.21,1247.21,31.18,31.18,,62.36,1310.00
+10-Apr-2026,Sales,ASM/26-27/0014,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,392.24,392.24,9.81,9.81,,19.62,412.00
+10-Apr-2026,Sales,CS/20260410,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,128780.68,128780.68,3710.05,3710.05,,7420.10,136202.00
+10-Apr-2026,Purchase,835,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 835 dt 10-04-2026 from Shree Agencies Pvt Ltd, Morbi",149513.31,,149513.31,3737.83,3737.83,,7475.66,156989.00
+11-Apr-2026,Sales,CS/20260411,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110447.89,110447.89,3153.40,3153.40,,6306.80,116754.00
+13-Apr-2026,Sales,CS/20260413,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106329.92,106329.92,3047.36,3047.36,,6094.72,112424.00
+14-Apr-2026,Sales,CS/20260414,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,140011.62,140011.62,4198.81,4198.81,,8397.62,148408.00
+15-Apr-2026,Sales,CS/20260415,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,103684.17,103684.17,3126.38,3126.38,,6252.76,109941.00
+16-Apr-2026,Sales,ASM/26-27/0015,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1542.83,1542.83,38.58,38.58,,77.16,1620.00
+16-Apr-2026,Sales,ASM/26-27/0016,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,2884.04,2884.04,72.10,72.10,,144.20,3028.00
+16-Apr-2026,Sales,CS/20260416,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,108267.89,108267.89,3119.81,3119.81,,6239.62,114511.00
+17-Apr-2026,Sales,CS/20260417,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,118260.77,118260.77,3434.62,3434.62,,6869.24,125129.00
+17-Apr-2026,Purchase,2199,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2199 dt 17-04-2026 from Navkar Marketing & Co., Jamnagar",70570.02,,70570.02,1764.25,1764.25,,3528.50,74099.00
+17-Apr-2026,Purchase,TI/4021,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4021 dt 17-04-2026 from Patel Agencies, Vadodara",146348.44,,146348.44,3658.71,3658.71,,7317.42,153666.00
+18-Apr-2026,Sales,ASM/26-27/0017,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1068.85,1068.85,26.72,26.72,,53.44,1122.00
+18-Apr-2026,Sales,CS/20260418,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,121417.00,121417.00,3590.61,3590.61,,7181.22,128598.00
+20-Apr-2026,Sales,ASM/26-27/0018,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,2688.05,2688.05,67.19,67.19,,134.38,2822.00
+20-Apr-2026,Sales,ASM/26-27/0019,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,2113.24,2113.24,52.83,52.83,,105.66,2219.00
+20-Apr-2026,Sales,CS/20260420,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,96476.36,96476.36,2993.65,2993.65,,5987.30,102461.00
+20-Apr-2026,Receipt,ASM/26-27/0006,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0006,715.00,,715.00,,,,,715.00
+20-Apr-2026,Purchase,TI/3318,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3318 dt 20-04-2026 from Jani Agencies Pvt Ltd, Surat",215217.82,,215217.82,5380.45,5380.45,,10760.90,225979.00
+20-Apr-2026,Purchase,TI/1001,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/1001 dt 20-04-2026 from Om Sai Marketing, Himmatnagar",69026.82,,69026.82,1725.67,1725.67,,3451.34,72478.00
+21-Apr-2026,Sales,ASM/26-27/0020,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1338.51,1338.51,33.46,33.46,,66.92,1405.00
+21-Apr-2026,Sales,ASM/26-27/0021,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,776.98,776.98,19.43,19.43,,38.86,816.00
+21-Apr-2026,Sales,CS/20260421,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,99829.57,99829.57,3024.23,3024.23,,6048.46,105882.00
+21-Apr-2026,Purchase,2511,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2511 dt 21-04-2026 from Makwana Agencies & Co., Ankleshwar",224883.93,,224883.93,5622.10,5622.10,,11244.20,236128.00
+21-Apr-2026,Purchase,2233,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2233 dt 21-04-2026 from Navkar Marketing & Co., Jamnagar",175705.62,,175705.62,4392.64,4392.64,,8785.28,184491.00
+22-Apr-2026,Sales,ASM/26-27/0022,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1788.36,1788.36,87.60,87.60,,175.20,1964.00
+22-Apr-2026,Sales,CS/20260422,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111258.25,111258.25,3284.02,3284.02,,6568.04,117828.00
+22-Apr-2026,Purchase,2513,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2513 dt 22-04-2026 from Makwana Agencies & Co., Ankleshwar",191738.36,,191738.36,4793.46,4793.46,,9586.92,201325.00
+22-Apr-2026,Purchase,INV-1169,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1169 dt 22-04-2026 from Ashapura Distributors & Co., Ahmedabad",167045.94,,167045.94,4176.15,4176.15,,8352.30,175398.00
+23-Apr-2026,Sales,CS/20260423,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,118777.80,118777.80,3232.58,3232.58,,6465.16,125243.00
+24-Apr-2026,Sales,ASM/26-27/0023,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,550.76,550.76,13.76,13.76,,27.52,578.00
+24-Apr-2026,Sales,ASM/26-27/0024,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,434.33,434.33,10.86,10.86,,21.72,456.00
+24-Apr-2026,Sales,CS/20260424,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,85304.65,85304.65,2552.99,2552.99,,5105.98,90409.00
+24-Apr-2026,Purchase,GJ/2627/00971,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/00971 dt 24-04-2026 from Khodiyar Agencies, Vapi",53578.25,,53578.25,4822.04,4822.04,,9644.08,63222.00
+25-Apr-2026,Sales,CS/20260425,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,123385.65,123385.65,3647.56,3647.56,,7295.12,130683.00
+25-Apr-2026,Payment,SON/2634/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2634/26-27, UTR HDFCN837955102875",,144948.00,144948.00,,,,,144948.00
+26-Apr-2026,Receipt,ASM/26-27/0011,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0011,1493.00,,1493.00,,,,,1493.00
+27-Apr-2026,Sales,ASM/26-27/0025,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,3137.43,3137.43,78.44,78.44,,156.88,3294.00
+27-Apr-2026,Sales,CS/20260427,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104163.99,104163.99,2887.78,2887.78,,5775.56,109943.00
+27-Apr-2026,Payment,R-04/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-04/26, UTR HDFCN928684311132",,76700.00,76700.00,,,,,76700.00
+27-Apr-2026,Purchase,GJ/2627/00993,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/00993 dt 27-04-2026 from Khodiyar Agencies, Vapi",48173.69,,48173.69,4335.63,4335.63,,8671.26,56845.00
+27-Apr-2026,Purchase,4040,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4040 dt 27-04-2026 from Makwana Home Care Distributors & Co., Navsari",83340.08,,83340.08,7500.61,7500.61,,15001.22,98341.00
+28-Apr-2026,Sales,CS/20260428,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104797.74,104797.74,2986.90,2986.90,,5973.80,110773.00
+29-Apr-2026,Sales,ASM/26-27/0026,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,581.04,581.04,14.53,14.53,,29.06,610.00
+29-Apr-2026,Sales,CS/20260429,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,112129.98,112129.98,3571.98,3571.98,,7143.96,119271.00
+29-Apr-2026,Payment,ELEC-04,,,Electricity Charges,Indirect Expenses,Electricity bill for Apr-26,20645.54,,20645.54,,,,,20645.54
+30-Apr-2026,Sales,CS/20260430,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,115507.27,115507.27,3521.60,3521.60,,7043.20,122550.00
+30-Apr-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Apr-26, 9 employees, via bank transfer",209020.61,,209020.61,,,,,209020.61
+30-Apr-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,1307.10,,1307.10,,,,,1307.10
+30-Apr-2026,Purchase,KDA/26-27/ASM-04,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-04 dt 30-04-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-May-2026,Sales,ASM/26-27/0027,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,439.10,439.10,10.98,10.98,,21.96,461.00
+1-May-2026,Sales,CS/20260501,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,100575.43,100575.43,2968.88,2968.88,,5937.76,106512.00
+1-May-2026,Purchase,R-05/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-05/26 dt 01-05-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-May-2026,Sales,ASM/26-27/0028,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,659.47,659.47,16.48,16.48,,32.96,692.00
+2-May-2026,Sales,CS/20260502,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104695.03,104695.03,3357.45,3357.45,,6714.90,111408.00
+3-May-2026,Receipt,ASM/26-27/0002,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0002,1146.00,,1146.00,,,,,1146.00
+3-May-2026,Receipt,ASM/26-27/0004,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0004,1763.00,,1763.00,,,,,1763.00
+4-May-2026,Sales,CS/20260504,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,115919.67,115919.67,3399.20,3399.20,,6798.40,122720.00
+4-May-2026,Receipt,ASM/26-27/0012,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0012,2562.00,,2562.00,,,,,2562.00
+5-May-2026,Sales,ASM/26-27/0029,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,2303.48,2303.48,57.59,57.59,,115.18,2419.00
+5-May-2026,Sales,CS/20260505,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111257.89,111257.89,3328.63,3328.63,,6657.26,117919.00
+5-May-2026,Purchase,TI/3334,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3334 dt 05-05-2026 from Jani Agencies Pvt Ltd, Surat",60100.97,,60100.97,1502.52,1502.52,,3005.04,63106.00
+6-May-2026,Sales,ASM/26-27/0030,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,907.81,907.81,22.69,22.69,,45.38,953.00
+6-May-2026,Sales,ASM/26-27/0031,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1034.72,1034.72,25.87,25.87,,51.74,1086.00
+6-May-2026,Sales,CS/20260506,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,105355.79,105355.79,2997.26,2997.26,,5994.52,111348.00
+6-May-2026,Receipt,ASM/26-27/0003,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0003,1268.00,,1268.00,,,,,1268.00
+6-May-2026,Receipt,ASM/26-27/0020,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0020,1405.00,,1405.00,,,,,1405.00
+6-May-2026,Purchase,INV-1206,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1206 dt 06-05-2026 from Ashapura Distributors & Co., Ahmedabad",133044.03,,133044.03,3326.10,3326.10,,6652.20,139696.00
+6-May-2026,Purchase,TI/3370,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3370 dt 06-05-2026 from Jani Agencies Pvt Ltd, Surat",59922.37,,59922.37,1498.06,1498.06,,2996.12,62918.00
+7-May-2026,Sales,CS/20260507,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111821.23,111821.23,3454.23,3454.23,,6908.46,118731.00
+7-May-2026,Receipt,ASM/26-27/0015,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0015,1620.00,,1620.00,,,,,1620.00
+8-May-2026,Sales,CS/20260508,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106419.97,106419.97,3122.46,3122.46,,6244.92,112665.00
+8-May-2026,Purchase,TI/4042,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4042 dt 08-05-2026 from Patel Agencies, Vadodara",206382.82,,206382.82,5159.57,5159.57,,10319.14,216702.00
+9-May-2026,Sales,ASM/26-27/0032,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1992.80,1992.80,49.82,49.82,,99.64,2092.00
+9-May-2026,Sales,ASM/26-27/0033,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1761.36,1761.36,44.03,44.03,,88.06,1849.00
+9-May-2026,Sales,CS/20260509,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,90395.26,90395.26,2653.37,2653.37,,5306.74,95703.00
+9-May-2026,Receipt,ASM/26-27/0010,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0010,2107.00,,2107.00,,,,,2107.00
+9-May-2026,Purchase,TI/3384,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3384 dt 09-05-2026 from Jani Agencies Pvt Ltd, Surat",256559.31,,256559.31,6413.98,6413.98,,12827.96,269387.00
+9-May-2026,Purchase,SON/2638/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2638/26-27 dt 09-05-2026 from Soni Distributors, Nadiad",101798.97,,101798.97,2544.97,2544.97,,5089.94,106889.00
+11-May-2026,Sales,ASM/26-27/0034,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,510.11,510.11,12.76,12.76,,25.52,536.00
+11-May-2026,Sales,CS/20260511,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,105915.33,105915.33,3069.68,3069.68,,6139.36,112048.00
+11-May-2026,Payment,2199,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2199, UTR HDFCN636562099678",,74099.00,74099.00,,,,,74099.00
+11-May-2026,Receipt,ASM/26-27/0018,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0018,2822.00,,2822.00,,,,,2822.00
+12-May-2026,Sales,CS/20260512,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,98705.22,98705.22,2921.31,2921.31,,5842.62,104547.00
+12-May-2026,Payment,TI/3291,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3291, UTR HDFCN921287995258",,205142.00,205142.00,,,,,205142.00
+12-May-2026,Payment,835,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 835, UTR HDFCN112440989777",,156989.00,156989.00,,,,,156989.00
+12-May-2026,Purchase,INV-1211,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1211 dt 12-05-2026 from Ashapura Distributors & Co., Ahmedabad",250620.44,,250620.44,6265.51,6265.51,,12531.02,263151.00
+12-May-2026,Purchase,GJ/2627/01002,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/01002 dt 12-05-2026 from Khodiyar Agencies, Vapi",77843.59,,77843.59,7005.92,7005.92,,14011.84,91855.00
+13-May-2026,Sales,CS/20260513,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,89620.24,89620.24,2953.31,2953.31,,5906.62,95525.00
+13-May-2026,Receipt,ASM/26-27/0014,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0014,412.00,,412.00,,,,,412.00
+13-May-2026,Purchase,2251,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2251 dt 13-05-2026 from Navkar Marketing & Co., Jamnagar",63710.36,,63710.36,1592.76,1592.76,,3185.52,66896.00
+13-May-2026,Purchase,TI/3414,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3414 dt 13-05-2026 from Jani Agencies Pvt Ltd, Surat",250548.41,,250548.41,6263.71,6263.71,,12527.42,263076.00
+14-May-2026,Sales,ASM/26-27/0035,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,552.23,552.23,43.38,43.38,,86.76,639.00
+14-May-2026,Sales,CS/20260514,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,98118.57,98118.57,3194.95,3194.95,,6389.90,104509.00
+14-May-2026,Receipt,ASM/26-27/0023,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0023,578.00,,578.00,,,,,578.00
+14-May-2026,Purchase,4061,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4061 dt 14-05-2026 from Makwana Home Care Distributors & Co., Navsari",109611.06,,109611.06,9865.00,9865.00,,19730.00,129341.00
+15-May-2026,Sales,CS/20260515,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,94481.00,94481.00,2469.00,2469.00,,4938.00,99424.00
+15-May-2026,Payment,ELEC-05,,,Electricity Charges,Indirect Expenses,Electricity bill for May-26,17007.77,,17007.77,,,,,17007.77
+15-May-2026,Payment,GJ/2627/00971,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/00971, UTR HDFCN369162971261",,63222.00,63222.00,,,,,63222.00
+16-May-2026,Sales,ASM/26-27/0036,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,462.31,462.31,11.56,11.56,,23.12,485.00
+16-May-2026,Sales,CS/20260516,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,75475.20,75475.20,2265.98,2265.98,,4531.96,80005.00
+16-May-2026,Credit Note,CN/26-27/001,Saraswati Caterers,24ZXKFS1775D1Z8,Sales Returns,Sales Accounts,Goods returned agst ASM/26-27/0035,97.14,,97.14,2.43,2.43,,4.86,102.00
+16-May-2026,Purchase,847,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 847 dt 16-05-2026 from Shree Agencies Pvt Ltd, Morbi",152675.38,,152675.38,3816.88,3816.88,,7633.76,160309.00
+18-May-2026,Sales,ASM/26-27/0037,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1016.96,1016.96,25.43,25.43,,50.86,1068.00
+18-May-2026,Sales,ASM/26-27/0038,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1275.48,1275.48,31.89,31.89,,63.78,1339.00
+18-May-2026,Sales,CS/20260518,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,101065.77,101065.77,3065.81,3065.81,,6131.62,107195.00
+18-May-2026,Receipt,ASM/26-27/0009,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0009,1795.00,,1795.00,,,,,1795.00
+19-May-2026,Sales,CS/20260519,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,116850.36,116850.36,3742.81,3742.81,,7485.62,124335.00
+20-May-2026,Sales,ASM/26-27/0039,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,874.90,874.90,21.87,21.87,,43.74,919.00
+20-May-2026,Sales,CS/20260520,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,130625.51,130625.51,3701.55,3701.55,,7403.10,138032.00
+20-May-2026,Payment,TI/3318,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3318, UTR HDFCN837119476592",,225979.00,225979.00,,,,,225979.00
+20-May-2026,Purchase,4096,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4096 dt 20-05-2026 from Makwana Home Care Distributors & Co., Navsari",26577.36,,26577.36,2391.96,2391.96,,4783.92,31361.00
+21-May-2026,Sales,ASM/26-27/0040,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,1106.07,1106.07,27.65,27.65,,55.30,1161.00
+21-May-2026,Sales,CS/20260521,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110196.26,110196.26,3210.28,3210.28,,6420.56,116619.00
+21-May-2026,Payment,TI/4021,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4021, UTR HDFCN366844354499",,153666.00,153666.00,,,,,153666.00
+22-May-2026,Sales,CS/20260522,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,123299.22,123299.22,3746.57,3746.57,,7493.14,130789.00
+23-May-2026,Sales,CS/20260523,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,97386.93,97386.93,3140.94,3140.94,,6281.88,103673.00
+23-May-2026,Receipt,ASM/26-27/0030,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0030,953.00,,953.00,,,,,953.00
+23-May-2026,Purchase,2534,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2534 dt 23-05-2026 from Makwana Agencies & Co., Ankleshwar",118724.42,,118724.42,2968.11,2968.11,,5936.22,124661.00
+25-May-2026,Sales,CS/20260525,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,79926.62,79926.62,2263.10,2263.10,,4526.20,84453.00
+25-May-2026,Payment,2513,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2513, UTR HDFCN446080357514",,201325.00,201325.00,,,,,201325.00
+25-May-2026,Purchase,TI/3444,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3444 dt 25-05-2026 from Jani Agencies Pvt Ltd, Surat",83349.33,,83349.33,2083.73,2083.73,,4167.46,87517.00
+26-May-2026,Sales,ASM/26-27/0041,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,1470.72,1470.72,36.76,36.76,,73.52,1544.00
+26-May-2026,Sales,ASM/26-27/0042,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2882.07,2882.07,72.05,72.05,,144.10,3026.00
+26-May-2026,Sales,CS/20260526,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111276.00,111276.00,3200.11,3200.11,,6400.22,117681.00
+26-May-2026,Payment,R-05/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-05/26, UTR HDFCN729515981920",,76700.00,76700.00,,,,,76700.00
+27-May-2026,Sales,ASM/26-27/0043,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1097.06,1097.06,43.91,43.91,,87.82,1185.00
+27-May-2026,Sales,CS/20260527,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106458.65,106458.65,3084.58,3084.58,,6169.16,112626.00
+28-May-2026,Sales,CS/20260528,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,82245.85,82245.85,2184.71,2184.71,,4369.42,86616.00
+29-May-2026,Sales,CS/20260529,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,112697.29,112697.29,3110.35,3110.35,,6220.70,118916.00
+29-May-2026,Payment,TI/3261,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3261, UTR HDFCN231990883935",,115174.00,115174.00,,,,,115174.00
+29-May-2026,Purchase,2265,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2265 dt 29-05-2026 from Navkar Marketing & Co., Jamnagar",143881.11,,143881.11,3597.03,3597.03,,7194.06,151075.00
+30-May-2026,Sales,CS/20260530,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107497.04,107497.04,3440.96,3440.96,,6881.92,114377.00
+30-May-2026,Payment,TI/1001,Om Sai Marketing,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Om Sai Marketing agst bill TI/1001, UTR HDFCN580814905720",,72478.00,72478.00,,,,,72478.00
+30-May-2026,Payment,INV-1169,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1169, UTR HDFCN395396238008",,175398.00,175398.00,,,,,175398.00
+31-May-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for May-26, 9 employees, via bank transfer",212149.68,,212149.68,,,,,212149.68
+31-May-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,2660.23,,2660.23,,,,,2660.23
+31-May-2026,Receipt,ASM/26-27/0036,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0036,485.00,,485.00,,,,,485.00
+31-May-2026,Purchase,KDA/26-27/ASM-05,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-05 dt 31-05-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-Jun-2026,Sales,CS/20260601,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,101053.05,101053.05,2913.93,2913.93,,5827.86,106878.00
+1-Jun-2026,Payment,4040,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4040, UTR HDFCN272469243124",,98341.00,98341.00,,,,,98341.00
+1-Jun-2026,Payment,INV-1206,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1206, UTR HDFCN901777321864",,139696.00,139696.00,,,,,139696.00
+1-Jun-2026,Purchase,2286,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2286 dt 01-06-2026 from Navkar Marketing & Co., Jamnagar",244722.98,,244722.98,6118.07,6118.07,,12236.14,256959.00
+1-Jun-2026,Purchase,2556,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2556 dt 01-06-2026 from Makwana Agencies & Co., Ankleshwar",53302.72,,53302.72,1332.57,1332.57,,2665.14,55968.00
+1-Jun-2026,Purchase,R-06/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-06/26 dt 01-06-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Jun-2026,Sales,CS/20260602,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,122172.30,122172.30,3663.75,3663.75,,7327.50,129496.00
+2-Jun-2026,Receipt,ASM/26-27/0033,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0033,1849.00,,1849.00,,,,,1849.00
+2-Jun-2026,Purchase,4136,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4136 dt 02-06-2026 from Makwana Home Care Distributors & Co., Navsari",30200.07,,30200.07,2718.01,2718.01,,5436.02,35636.00
+3-Jun-2026,Sales,CS/20260603,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110179.56,110179.56,3182.20,3182.20,,6364.40,116543.00
+3-Jun-2026,Receipt,ASM/26-27/0037,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0037,1068.00,,1068.00,,,,,1068.00
+3-Jun-2026,Purchase,TI/4079,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4079 dt 03-06-2026 from Patel Agencies, Vadodara",204610.52,,204610.52,5115.26,5115.26,,10230.52,214841.00
+4-Jun-2026,Sales,ASM/26-27/0044,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,889.95,889.95,22.25,22.25,,44.50,934.00
+4-Jun-2026,Sales,CS/20260604,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,99301.99,99301.99,2946.64,2946.64,,5893.28,105191.00
+4-Jun-2026,Payment,TI/3983,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/3983, UTR HDFCN812049469020",,88270.00,88270.00,,,,,88270.00
+4-Jun-2026,Payment,TI/0976,Om Sai Marketing,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Om Sai Marketing agst bill TI/0976, UTR HDFCN688153301639",,122416.00,122416.00,,,,,122416.00
+4-Jun-2026,Receipt,ASM/26-27/0008,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0008,1194.00,,1194.00,,,,,1194.00
+4-Jun-2026,Purchase,2303,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2303 dt 04-06-2026 from Navkar Marketing & Co., Jamnagar",179526.29,,179526.29,4488.16,4488.16,,8976.32,188503.00
+4-Jun-2026,Purchase,GJ/2627/01037,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/01037 dt 04-06-2026 from Khodiyar Agencies, Vapi",65603.77,,65603.77,5904.34,5904.34,,11808.68,77412.00
+5-Jun-2026,Sales,ASM/26-27/0045,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,1687.35,1687.35,42.18,42.18,,84.36,1772.00
+5-Jun-2026,Sales,CS/20260605,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,93498.40,93498.40,2922.38,2922.38,,5844.76,99346.00
+5-Jun-2026,Receipt,ASM/26-27/0007,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0007,2632.00,,2632.00,,,,,2632.00
+6-Jun-2026,Sales,CS/20260606,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104334.70,104334.70,3238.39,3238.39,,6476.78,110812.00
+6-Jun-2026,Purchase,TI/3464,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3464 dt 06-06-2026 from Jani Agencies Pvt Ltd, Surat",145031.60,,145031.60,3625.79,3625.79,,7251.58,152283.00
+7-Jun-2026,Payment,2233,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2233, UTR HDFCN792936696430",,184491.00,184491.00,,,,,184491.00
+8-Jun-2026,Sales,CS/20260608,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,109545.46,109545.46,3269.94,3269.94,,6539.88,116086.00
+9-Jun-2026,Sales,CS/20260609,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,122521.33,122521.33,3820.56,3820.56,,7641.12,130164.00
+9-Jun-2026,Purchase,TI/4113,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4113 dt 09-06-2026 from Patel Agencies, Vadodara",55518.81,,55518.81,1387.97,1387.97,,2775.94,58295.00
+10-Jun-2026,Sales,CS/20260610,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110888.34,110888.34,3296.65,3296.65,,6593.30,117483.00
+10-Jun-2026,Payment,4061,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4061, UTR HDFCN786755793565",,129341.00,129341.00,,,,,129341.00
+10-Jun-2026,Receipt,ASM/26-27/0001,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0001,2354.00,,2354.00,,,,,2354.00
+11-Jun-2026,Sales,ASM/26-27/0046,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,2349.10,2349.10,58.74,58.74,,117.48,2467.00
+11-Jun-2026,Sales,CS/20260611,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,116390.60,116390.60,3378.91,3378.91,,6757.82,123147.00
+12-Jun-2026,Sales,CS/20260612,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,82882.66,82882.66,2342.68,2342.68,,4685.36,87567.00
+12-Jun-2026,Receipt,ASM/26-27/0024,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0024,456.00,,456.00,,,,,456.00
+12-Jun-2026,Receipt,ASM/26-27/0026,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0026,610.00,,610.00,,,,,610.00
+12-Jun-2026,Purchase,INV-1243,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1243 dt 12-06-2026 from Ashapura Distributors & Co., Ahmedabad",175043.70,,175043.70,4376.09,4376.09,,8752.18,183796.00
+13-Jun-2026,Sales,ASM/26-27/0047,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,492.73,492.73,12.32,12.32,,24.64,517.00
+13-Jun-2026,Sales,CS/20260613,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,102657.89,102657.89,2979.92,2979.92,,5959.84,108619.00
+13-Jun-2026,Receipt,ASM/26-27/0016,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0016,3028.00,,3028.00,,,,,3028.00
+13-Jun-2026,Receipt,ASM/26-27/0021,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0021,816.00,,816.00,,,,,816.00
+13-Jun-2026,Purchase,SON/2667/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2667/26-27 dt 13-06-2026 from Soni Distributors, Nadiad",146045.31,,146045.31,3651.13,3651.13,,7302.26,153348.00
+14-Jun-2026,Payment,GJ/2627/01002,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/01002, UTR HDFCN742419124381",,91855.00,91855.00,,,,,91855.00
+14-Jun-2026,Payment,847,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 847, UTR HDFCN715844339671",,160309.00,160309.00,,,,,160309.00
+14-Jun-2026,Receipt,ASM/26-27/0005,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0005,4280.00,,4280.00,,,,,4280.00
+15-Jun-2026,Sales,CS/20260615,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111025.58,111025.58,3308.69,3308.69,,6617.38,117642.00
+15-Jun-2026,Payment,ELEC-06,,,Electricity Charges,Indirect Expenses,Electricity bill for Jun-26,15448.05,,15448.05,,,,,15448.05
+15-Jun-2026,Purchase,GJ/2627/01055,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/01055 dt 15-06-2026 from Khodiyar Agencies, Vapi",73238.19,,73238.19,6591.44,6591.44,,13182.88,86421.00
+16-Jun-2026,Sales,ASM/26-27/0048,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,3509.17,3509.17,87.72,87.72,,175.44,3685.00
+16-Jun-2026,Sales,ASM/26-27/0049,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2255.91,2255.91,56.39,56.39,,112.78,2369.00
+16-Jun-2026,Sales,CS/20260616,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,121328.62,121328.62,3599.88,3599.88,,7199.76,128531.00
+16-Jun-2026,Receipt,ASM/26-27/0035,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0035,639.00,,639.00,,,,,639.00
+16-Jun-2026,Receipt,ASM/26-27/0043,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0043,1185.00,,1185.00,,,,,1185.00
+17-Jun-2026,Sales,CS/20260617,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,101344.15,101344.15,3041.59,3041.59,,6083.18,107429.00
+17-Jun-2026,Payment,2511,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2511, UTR HDFCN991758509929",,236128.00,236128.00,,,,,236128.00
+17-Jun-2026,Receipt,ASM/26-27/0017,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0017,1122.00,,1122.00,,,,,1122.00
+17-Jun-2026,Receipt,ASM/26-27/0022,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0022,1964.00,,1964.00,,,,,1964.00
+17-Jun-2026,Purchase,INV-1248,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1248 dt 17-06-2026 from Ashapura Distributors & Co., Ahmedabad",102284.34,,102284.34,2557.11,2557.11,,5114.22,107399.00
+18-Jun-2026,Sales,ASM/26-27/0050,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1768.46,1768.46,71.38,71.38,,142.76,1911.00
+18-Jun-2026,Sales,CS/20260618,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,108138.60,108138.60,3182.17,3182.17,,6364.34,114505.00
+18-Jun-2026,Payment,2534,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2534, UTR HDFCN571336483167",,124661.00,124661.00,,,,,124661.00
+18-Jun-2026,Receipt,ASM/26-27/0013,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0013,1310.00,,1310.00,,,,,1310.00
+19-Jun-2026,Sales,ASM/26-27/0051,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,2900.00,2900.00,72.50,72.50,,145.00,3045.00
+19-Jun-2026,Sales,CS/20260619,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104176.47,104176.47,3104.01,3104.01,,6208.02,110384.00
+20-Jun-2026,Sales,ASM/26-27/0052,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1195.16,1195.16,29.88,29.88,,59.76,1255.00
+20-Jun-2026,Sales,CS/20260620,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,114967.20,114967.20,3554.23,3554.23,,7108.46,122078.00
+20-Jun-2026,Purchase,INV-1253,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1253 dt 20-06-2026 from Ashapura Distributors & Co., Ahmedabad",49413.33,,49413.33,1235.33,1235.33,,2470.66,51884.00
+20-Jun-2026,Purchase,2578,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2578 dt 20-06-2026 from Makwana Agencies & Co., Ankleshwar",146697.34,,146697.34,3667.43,3667.43,,7334.86,154032.00
+20-Jun-2026,Purchase,SON/2707/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2707/26-27 dt 20-06-2026 from Soni Distributors, Nadiad",168213.47,,168213.47,4205.34,4205.34,,8410.68,176624.00
+21-Jun-2026,Payment,KDA/26-27/ASM-04,Kothari Desai & Associates,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Kothari Desai & Associates agst bill KDA/26-27/ASM-04, UTR HDFCN477455005294",,7080.00,7080.00,,,,,7080.00
+22-Jun-2026,Sales,ASM/26-27/0053,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,1868.39,1868.39,46.71,46.71,,93.42,1962.00
+22-Jun-2026,Sales,CS/20260622,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,125526.46,125526.46,3682.21,3682.21,,7364.42,132891.00
+22-Jun-2026,Receipt,ASM/26-27/0027,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0027,461.00,,461.00,,,,,461.00
+23-Jun-2026,Sales,CS/20260623,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,75855.41,75855.41,2383.86,2383.86,,4767.72,80625.00
+23-Jun-2026,Receipt,ASM/26-27/0042,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0042,3026.00,,3026.00,,,,,3026.00
+23-Jun-2026,Purchase,TI/3483,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3483 dt 23-06-2026 from Jani Agencies Pvt Ltd, Surat",136920.56,,136920.56,3423.01,3423.01,,6846.02,143767.00
+24-Jun-2026,Sales,ASM/26-27/0054,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1739.20,1739.20,43.48,43.48,,86.96,1826.00
+24-Jun-2026,Sales,CS/20260624,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,127417.97,127417.97,3781.59,3781.59,,7563.18,134978.00
+24-Jun-2026,Payment,GJ/2627/00993,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/00993, UTR HDFCN363920194138",,56845.00,56845.00,,,,,56845.00
+24-Jun-2026,Payment,TI/3334,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3334, UTR HDFCN157483047823",,63106.00,63106.00,,,,,63106.00
+25-Jun-2026,Sales,ASM/26-27/0055,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1916.75,1916.75,47.92,47.92,,95.84,2013.00
+25-Jun-2026,Sales,ASM/26-27/0056,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,2185.35,2185.35,54.63,54.63,,109.26,2295.00
+25-Jun-2026,Sales,CS/20260625,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,108645.00,108645.00,3464.96,3464.96,,6929.92,115575.00
+25-Jun-2026,Payment,2556,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2556, UTR HDFCN544083029234",,55968.00,55968.00,,,,,55968.00
+26-Jun-2026,Sales,ASM/26-27/0057,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,3597.69,3597.69,89.95,89.95,,179.90,3778.00
+26-Jun-2026,Sales,CS/20260626,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,134091.62,134091.62,3963.67,3963.67,,7927.34,142020.00
+26-Jun-2026,Payment,TI/4042,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4042, UTR HDFCN824038262314",,216702.00,216702.00,,,,,216702.00
+26-Jun-2026,Payment,INV-1211,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1211, UTR HDFCN564387687661",,263151.00,263151.00,,,,,263151.00
+26-Jun-2026,Purchase,2595,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2595 dt 26-06-2026 from Makwana Agencies & Co., Ankleshwar",191369.27,,191369.27,4784.23,4784.23,,9568.46,200938.00
+27-Jun-2026,Sales,ASM/26-27/0058,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1486.42,1486.42,37.16,37.16,,74.32,1561.00
+27-Jun-2026,Sales,ASM/26-27/0059,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,1614.94,1614.94,40.38,40.38,,80.76,1696.00
+27-Jun-2026,Sales,CS/20260627,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,93221.05,93221.05,2633.78,2633.78,,5267.56,98490.00
+28-Jun-2026,Payment,4096,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4096, UTR HDFCN797741586912",,31361.00,31361.00,,,,,31361.00
+29-Jun-2026,Sales,ASM/26-27/0060,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1647.52,1647.52,41.19,41.19,,82.38,1730.00
+29-Jun-2026,Sales,ASM/26-27/0061,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2890.08,2890.08,72.26,72.26,,144.52,3035.00
+29-Jun-2026,Sales,CS/20260629,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,124993.29,124993.29,3688.18,3688.18,,7376.36,132372.00
+29-Jun-2026,Receipt,ASM/26-27/0019,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0019,2219.00,,2219.00,,,,,2219.00
+29-Jun-2026,Receipt,ASM/26-27/0028,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0028,692.00,,692.00,,,,,692.00
+29-Jun-2026,Receipt,ASM/26-27/0032,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0032,2092.00,,2092.00,,,,,2092.00
+30-Jun-2026,Sales,CS/20260630,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,83901.57,83901.57,2280.94,2280.94,,4561.88,88464.00
+30-Jun-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Jun-26, 9 employees, via bank transfer",209052.71,,209052.71,,,,,209052.71
+30-Jun-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,1808.51,,1808.51,,,,,1808.51
+30-Jun-2026,Payment,TI/3444,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3444, UTR HDFCN940880447169",,87517.00,87517.00,,,,,87517.00
+30-Jun-2026,Purchase,KDA/26-27/ASM-06,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-06 dt 30-06-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-Jul-2026,Sales,CS/20260701,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,114541.95,114541.95,3312.83,3312.83,,6625.66,121166.00
+1-Jul-2026,Payment,SON/2638/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2638/26-27, UTR HDFCN498168414650",,106889.00,106889.00,,,,,106889.00
+1-Jul-2026,Payment,4136,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4136, UTR HDFCN979123555095",,35636.00,35636.00,,,,,35636.00
+1-Jul-2026,Receipt,ASM/26-27/0029,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0029,2419.00,,2419.00,,,,,2419.00
+1-Jul-2026,Purchase,R-07/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-07/26 dt 01-07-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Jul-2026,Sales,CS/20260702,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,82423.97,82423.97,2463.48,2463.48,,4926.96,87350.00
+2-Jul-2026,Payment,R-06/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-06/26, UTR HDFCN728572154739",,76700.00,76700.00,,,,,76700.00
+2-Jul-2026,Receipt,ASM/26-27/0046,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0046,2467.00,,2467.00,,,,,2467.00
+3-Jul-2026,Sales,CS/20260703,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,92708.31,92708.31,2892.51,2892.51,,5785.02,98496.00
+3-Jul-2026,Purchase,2342,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2342 dt 03-07-2026 from Navkar Marketing & Co., Jamnagar",94666.48,,94666.48,2366.66,2366.66,,4733.32,99400.00
+3-Jul-2026,Purchase,2598,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2598 dt 03-07-2026 from Makwana Agencies & Co., Ankleshwar",260476.26,,260476.26,6511.91,6511.91,,13023.82,273500.00
+4-Jul-2026,Sales,ASM/26-27/0062,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1575.21,1575.21,39.39,39.39,,78.78,1654.00
+4-Jul-2026,Sales,CS/20260704,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,87040.68,87040.68,2665.26,2665.26,,5330.52,92371.00
+4-Jul-2026,Payment,2286,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2286, UTR HDFCN658337325866",,256959.00,256959.00,,,,,256959.00
+5-Jul-2026,Payment,TI/3370,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3370, UTR HDFCN126424149650",,62918.00,62918.00,,,,,62918.00
+5-Jul-2026,Payment,2251,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2251, UTR HDFCN752380361050",,66896.00,66896.00,,,,,66896.00
+6-Jul-2026,Sales,CS/20260706,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,102977.39,102977.39,2780.25,2780.25,,5560.50,108540.00
+6-Jul-2026,Purchase,INV-1258,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1258 dt 06-07-2026 from Ashapura Distributors & Co., Ahmedabad",73084.95,,73084.95,1827.12,1827.12,,3654.24,76739.00
+7-Jul-2026,Sales,ASM/26-27/0063,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,443.65,443.65,11.09,11.09,,22.18,466.00
+7-Jul-2026,Sales,CS/20260707,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,98028.68,98028.68,2872.17,2872.17,,5744.34,103771.00
+7-Jul-2026,Payment,TI/3384,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3384, UTR HDFCN231995402590",,269387.00,269387.00,,,,,269387.00
+8-Jul-2026,Sales,ASM/26-27/0064,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1349.99,1349.99,33.74,33.74,,67.48,1417.00
+8-Jul-2026,Sales,ASM/26-27/0065,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,686.56,686.56,17.16,17.16,,34.32,721.00
+8-Jul-2026,Sales,CS/20260708,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,73855.70,73855.70,2229.41,2229.41,,4458.82,78315.00
+8-Jul-2026,Receipt,ASM/26-27/0025,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0025,3294.00,,3294.00,,,,,3294.00
+8-Jul-2026,Receipt,ASM/26-27/0031,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0031,1086.00,,1086.00,,,,,1086.00
+8-Jul-2026,Purchase,TI/1035,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/1035 dt 08-07-2026 from Om Sai Marketing, Himmatnagar",197219.26,,197219.26,4930.48,4930.48,,9860.96,207080.00
+9-Jul-2026,Sales,CS/20260709,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,85598.74,85598.74,2577.75,2577.75,,5155.50,90756.00
+9-Jul-2026,Purchase,INV-1288,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1288 dt 09-07-2026 from Ashapura Distributors & Co., Ahmedabad",66055.42,,66055.42,1651.39,1651.39,,3302.78,69358.00
+9-Jul-2026,Purchase,4153,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4153 dt 09-07-2026 from Makwana Home Care Distributors & Co., Navsari",40482.98,,40482.98,3643.47,3643.47,,7286.94,47770.00
+10-Jul-2026,Sales,ASM/26-27/0066,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2128.22,2128.22,53.20,53.20,,106.40,2235.00
+10-Jul-2026,Sales,ASM/26-27/0067,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1740.38,1740.38,43.52,43.52,,87.04,1827.00
+10-Jul-2026,Sales,ASM/26-27/0068,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,4445.77,4445.77,111.15,111.15,,222.30,4668.00
+10-Jul-2026,Sales,CS/20260710,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,100319.53,100319.53,3004.14,3004.14,,6008.28,106324.00
+10-Jul-2026,Receipt,ASM/26-27/0039,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0039,919.00,,919.00,,,,,919.00
+11-Jul-2026,Sales,CS/20260711,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,102698.89,102698.89,3030.83,3030.83,,6061.66,108760.00
+12-Jul-2026,Receipt,ASM/26-27/0038,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0038,1339.00,,1339.00,,,,,1339.00
+13-Jul-2026,Sales,ASM/26-27/0069,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,3241.35,3241.35,81.03,81.03,,162.06,3403.00
+13-Jul-2026,Sales,CS/20260713,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,100240.47,100240.47,2904.50,2904.50,,5809.00,106050.00
+13-Jul-2026,Payment,TI/3414,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3414, UTR HDFCN649215435863",,263076.00,263076.00,,,,,263076.00
+13-Jul-2026,Payment,2265,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2265, UTR HDFCN503244469580",,151075.00,151075.00,,,,,151075.00
+13-Jul-2026,Payment,KDA/26-27/ASM-05,Kothari Desai & Associates,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Kothari Desai & Associates agst bill KDA/26-27/ASM-05, UTR HDFCN142710525563",,7080.00,7080.00,,,,,7080.00
+13-Jul-2026,Payment,2578,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2578, UTR HDFCN848719165310",,154032.00,154032.00,,,,,154032.00
+13-Jul-2026,Receipt,ASM/26-27/0034,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0034,536.00,,536.00,,,,,536.00
+13-Jul-2026,Purchase,2633,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2633 dt 13-07-2026 from Makwana Agencies & Co., Ankleshwar",226503.45,,226503.45,5662.59,5662.59,,11325.18,237829.00
+14-Jul-2026,Sales,ASM/26-27/0070,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,2507.72,2507.72,78.60,78.60,,157.20,2665.00
+14-Jul-2026,Sales,ASM/26-27/0071,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,948.30,948.30,23.71,23.71,,47.42,996.00
+14-Jul-2026,Sales,ASM/26-27/0072,Chamunda Hostel,24VQWFC6908L1ZC,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,1658.69,1658.69,68.02,68.02,,136.04,1795.00
+14-Jul-2026,Sales,CS/20260714,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,113111.71,113111.71,3324.37,3324.37,,6648.74,119759.00
+14-Jul-2026,Purchase,TI/3488,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3488 dt 14-07-2026 from Jani Agencies Pvt Ltd, Surat",177597.71,,177597.71,4439.94,4439.94,,8879.88,186478.00
+14-Jul-2026,Purchase,TI/4133,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4133 dt 14-07-2026 from Patel Agencies, Vadodara",288609.21,,288609.21,7215.23,7215.23,,14430.46,303040.00
+15-Jul-2026,Sales,CS/20260715,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,127241.74,127241.74,3713.30,3713.30,,7426.60,134669.00
+16-Jul-2026,Sales,CS/20260716,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,87152.29,87152.29,2759.08,2759.08,,5518.16,92670.00
+16-Jul-2026,Payment,TI/4079,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4079, UTR HDFCN149372912023",,214841.00,214841.00,,,,,214841.00
+16-Jul-2026,Purchase,4185,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4185 dt 16-07-2026 from Makwana Home Care Distributors & Co., Navsari",116186.09,,116186.09,10456.75,10456.75,,20913.50,137100.00
+16-Jul-2026,Purchase,4217,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4217 dt 16-07-2026 from Makwana Home Care Distributors & Co., Navsari",56813.89,,56813.89,5113.25,5113.25,,10226.50,67040.00
+17-Jul-2026,Sales,CS/20260717,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,112167.18,112167.18,3287.82,3287.82,,6575.64,118744.00
+17-Jul-2026,Payment,INV-1253,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1253, UTR HDFCN328476751943",,51884.00,51884.00,,,,,51884.00
+17-Jul-2026,Payment,TI/3483,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3483, UTR HDFCN694441829335",,143767.00,143767.00,,,,,143767.00
+17-Jul-2026,Purchase,TI/3509,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3509 dt 17-07-2026 from Jani Agencies Pvt Ltd, Surat",103625.23,,103625.23,2590.63,2590.63,,5181.26,108806.00
+18-Jul-2026,Sales,ASM/26-27/0073,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,659.56,659.56,16.49,16.49,,32.98,693.00
+18-Jul-2026,Sales,CS/20260718,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,102403.32,102403.32,2769.03,2769.03,,5538.06,107941.00
+19-Jul-2026,Payment,TI/4113,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4113, UTR HDFCN662720785946",,58295.00,58295.00,,,,,58295.00
+19-Jul-2026,Receipt,ASM/26-27/0049,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0049,2369.00,,2369.00,,,,,2369.00
+19-Jul-2026,Receipt,ASM/26-27/0061,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0061,3035.00,,3035.00,,,,,3035.00
+20-Jul-2026,Sales,CS/20260720,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,75444.57,75444.57,2231.93,2231.93,,4463.86,79908.00
+20-Jul-2026,Receipt,ASM/26-27/0054,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0054,1826.00,,1826.00,,,,,1826.00
+21-Jul-2026,Sales,CS/20260721,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,73204.91,73204.91,2178.09,2178.09,,4356.18,77559.00
+21-Jul-2026,Purchase,863,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 863 dt 21-07-2026 from Shree Agencies Pvt Ltd, Morbi",140265.80,,140265.80,3506.65,3506.65,,7013.30,147279.00
+22-Jul-2026,Sales,ASM/26-27/0074,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1113.46,1113.46,27.83,27.83,,55.66,1169.00
+22-Jul-2026,Sales,CS/20260722,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,68735.13,68735.13,2163.98,2163.98,,4327.96,73059.00
+22-Jul-2026,Payment,ELEC-07,,,Electricity Charges,Indirect Expenses,Electricity bill for Jul-26,16074.85,,16074.85,,,,,16074.85
+22-Jul-2026,Purchase,TI/1047,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/1047 dt 22-07-2026 from Om Sai Marketing, Himmatnagar",75085.81,,75085.81,1877.15,1877.15,,3754.30,78840.00
+22-Jul-2026,Purchase,SON/2740/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2740/26-27 dt 22-07-2026 from Soni Distributors, Nadiad",54280.79,,54280.79,1357.02,1357.02,,2714.04,56995.00
+23-Jul-2026,Sales,CS/20260723,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107809.74,107809.74,3268.18,3268.18,,6536.36,114344.00
+24-Jul-2026,Sales,ASM/26-27/0075,Chamunda Hostel,24VQWFC6908L1ZC,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,3194.33,3194.33,95.20,95.20,,190.40,3385.00
+24-Jul-2026,Sales,CS/20260724,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,112780.34,112780.34,3459.35,3459.35,,6918.70,119701.00
+25-Jul-2026,Sales,CS/20260725,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,92063.94,92063.94,2630.61,2630.61,,5261.22,97323.00
+25-Jul-2026,Payment,GJ/2627/01055,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/01055, UTR HDFCN793162164687",,86421.00,86421.00,,,,,86421.00
+25-Jul-2026,Receipt,ASM/26-27/0067,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0067,1827.00,,1827.00,,,,,1827.00
+27-Jul-2026,Sales,ASM/26-27/0076,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1757.71,1757.71,43.94,43.94,,87.88,1846.00
+27-Jul-2026,Sales,CS/20260727,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,80168.78,80168.78,2325.76,2325.76,,4651.52,84821.00
+27-Jul-2026,Receipt,ASM/26-27/0047,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0047,517.00,,517.00,,,,,517.00
+27-Jul-2026,Receipt,ASM/26-27/0053,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0053,1962.00,,1962.00,,,,,1962.00
+28-Jul-2026,Sales,CS/20260728,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,79360.20,79360.20,2247.03,2247.03,,4494.06,83851.00
+28-Jul-2026,Payment,SON/2667/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2667/26-27, UTR HDFCN603395437891",,153348.00,153348.00,,,,,153348.00
+28-Jul-2026,Receipt,ASM/26-27/0041,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0041,1544.00,,1544.00,,,,,1544.00
+29-Jul-2026,Sales,ASM/26-27/0077,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,1279.58,1279.58,31.99,31.99,,63.98,1344.00
+29-Jul-2026,Sales,ASM/26-27/0078,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales (Multi-rate) Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1608.24,1608.24,58.86,58.86,,117.72,1726.00
+29-Jul-2026,Sales,ASM/26-27/0079,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,3489.41,3489.41,87.24,87.24,,174.48,3664.00
+29-Jul-2026,Sales,CS/20260729,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,114678.35,114678.35,3384.46,3384.46,,6768.92,121447.00
+29-Jul-2026,Receipt,ASM/26-27/0064,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0064,1417.00,,1417.00,,,,,1417.00
+30-Jul-2026,Sales,ASM/26-27/0080,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1226.85,1226.85,30.67,30.67,,61.34,1288.00
+30-Jul-2026,Sales,CS/20260730,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,108515.22,108515.22,3032.80,3032.80,,6065.60,114583.00
+30-Jul-2026,Payment,TI/3464,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3464, UTR HDFCN732695361774",,152283.00,152283.00,,,,,152283.00
+30-Jul-2026,Payment,INV-1243,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1243, UTR HDFCN466964744219",,183796.00,183796.00,,,,,183796.00
+30-Jul-2026,Payment,2342,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2342, UTR HDFCN767847383299",,99400.00,99400.00,,,,,99400.00
+30-Jul-2026,Purchase,TI/3541,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3541 dt 30-07-2026 from Jani Agencies Pvt Ltd, Surat",48697.40,,48697.40,1217.44,1217.44,,2434.88,51132.00
+31-Jul-2026,Sales,CS/20260731,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,82192.08,82192.08,2332.00,2332.00,,4664.00,86855.00
+31-Jul-2026,Credit Note,CN/26-27/002,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales Returns,Sales Accounts,Goods returned agst ASM/26-27/0079,95.30,,95.30,2.38,2.38,,4.76,100.00
+31-Jul-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Jul-26, 9 employees, via bank transfer",204269.76,,204269.76,,,,,204269.76
+31-Jul-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,1478.08,,1478.08,,,,,1478.08
+31-Jul-2026,Payment,TI/1035,Om Sai Marketing,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Om Sai Marketing agst bill TI/1035, UTR HDFCN177823997795",,207080.00,207080.00,,,,,207080.00
+31-Jul-2026,Receipt,ASM/26-27/0044,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0044,934.00,,934.00,,,,,934.00
+31-Jul-2026,Receipt,ASM/26-27/0052,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0052,1255.00,,1255.00,,,,,1255.00
+31-Jul-2026,Receipt,ASM/26-27/0065,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0065,721.00,,721.00,,,,,721.00
+31-Jul-2026,Purchase,KDA/26-27/ASM-07,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-07 dt 31-07-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-Aug-2026,Sales,CS/20260801,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110922.67,110922.67,3243.44,3243.44,,6486.88,117411.00
+1-Aug-2026,Payment,GJ/2627/01037,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/01037, UTR HDFCN594705154386",,77412.00,77412.00,,,,,77412.00
+1-Aug-2026,Purchase,R-08/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-08/26 dt 01-08-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Aug-2026,Receipt,ASM/26-27/0040,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0040,1161.00,,1161.00,,,,,1161.00
+3-Aug-2026,Sales,CS/20260803,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111769.68,111769.68,3450.90,3450.90,,6901.80,118675.00
+3-Aug-2026,Purchase,SON/2774/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2774/26-27 dt 03-08-2026 from Soni Distributors, Nadiad",85820.91,,85820.91,2145.52,2145.52,,4291.04,90112.00
+4-Aug-2026,Sales,ASM/26-27/0081,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,3656.44,3656.44,123.34,123.34,,246.68,3903.00
+4-Aug-2026,Sales,CS/20260804,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,90106.52,90106.52,2672.79,2672.79,,5345.58,95455.00
+5-Aug-2026,Sales,ASM/26-27/0082,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,823.16,823.16,20.58,20.58,,41.16,864.00
+5-Aug-2026,Sales,ASM/26-27/0083,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1688.63,1688.63,42.22,42.22,,84.44,1773.00
+5-Aug-2026,Sales,CS/20260805,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,109612.70,109612.70,3236.84,3236.84,,6473.68,116085.00
+5-Aug-2026,Payment,2303,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2303, UTR HDFCN195457356495",,188503.00,188503.00,,,,,188503.00
+6-Aug-2026,Sales,ASM/26-27/0084,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,2396.45,2396.45,59.92,59.92,,119.84,2516.00
+6-Aug-2026,Sales,CS/20260806,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,111946.01,111946.01,3355.56,3355.56,,6711.12,118656.00
+7-Aug-2026,Sales,ASM/26-27/0085,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,1269.51,1269.51,31.74,31.74,,63.48,1333.00
+7-Aug-2026,Sales,CS/20260807,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,116481.52,116481.52,3343.71,3343.71,,6687.42,123171.00
+7-Aug-2026,Payment,R-07/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-07/26, UTR HDFCN818302119363",,76700.00,76700.00,,,,,76700.00
+7-Aug-2026,Receipt,ASM/26-27/0056,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0056,2295.00,,2295.00,,,,,2295.00
+8-Aug-2026,Sales,CS/20260808,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,129941.60,129941.60,3827.43,3827.43,,7654.86,137597.00
+9-Aug-2026,Payment,KDA/26-27/ASM-06,Kothari Desai & Associates,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Kothari Desai & Associates agst bill KDA/26-27/ASM-06, UTR HDFCN417995669110",,7080.00,7080.00,,,,,7080.00
+9-Aug-2026,Payment,2633,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2633, UTR HDFCN380157388778",,237829.00,237829.00,,,,,237829.00
+10-Aug-2026,Sales,ASM/26-27/0086,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1157.06,1157.06,61.67,61.67,,123.34,1280.00
+10-Aug-2026,Sales,ASM/26-27/0087,Chamunda Hostel,24VQWFC6908L1ZC,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,211.29,211.29,17.58,17.58,,35.16,246.00
+10-Aug-2026,Sales,CS/20260810,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,109116.73,109116.73,3294.97,3294.97,,6589.94,115703.00
+10-Aug-2026,Payment,INV-1288,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1288, UTR HDFCN213540452315",,69358.00,69358.00,,,,,69358.00
+10-Aug-2026,Purchase,INV-1326,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1326 dt 10-08-2026 from Ashapura Distributors & Co., Ahmedabad",249038.23,,249038.23,6225.96,6225.96,,12451.92,261490.00
+11-Aug-2026,Sales,ASM/26-27/0088,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales (Multi-rate) Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1333.41,1333.41,50.37,50.37,,100.74,1434.00
+11-Aug-2026,Sales,CS/20260811,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107372.82,107372.82,3314.56,3314.56,,6629.12,113999.00
+11-Aug-2026,Payment,SON/2707/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2707/26-27, UTR HDFCN802402953571",,176624.00,176624.00,,,,,176624.00
+11-Aug-2026,Purchase,4248,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4248 dt 11-08-2026 from Makwana Home Care Distributors & Co., Navsari",46466.22,,46466.22,4181.96,4181.96,,8363.92,54830.00
+12-Aug-2026,Sales,CS/20260812,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,109771.81,109771.81,3295.75,3295.75,,6591.50,116361.00
+13-Aug-2026,Sales,ASM/26-27/0089,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,3654.50,3654.50,91.37,91.37,,182.74,3837.00
+13-Aug-2026,Sales,ASM/26-27/0090,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales (Multi-rate) Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,2981.20,2981.20,150.48,150.48,,300.96,3282.00
+13-Aug-2026,Sales,CS/20260813,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,116933.65,116933.65,3476.41,3476.41,,6952.82,123885.00
+13-Aug-2026,Receipt,ASM/26-27/0078,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0078,1726.00,,1726.00,,,,,1726.00
+14-Aug-2026,Sales,ASM/26-27/0091,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,499.35,499.35,12.48,12.48,,24.96,524.00
+14-Aug-2026,Sales,CS/20260814,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,126412.81,126412.81,3724.66,3724.66,,7449.32,133860.00
+14-Aug-2026,Payment,ELEC-08,,,Electricity Charges,Indirect Expenses,Electricity bill for Aug-26,17983.65,,17983.65,,,,,17983.65
+14-Aug-2026,Payment,INV-1248,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1248, UTR HDFCN359027491590",,107399.00,107399.00,,,,,107399.00
+15-Aug-2026,Sales,CS/20260815,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,91953.43,91953.43,2953.70,2953.70,,5907.40,97862.00
+15-Aug-2026,Purchase,GJ/2627/01088,Khodiyar Agencies,24RIFPK6118J1ZU,Purchase @18% Local,Purchase Accounts,"Bill GJ/2627/01088 dt 15-08-2026 from Khodiyar Agencies, Vapi",26764.33,,26764.33,2408.79,2408.79,,4817.58,31582.00
+17-Aug-2026,Sales,ASM/26-27/0092,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,886.81,886.81,22.18,22.18,,44.36,931.00
+17-Aug-2026,Sales,CS/20260817,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,130540.90,130540.90,3833.52,3833.52,,7667.04,138205.00
+17-Aug-2026,Payment,INV-1258,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1258, UTR HDFCN439596778373",,76739.00,76739.00,,,,,76739.00
+17-Aug-2026,Receipt,ASM/26-27/0045,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0045,1772.00,,1772.00,,,,,1772.00
+17-Aug-2026,Receipt,ASM/26-27/0050,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0050,1911.00,,1911.00,,,,,1911.00
+17-Aug-2026,Receipt,ASM/26-27/0059,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0059,1696.00,,1696.00,,,,,1696.00
+17-Aug-2026,Purchase,881,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 881 dt 17-08-2026 from Shree Agencies Pvt Ltd, Morbi",157474.14,,157474.14,3936.85,3936.85,,7873.70,165348.00
+18-Aug-2026,Sales,ASM/26-27/0093,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1341.10,1341.10,33.52,33.52,,67.04,1408.00
+18-Aug-2026,Sales,ASM/26-27/0094,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales (Multi-rate) Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,2440.60,2440.60,109.49,109.49,,218.98,2660.00
+18-Aug-2026,Sales,CS/20260818,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,128891.86,128891.86,3634.17,3634.17,,7268.34,136158.00
+18-Aug-2026,Payment,2595,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2595, UTR HDFCN102713424365",,200938.00,200938.00,,,,,200938.00
+18-Aug-2026,Payment,TI/3488,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3488, UTR HDFCN650620654404",,186478.00,186478.00,,,,,186478.00
+18-Aug-2026,Receipt,ASM/26-27/0048,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0048,3685.00,,3685.00,,,,,3685.00
+18-Aug-2026,Purchase,TI/3567,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3567 dt 18-08-2026 from Jani Agencies Pvt Ltd, Surat",32847.99,,32847.99,821.20,821.20,,1642.40,34490.00
+18-Aug-2026,Purchase,885,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 885 dt 18-08-2026 from Shree Agencies Pvt Ltd, Morbi",143648.86,,143648.86,3591.22,3591.22,,7182.44,150831.00
+19-Aug-2026,Sales,CS/20260819,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106918.06,106918.06,3170.57,3170.57,,6341.14,113262.00
+19-Aug-2026,Receipt,ASM/26-27/0074,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0074,1169.00,,1169.00,,,,,1169.00
+19-Aug-2026,Purchase,TI/3602,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3602 dt 19-08-2026 from Jani Agencies Pvt Ltd, Surat",40681.02,,40681.02,1017.03,1017.03,,2034.06,42715.00
+20-Aug-2026,Sales,ASM/26-27/0095,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,3685.88,3685.88,153.74,153.74,,307.48,3993.00
+20-Aug-2026,Sales,CS/20260820,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104477.24,104477.24,3372.57,3372.57,,6745.14,111222.00
+21-Aug-2026,Sales,CS/20260821,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,93214.86,93214.86,2821.95,2821.95,,5643.90,98859.00
+21-Aug-2026,Payment,TI/4133,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4133, UTR HDFCN812502865089",,303040.00,303040.00,,,,,303040.00
+21-Aug-2026,Purchase,TI/4169,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4169 dt 21-08-2026 from Patel Agencies, Vadodara",94612.24,,94612.24,2365.31,2365.31,,4730.62,99343.00
+21-Aug-2026,Purchase,SON/2778/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2778/26-27 dt 21-08-2026 from Soni Distributors, Nadiad",193882.35,,193882.35,4847.06,4847.06,,9694.12,203576.00
+21-Aug-2026,Purchase,2670,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2670 dt 21-08-2026 from Makwana Agencies & Co., Ankleshwar",225795.10,,225795.10,5644.88,5644.88,,11289.76,237085.00
+22-Aug-2026,Sales,ASM/26-27/0096,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1003.36,1003.36,25.09,25.09,,50.18,1054.00
+22-Aug-2026,Sales,ASM/26-27/0097,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1013.46,1013.46,25.34,25.34,,50.68,1064.00
+22-Aug-2026,Sales,CS/20260822,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,87761.04,87761.04,2685.15,2685.15,,5370.30,93130.00
+22-Aug-2026,Receipt,ASM/26-27/0079,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0079,3664.00,,3664.00,,,,,3664.00
+22-Aug-2026,Purchase,TI/4206,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4206 dt 22-08-2026 from Patel Agencies, Vadodara",303770.90,,303770.90,7594.27,7594.27,,15188.54,318959.00
+22-Aug-2026,Purchase,TI/3638,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3638 dt 22-08-2026 from Jani Agencies Pvt Ltd, Surat",104277.04,,104277.04,2606.93,2606.93,,5213.86,109491.00
+22-Aug-2026,Purchase,4261,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4261 dt 22-08-2026 from Makwana Home Care Distributors & Co., Navsari",48231.15,,48231.15,4340.80,4340.80,,8681.60,56913.00
+23-Aug-2026,Receipt,ASM/26-27/0069,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0069,3403.00,,3403.00,,,,,3403.00
+23-Aug-2026,Receipt,ASM/26-27/0072,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0072,1795.00,,1795.00,,,,,1795.00
+24-Aug-2026,Sales,ASM/26-27/0098,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,228.52,228.52,5.71,5.71,,11.42,240.00
+24-Aug-2026,Sales,CS/20260824,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,122914.54,122914.54,3587.06,3587.06,,7174.12,130090.00
+24-Aug-2026,Receipt,ASM/26-27/0068,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0068,4668.00,,4668.00,,,,,4668.00
+25-Aug-2026,Sales,CS/20260825,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,115339.04,115339.04,3519.30,3519.30,,7038.60,122378.00
+26-Aug-2026,Sales,CS/20260826,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,135706.64,135706.64,4083.32,4083.32,,8166.64,143874.00
+26-Aug-2026,Receipt,ASM/26-27/0075,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0075,3385.00,,3385.00,,,,,3385.00
+26-Aug-2026,Purchase,TI/3648,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3648 dt 26-08-2026 from Jani Agencies Pvt Ltd, Surat",191302.69,,191302.69,4782.57,4782.57,,9565.14,200868.00
+27-Aug-2026,Sales,CS/20260827,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,96891.45,96891.45,2985.73,2985.73,,5971.46,102866.00
+27-Aug-2026,Receipt,ASM/26-27/0051,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0051,3045.00,,3045.00,,,,,3045.00
+27-Aug-2026,Receipt,ASM/26-27/0057,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0057,3778.00,,3778.00,,,,,3778.00
+27-Aug-2026,Receipt,ASM/26-27/0060,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0060,1730.00,,1730.00,,,,,1730.00
+27-Aug-2026,Purchase,TI/4209,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4209 dt 27-08-2026 from Patel Agencies, Vadodara",154726.78,,154726.78,3868.17,3868.17,,7736.34,162463.00
+28-Aug-2026,Sales,CS/20260828,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,147610.27,147610.27,4661.50,4661.50,,9323.00,156938.00
+28-Aug-2026,Receipt,ASM/26-27/0055,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0055,2013.00,,2013.00,,,,,2013.00
+29-Aug-2026,Sales,ASM/26-27/0099,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1707.62,1707.62,54.75,54.75,,109.50,1817.00
+29-Aug-2026,Sales,CS/20260829,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,98661.86,98661.86,2901.49,2901.49,,5802.98,104466.00
+30-Aug-2026,Receipt,ASM/26-27/0062,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0062,1654.00,,1654.00,,,,,1654.00
+30-Aug-2026,Receipt,ASM/26-27/0084,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0084,2516.00,,2516.00,,,,,2516.00
+31-Aug-2026,Sales,CS/20260831,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,131660.81,131660.81,4137.21,4137.21,,8274.42,139938.00
+31-Aug-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Aug-26, 9 employees, via bank transfer",213906.95,,213906.95,,,,,213906.95
+31-Aug-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,412.71,,412.71,,,,,412.71
+31-Aug-2026,Payment,2598,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2598, UTR HDFCN351861992647",,273500.00,273500.00,,,,,273500.00
+31-Aug-2026,Purchase,SON/2791/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2791/26-27 dt 31-08-2026 from Soni Distributors, Nadiad",183796.13,,183796.13,4594.90,4594.90,,9189.80,192986.00
+31-Aug-2026,Purchase,KDA/26-27/ASM-08,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-08 dt 31-08-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-Sep-2026,Sales,CS/20260901,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,149750.44,149750.44,4446.66,4446.66,,8893.32,158644.00
+1-Sep-2026,Receipt,ASM/26-27/0086,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0086,1280.00,,1280.00,,,,,1280.00
+1-Sep-2026,Purchase,4291,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4291 dt 01-09-2026 from Makwana Home Care Distributors & Co., Navsari",90682.74,,90682.74,8161.45,8161.45,,16322.90,107006.00
+1-Sep-2026,Purchase,R-09/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-09/26 dt 01-09-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Sep-2026,Sales,CS/20260902,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104643.11,104643.11,3374.58,3374.58,,6749.16,111388.00
+3-Sep-2026,Sales,ASM/26-27/0100,Ambika Canteen,24MIJFA8134S1Z4,Sales (Multi-rate) Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,454.40,454.40,24.82,24.82,,49.64,504.00
+3-Sep-2026,Sales,CS/20260903,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,96614.37,96614.37,2954.71,2954.71,,5909.42,102526.00
+3-Sep-2026,Receipt,ASM/26-27/0063,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0063,466.00,,466.00,,,,,466.00
+3-Sep-2026,Purchase,TI/4239,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4239 dt 03-09-2026 from Patel Agencies, Vadodara",119300.61,,119300.61,2982.52,2982.52,,5965.04,125266.00
+4-Sep-2026,Sales,ASM/26-27/0101,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1458.35,1458.35,36.46,36.46,,72.92,1531.00
+4-Sep-2026,Sales,ASM/26-27/0102,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,2551.45,2551.45,63.79,63.79,,127.58,2679.00
+4-Sep-2026,Sales,CS/20260904,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,151690.26,151690.26,4395.46,4395.46,,8790.92,160480.00
+4-Sep-2026,Payment,TI/3509,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3509, UTR HDFCN811731636053",,108806.00,108806.00,,,,,108806.00
+4-Sep-2026,Receipt,ASM/26-27/0070,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0070,2665.00,,2665.00,,,,,2665.00
+4-Sep-2026,Receipt,ASM/26-27/0087,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0087,246.00,,246.00,,,,,246.00
+4-Sep-2026,Purchase,2362,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2362 dt 04-09-2026 from Navkar Marketing & Co., Jamnagar",194939.75,,194939.75,4873.49,4873.49,,9746.98,204687.00
+4-Sep-2026,Purchase,TI/3688,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3688 dt 04-09-2026 from Jani Agencies Pvt Ltd, Surat",160221.61,,160221.61,4005.54,4005.54,,8011.08,168233.00
+4-Sep-2026,Purchase,905,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 905 dt 04-09-2026 from Shree Agencies Pvt Ltd, Morbi",124047.49,,124047.49,3101.19,3101.19,,6202.38,130250.00
+5-Sep-2026,Sales,ASM/26-27/0103,Saraswati Caterers,24ZXKFS1775D1Z8,Sales @5% Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,966.02,966.02,24.16,24.16,,48.32,1014.00
+5-Sep-2026,Sales,ASM/26-27/0104,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1874.12,1874.12,46.86,46.86,,93.72,1968.00
+5-Sep-2026,Sales,ASM/26-27/0105,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,513.19,513.19,12.83,12.83,,25.66,539.00
+5-Sep-2026,Sales,CS/20260905,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,127759.41,127759.41,3908.77,3908.77,,7817.54,135579.00
+5-Sep-2026,Payment,TI/1047,Om Sai Marketing,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Om Sai Marketing agst bill TI/1047, UTR HDFCN298075054510",,78840.00,78840.00,,,,,78840.00
+5-Sep-2026,Receipt,ASM/26-27/0058,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0058,1561.00,,1561.00,,,,,1561.00
+5-Sep-2026,Receipt,ASM/26-27/0093,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0093,1408.00,,1408.00,,,,,1408.00
+6-Sep-2026,Receipt,ASM/26-27/0085,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0085,1333.00,,1333.00,,,,,1333.00
+7-Sep-2026,Sales,ASM/26-27/0106,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,2314.02,2314.02,57.85,57.85,,115.70,2430.00
+7-Sep-2026,Sales,CS/20260907,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,115069.76,115069.76,3396.63,3396.63,,6793.26,121859.00
+7-Sep-2026,Payment,4153,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4153, UTR HDFCN442269021880",,47770.00,47770.00,,,,,47770.00
+7-Sep-2026,Purchase,SON/2830/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2830/26-27 dt 07-09-2026 from Soni Distributors, Nadiad",25274.73,,25274.73,631.87,631.87,,1263.74,26538.00
+8-Sep-2026,Sales,CS/20260908,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,147904.66,147904.66,4143.73,4143.73,,8287.46,156195.00
+8-Sep-2026,Payment,SON/2740/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2740/26-27, UTR HDFCN994965349481",,56995.00,56995.00,,,,,56995.00
+8-Sep-2026,Receipt,ASM/26-27/0077,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0077,1344.00,,1344.00,,,,,1344.00
+8-Sep-2026,Purchase,4315,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4315 dt 08-09-2026 from Makwana Home Care Distributors & Co., Navsari",50695.96,,50695.96,4562.64,4562.64,,9125.28,59821.00
+9-Sep-2026,Sales,CS/20260909,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,165342.30,165342.30,4769.48,4769.48,,9538.96,174877.00
+9-Sep-2026,Payment,4217,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4217, UTR HDFCN321789027718",,67040.00,67040.00,,,,,67040.00
+9-Sep-2026,Payment,TI/3541,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3541, UTR HDFCN827429008432",,51132.00,51132.00,,,,,51132.00
+10-Sep-2026,Sales,CS/20260910,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107422.71,107422.71,3066.83,3066.83,,6133.66,113553.00
+10-Sep-2026,Purchase,2402,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2402 dt 10-09-2026 from Navkar Marketing & Co., Jamnagar",263223.43,,263223.43,6580.59,6580.59,,13161.18,276385.00
+11-Sep-2026,Sales,ASM/26-27/0107,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales (Multi-rate) Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1989.20,1989.20,79.02,79.02,,158.04,2147.00
+11-Sep-2026,Sales,ASM/26-27/0108,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,3693.10,3693.10,92.34,92.34,,184.68,3878.00
+11-Sep-2026,Sales,CS/20260911,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,116426.66,116426.66,3333.85,3333.85,,6667.70,123092.00
+11-Sep-2026,Payment,4185,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4185, UTR HDFCN798762828101",,137100.00,137100.00,,,,,137100.00
+11-Sep-2026,Payment,GJ/2627/01088,Khodiyar Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Khodiyar Agencies agst bill GJ/2627/01088, UTR HDFCN239015157355",,31582.00,31582.00,,,,,31582.00
+11-Sep-2026,Receipt,ASM/26-27/0090,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0090,3282.00,,3282.00,,,,,3282.00
+11-Sep-2026,Purchase,TI/3711,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3711 dt 11-09-2026 from Jani Agencies Pvt Ltd, Surat",30441.75,,30441.75,761.04,761.04,,1522.08,31964.00
+11-Sep-2026,Purchase,TI/4247,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4247 dt 11-09-2026 from Patel Agencies, Vadodara",249344.45,,249344.45,6233.61,6233.61,,12467.22,261812.00
+12-Sep-2026,Sales,ASM/26-27/0109,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,2854.39,2854.39,71.36,71.36,,142.72,2997.00
+12-Sep-2026,Sales,ASM/26-27/0110,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,4528.00,4528.00,113.20,113.20,,226.40,4754.00
+12-Sep-2026,Sales,CS/20260912,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106098.43,106098.43,3156.81,3156.81,,6313.62,112411.00
+12-Sep-2026,Receipt,ASM/26-27/0073,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0073,693.00,,693.00,,,,,693.00
+12-Sep-2026,Receipt,ASM/26-27/0080,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0080,1288.00,,1288.00,,,,,1288.00
+12-Sep-2026,Receipt,ASM/26-27/0082,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0082,864.00,,864.00,,,,,864.00
+13-Sep-2026,Payment,863,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 863, UTR HDFCN750049446421",,147279.00,147279.00,,,,,147279.00
+14-Sep-2026,Sales,ASM/26-27/0111,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,472.83,472.83,11.82,11.82,,23.64,496.00
+14-Sep-2026,Sales,CS/20260914,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,171382.18,171382.18,5256.72,5256.72,,10513.44,181897.00
+14-Sep-2026,Receipt,ASM/26-27/0081,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0081,3903.00,,3903.00,,,,,3903.00
+14-Sep-2026,Purchase,TI/1054,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/1054 dt 14-09-2026 from Om Sai Marketing, Himmatnagar",187571.18,,187571.18,4689.28,4689.28,,9378.56,196950.00
+14-Sep-2026,Purchase,2436,Navkar Marketing & Co.,24HSGFN3580X1Z5,Purchase @5% Local,Purchase Accounts,"Bill 2436 dt 14-09-2026 from Navkar Marketing & Co., Jamnagar",31525.06,,31525.06,788.13,788.13,,1576.26,33101.00
+14-Sep-2026,Purchase,TI/3731,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3731 dt 14-09-2026 from Jani Agencies Pvt Ltd, Surat",116370.09,,116370.09,2909.25,2909.25,,5818.50,122189.00
+15-Sep-2026,Sales,CS/20260915,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,143366.84,143366.84,4073.59,4073.59,,8147.18,151519.00
+15-Sep-2026,Receipt,ASM/26-27/0096,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0096,1054.00,,1054.00,,,,,1054.00
+15-Sep-2026,Purchase,4336,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4336 dt 15-09-2026 from Makwana Home Care Distributors & Co., Navsari",42514.90,,42514.90,3826.34,3826.34,,7652.68,50168.00
+16-Sep-2026,Sales,ASM/26-27/0112,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1439.27,1439.27,35.98,35.98,,71.96,1511.00
+16-Sep-2026,Sales,CS/20260916,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,134829.56,134829.56,3843.80,3843.80,,7687.60,142520.00
+16-Sep-2026,Receipt,ASM/26-27/0071,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0071,996.00,,996.00,,,,,996.00
+16-Sep-2026,Purchase,INV-1341,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1341 dt 16-09-2026 from Ashapura Distributors & Co., Ahmedabad",220204.86,,220204.86,5505.12,5505.12,,11010.24,231215.00
+17-Sep-2026,Sales,ASM/26-27/0113,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,2933.11,2933.11,73.34,73.34,,146.68,3080.00
+17-Sep-2026,Sales,ASM/26-27/0114,Chamunda Hostel,24VQWFC6908L1ZC,Sales @5% Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,995.27,995.27,24.88,24.88,,49.76,1045.00
+17-Sep-2026,Sales,ASM/26-27/0115,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,1818.00,1818.00,45.45,45.45,,90.90,1909.00
+17-Sep-2026,Sales,CS/20260917,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,120019.89,120019.89,3369.18,3369.18,,6738.36,126760.00
+17-Sep-2026,Payment,TI/4206,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4206, UTR HDFCN129305899940",,318959.00,318959.00,,,,,318959.00
+18-Sep-2026,Sales,ASM/26-27/0116,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,777.04,777.04,19.43,19.43,,38.86,816.00
+18-Sep-2026,Sales,CS/20260918,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,105240.34,105240.34,2972.56,2972.56,,5945.12,111188.00
+18-Sep-2026,Payment,INV-1326,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1326, UTR HDFCN503392139401",,261490.00,261490.00,,,,,261490.00
+18-Sep-2026,Payment,881,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 881, UTR HDFCN997701389136",,165348.00,165348.00,,,,,165348.00
+18-Sep-2026,Payment,R-08/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-08/26, UTR HDFCN680185444089",,76700.00,76700.00,,,,,76700.00
+18-Sep-2026,Receipt,ASM/26-27/0066,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0066,2235.00,,2235.00,,,,,2235.00
+19-Sep-2026,Sales,ASM/26-27/0117,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2701.07,2701.07,67.52,67.52,,135.04,2836.00
+19-Sep-2026,Sales,CS/20260919,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110357.52,110357.52,3044.63,3044.63,,6089.26,116448.00
+19-Sep-2026,Payment,TI/3567,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3567, UTR HDFCN796889628938",,34490.00,34490.00,,,,,34490.00
+19-Sep-2026,Payment,TI/4209,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4209, UTR HDFCN496715364792",,162463.00,162463.00,,,,,162463.00
+19-Sep-2026,Receipt,ASM/26-27/0091,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0091,524.00,,524.00,,,,,524.00
+20-Sep-2026,Receipt,ASM/26-27/0097,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0097,1064.00,,1064.00,,,,,1064.00
+21-Sep-2026,Sales,CS/20260921,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,156414.79,156414.79,4475.91,4475.91,,8951.82,165365.00
+21-Sep-2026,Payment,SON/2778/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2778/26-27, UTR HDFCN658556047049",,203576.00,203576.00,,,,,203576.00
+21-Sep-2026,Receipt,ASM/26-27/0092,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0092,931.00,,931.00,,,,,931.00
+21-Sep-2026,Purchase,TI/3755,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3755 dt 21-09-2026 from Jani Agencies Pvt Ltd, Surat",29378.03,,29378.03,734.45,734.45,,1468.90,30847.00
+21-Sep-2026,Purchase,SON/2840/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2840/26-27 dt 21-09-2026 from Soni Distributors, Nadiad",273936.73,,273936.73,6848.42,6848.42,,13696.84,287634.00
+22-Sep-2026,Sales,ASM/26-27/0118,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,2226.53,2226.53,86.14,86.14,,172.28,2399.00
+22-Sep-2026,Sales,CS/20260922,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,125828.54,125828.54,3767.17,3767.17,,7534.34,133357.00
+23-Sep-2026,Sales,ASM/26-27/0119,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1336.35,1336.35,33.42,33.42,,66.84,1403.00
+23-Sep-2026,Sales,CS/20260923,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,118279.20,118279.20,3909.05,3909.05,,7818.10,126101.00
+23-Sep-2026,Receipt,ASM/26-27/0102,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0102,2679.00,,2679.00,,,,,2679.00
+24-Sep-2026,Sales,ASM/26-27/0120,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1508.20,1508.20,37.70,37.70,,75.40,1584.00
+24-Sep-2026,Sales,ASM/26-27/0121,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales (Multi-rate) Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,4555.46,4555.46,141.08,141.08,,282.16,4838.00
+24-Sep-2026,Sales,ASM/26-27/0122,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2705.48,2705.48,67.64,67.64,,135.28,2841.00
+24-Sep-2026,Sales,CS/20260924,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,145986.15,145986.15,4032.11,4032.11,,8064.22,154052.00
+25-Sep-2026,Sales,ASM/26-27/0123,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,1146.23,1146.23,28.65,28.65,,57.30,1204.00
+25-Sep-2026,Sales,CS/20260925,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,94040.28,94040.28,2673.83,2673.83,,5347.66,99388.00
+25-Sep-2026,Receipt,ASM/26-27/0083,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0083,1773.00,,1773.00,,,,,1773.00
+25-Sep-2026,Receipt,ASM/26-27/0100,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0100,504.00,,504.00,,,,,504.00
+25-Sep-2026,Purchase,919,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 919 dt 25-09-2026 from Shree Agencies Pvt Ltd, Morbi",234690.16,,234690.16,5867.25,5867.25,,11734.50,246425.00
+25-Sep-2026,Purchase,4354,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4354 dt 25-09-2026 from Makwana Home Care Distributors & Co., Navsari",103034.41,,103034.41,9273.10,9273.10,,18546.20,121581.00
+26-Sep-2026,Sales,ASM/26-27/0124,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales (Multi-rate) Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,4258.23,4258.23,156.02,156.02,,312.04,4570.00
+26-Sep-2026,Sales,CS/20260926,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,129502.22,129502.22,4003.39,4003.39,,8006.78,137505.00
+26-Sep-2026,Payment,ELEC-09,,,Electricity Charges,Indirect Expenses,Electricity bill for Sep-26,18437.34,,18437.34,,,,,18437.34
+26-Sep-2026,Payment,KDA/26-27/ASM-07,Kothari Desai & Associates,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Kothari Desai & Associates agst bill KDA/26-27/ASM-07, UTR HDFCN486636751714",,7080.00,7080.00,,,,,7080.00
+26-Sep-2026,Payment,SON/2774/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2774/26-27, UTR HDFCN951643802413",,90112.00,90112.00,,,,,90112.00
+26-Sep-2026,Receipt,ASM/26-27/0106,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0106,2430.00,,2430.00,,,,,2430.00
+27-Sep-2026,Receipt,ASM/26-27/0076,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0076,1846.00,,1846.00,,,,,1846.00
+28-Sep-2026,Sales,CS/20260928,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,127439.85,127439.85,3705.78,3705.78,,7411.56,134852.00
+29-Sep-2026,Sales,CS/20260929,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,144207.62,144207.62,4527.06,4527.06,,9054.12,153268.00
+30-Sep-2026,Sales,ASM/26-27/0125,Ambika Canteen,24MIJFA8134S1Z4,Sales @5% Local,Sales Accounts,"Sales to Ambika Canteen, Gondal",,1124.09,1124.09,28.09,28.09,,56.18,1180.00
+30-Sep-2026,Sales,ASM/26-27/0126,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1380.98,1380.98,34.52,34.52,,69.04,1450.00
+30-Sep-2026,Sales,CS/20260930,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,117580.75,117580.75,3609.00,3609.00,,7218.00,124799.00
+30-Sep-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Sep-26, 9 employees, via bank transfer",215615.85,,215615.85,,,,,215615.85
+30-Sep-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,379.96,,379.96,,,,,379.96
+30-Sep-2026,Purchase,TI/3773,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3773 dt 30-09-2026 from Jani Agencies Pvt Ltd, Surat",57957.33,,57957.33,1448.93,1448.93,,2897.86,60855.00
+30-Sep-2026,Purchase,KDA/26-27/ASM-09,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-09 dt 30-09-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00
+1-Oct-2026,Sales,CS/20261001,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,155607.41,155607.41,4506.43,4506.43,,9012.86,164618.00
+1-Oct-2026,Payment,TI/3648,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3648, UTR HDFCN353451411523",,200868.00,200868.00,,,,,200868.00
+1-Oct-2026,Purchase,2690,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2690 dt 01-10-2026 from Makwana Agencies & Co., Ankleshwar",31674.42,,31674.42,791.86,791.86,,1583.72,33258.00
+1-Oct-2026,Purchase,SON/2867/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2867/26-27 dt 01-10-2026 from Soni Distributors, Nadiad",251276.87,,251276.87,6281.92,6281.92,,12563.84,263841.00
+1-Oct-2026,Purchase,R-10/26,Rathod Properties,24YCDPR4642E1Z5,Rent,Indirect Expenses,"Bill R-10/26 dt 01-10-2026 from Rathod Properties, Navsari",65000.00,,65000.00,5850.00,5850.00,,11700.00,76700.00
+2-Oct-2026,Sales,ASM/26-27/0127,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,3277.92,3277.92,81.95,81.95,,163.90,3442.00
+2-Oct-2026,Sales,CS/20261002,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,129580.24,129580.24,3738.22,3738.22,,7476.44,137055.00
+2-Oct-2026,Receipt,ASM/26-27/0089,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0089,3837.00,,3837.00,,,,,3837.00
+2-Oct-2026,Receipt,ASM/26-27/0094,Sanghvi Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Sanghvi Hostel & Services agst ASM/26-27/0094,2660.00,,2660.00,,,,,2660.00
+3-Oct-2026,Sales,CS/20261003,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,117752.10,117752.10,3546.18,3546.18,,7092.36,124847.00
+3-Oct-2026,Payment,885,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 885, UTR HDFCN310242336321",,150831.00,150831.00,,,,,150831.00
+3-Oct-2026,Payment,TI/3638,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3638, UTR HDFCN559077246301",,109491.00,109491.00,,,,,109491.00
+3-Oct-2026,Payment,TI/3711,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3711, UTR HDFCN691520171842",,31964.00,31964.00,,,,,31964.00
+3-Oct-2026,Receipt,ASM/26-27/0104,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0104,1968.00,,1968.00,,,,,1968.00
+3-Oct-2026,Purchase,TI/4250,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4250 dt 03-10-2026 from Patel Agencies, Vadodara",129569.96,,129569.96,3239.25,3239.25,,6478.50,136048.00
+3-Oct-2026,Purchase,4363,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4363 dt 03-10-2026 from Makwana Home Care Distributors & Co., Navsari",34318.92,,34318.92,3088.70,3088.70,,6177.40,40496.00
+4-Oct-2026,Payment,4248,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4248, UTR HDFCN600357884830",,54830.00,54830.00,,,,,54830.00
+4-Oct-2026,Receipt,ASM/26-27/0095,Saraswati Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Saraswati Caterers agst ASM/26-27/0095,3993.00,,3993.00,,,,,3993.00
+5-Oct-2026,Sales,ASM/26-27/0128,Chamunda Caterers,24FKGFC4093K1ZM,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,2878.84,2878.84,113.53,113.53,,227.06,3106.00
+5-Oct-2026,Sales,CS/20261005,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,131541.92,131541.92,3791.50,3791.50,,7583.00,139127.00
+5-Oct-2026,Payment,2670,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2670, UTR HDFCN378115822370",,237085.00,237085.00,,,,,237085.00
+5-Oct-2026,Payment,4261,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4261, UTR HDFCN752152728360",,56913.00,56913.00,,,,,56913.00
+6-Oct-2026,Sales,ASM/26-27/0129,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,3551.33,3551.33,88.79,88.79,,177.58,3729.00
+6-Oct-2026,Sales,ASM/26-27/0130,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,826.36,826.36,20.66,20.66,,41.32,868.00
+6-Oct-2026,Sales,ASM/26-27/0131,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1954.64,1954.64,79.11,79.11,,158.22,2113.00
+6-Oct-2026,Sales,ASM/26-27/0132,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,2127.68,2127.68,53.19,53.19,,106.38,2234.00
+6-Oct-2026,Sales,CS/20261006,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110399.61,110399.61,3201.40,3201.40,,6402.80,116804.00
+6-Oct-2026,Receipt,ASM/26-27/0114,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0114,1045.00,,1045.00,,,,,1045.00
+6-Oct-2026,Receipt,ASM/26-27/0117,Chamunda Caterers,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Caterers agst ASM/26-27/0117,2836.00,,2836.00,,,,,2836.00
+6-Oct-2026,Purchase,4398,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4398 dt 06-10-2026 from Makwana Home Care Distributors & Co., Navsari",30075.18,,30075.18,2706.77,2706.77,,5413.54,35489.00
+7-Oct-2026,Sales,CS/20261007,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,156651.18,156651.18,4329.05,4329.05,,8658.10,165309.00
+7-Oct-2026,Payment,TI/1054,Om Sai Marketing,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Om Sai Marketing agst bill TI/1054, UTR HDFCN580209406874",,196950.00,196950.00,,,,,196950.00
+7-Oct-2026,Payment,4336,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4336, UTR HDFCN220214089688",,50168.00,50168.00,,,,,50168.00
+7-Oct-2026,Payment,INV-1341,Ashapura Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Ashapura Distributors & Co. agst bill INV-1341, UTR HDFCN605803096502",,231215.00,231215.00,,,,,231215.00
+7-Oct-2026,Purchase,4402,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4402 dt 07-10-2026 from Makwana Home Care Distributors & Co., Navsari",55996.38,,55996.38,5039.67,5039.67,,10079.34,66076.00
+8-Oct-2026,Sales,ASM/26-27/0133,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2013.54,2013.54,50.34,50.34,,100.68,2114.00
+8-Oct-2026,Sales,CS/20261008,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,149939.90,149939.90,4476.71,4476.71,,8953.42,158896.00
+8-Oct-2026,Purchase,TI/3799,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3799 dt 08-10-2026 from Jani Agencies Pvt Ltd, Surat",94890.70,,94890.70,2372.27,2372.27,,4744.54,99635.00
+9-Oct-2026,Sales,CS/20261009,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,117857.91,117857.91,3436.39,3436.39,,6872.78,124733.00
+9-Oct-2026,Receipt,ASM/26-27/0108,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0108,3878.00,,3878.00,,,,,3878.00
+10-Oct-2026,Sales,ASM/26-27/0134,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,1640.90,1640.90,41.03,41.03,,82.06,1723.00
+10-Oct-2026,Sales,CS/20261010,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,153283.45,153283.45,4365.90,4365.90,,8731.80,162014.00
+12-Oct-2026,Sales,ASM/26-27/0135,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,518.50,518.50,12.96,12.96,,25.92,544.00
+12-Oct-2026,Sales,CS/20261012,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,130343.05,130343.05,4167.84,4167.84,,8335.68,138681.00
+12-Oct-2026,Payment,TI/4239,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4239, UTR HDFCN733216835889",,125266.00,125266.00,,,,,125266.00
+13-Oct-2026,Sales,ASM/26-27/0136,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,3229.00,3229.00,80.72,80.72,,161.44,3390.00
+13-Oct-2026,Sales,CS/20261013,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,104854.40,104854.40,3228.38,3228.38,,6456.76,111310.00
+13-Oct-2026,Receipt,ASM/26-27/0088,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0088,1434.00,,1434.00,,,,,1434.00
+14-Oct-2026,Sales,ASM/26-27/0137,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,2557.08,2557.08,63.93,63.93,,127.86,2685.00
+14-Oct-2026,Sales,ASM/26-27/0138,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,751.34,751.34,18.78,18.78,,37.56,789.00
+14-Oct-2026,Sales,CS/20261014,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,153489.68,153489.68,4574.25,4574.25,,9148.50,162639.00
+14-Oct-2026,Payment,SON/2840/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2840/26-27, UTR HDFCN547333982724",,287634.00,287634.00,,,,,287634.00
+15-Oct-2026,Sales,ASM/26-27/0139,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales @5% Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,3887.60,3887.60,97.20,97.20,,194.40,4082.00
+15-Oct-2026,Sales,CS/20261015,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,110395.86,110395.86,3222.26,3222.26,,6444.52,116845.00
+15-Oct-2026,Payment,905,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 905, UTR HDFCN153620084256",,130250.00,130250.00,,,,,130250.00
+15-Oct-2026,Purchase,INV-1370,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1370 dt 15-10-2026 from Ashapura Distributors & Co., Ahmedabad",196350.96,,196350.96,4908.77,4908.77,,9817.54,206168.00
+16-Oct-2026,Sales,CS/20261016,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,114971.36,114971.36,3486.63,3486.63,,6973.26,121943.00
+16-Oct-2026,Receipt,ASM/26-27/0109,Chamunda Hostel,,HDFC Bank CA A/c,Bank Accounts,Received from Chamunda Hostel agst ASM/26-27/0109,2997.00,,2997.00,,,,,2997.00
+16-Oct-2026,Receipt,ASM/26-27/0121,Dave Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Dave Restaurant & Services agst ASM/26-27/0121,4838.00,,4838.00,,,,,4838.00
+17-Oct-2026,Sales,ASM/26-27/0140,Saraswati Caterers,24ZXKFS1775D1Z8,Sales (Multi-rate) Local,Sales Accounts,"Sales to Saraswati Caterers, Surat",,924.20,924.20,32.74,32.74,,65.48,990.00
+17-Oct-2026,Sales,CS/20261017,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,126863.63,126863.63,3728.44,3728.44,,7456.88,134322.00
+17-Oct-2026,Payment,ELEC-10,,,Electricity Charges,Indirect Expenses,Electricity bill for Oct-26,17486.47,,17486.47,,,,,17486.47
+17-Oct-2026,Payment,TI/3602,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3602, UTR HDFCN801240107031",,42715.00,42715.00,,,,,42715.00
+17-Oct-2026,Purchase,TI/1071,Om Sai Marketing,24NPFPO1028N1ZH,Purchase @5% Local,Purchase Accounts,"Bill TI/1071 dt 17-10-2026 from Om Sai Marketing, Himmatnagar",203742.80,,203742.80,5093.57,5093.57,,10187.14,213930.00
+18-Oct-2026,Receipt,ASM/26-27/0124,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0124,4570.00,,4570.00,,,,,4570.00
+19-Oct-2026,Sales,ASM/26-27/0141,Chamunda Hostel,24VQWFC6908L1ZC,Sales (Multi-rate) Local,Sales Accounts,"Sales to Chamunda Hostel, Vapi",,2780.48,2780.48,117.05,117.05,,234.10,3015.00
+19-Oct-2026,Sales,CS/20261019,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,137686.69,137686.69,3933.96,3933.96,,7867.92,145556.00
+19-Oct-2026,Payment,4291,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4291, UTR HDFCN958069514825",,107006.00,107006.00,,,,,107006.00
+19-Oct-2026,Purchase,2713,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2713 dt 19-10-2026 from Makwana Agencies & Co., Ankleshwar",188640.38,,188640.38,4716.01,4716.01,,9432.02,198072.00
+20-Oct-2026,Sales,CS/20261020,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,139114.98,139114.98,4282.42,4282.42,,8564.84,147677.00
+20-Oct-2026,Purchase,SON/2888/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2888/26-27 dt 20-10-2026 from Soni Distributors, Nadiad",232973.44,,232973.44,5824.34,5824.34,,11648.68,244622.00
+21-Oct-2026,Sales,ASM/26-27/0142,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,666.52,666.52,16.66,16.66,,33.32,700.00
+21-Oct-2026,Sales,ASM/26-27/0143,Dave Restaurant & Services,24FLZFD2054A1ZW,Sales @5% Local,Sales Accounts,"Sales to Dave Restaurant & Services, Vapi",,448.85,448.85,11.22,11.22,,22.44,471.00
+21-Oct-2026,Sales,CS/20261021,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,114344.27,114344.27,3569.02,3569.02,,7138.04,121483.00
+21-Oct-2026,Payment,SON/2830/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2830/26-27, UTR HDFCN725735298041",,26538.00,26538.00,,,,,26538.00
+21-Oct-2026,Receipt,ASM/26-27/0126,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0126,1450.00,,1450.00,,,,,1450.00
+21-Oct-2026,Purchase,TI/3805,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3805 dt 21-10-2026 from Jani Agencies Pvt Ltd, Surat",122267.28,,122267.28,3056.68,3056.68,,6113.36,128381.00
+22-Oct-2026,Sales,ASM/26-27/0144,Bhatt Hostel & Services,24KLPPB9334H1ZR,Sales @5% Local,Sales Accounts,"Sales to Bhatt Hostel & Services, Jamnagar",,2969.07,2969.07,74.24,74.24,,148.48,3118.00
+22-Oct-2026,Sales,ASM/26-27/0145,Sanghvi Hostel & Services,24YLDPS7635E1ZE,Sales (Multi-rate) Local,Sales Accounts,"Sales to Sanghvi Hostel & Services, Jamnagar",,4255.19,4255.19,121.61,121.61,,243.22,4498.00
+22-Oct-2026,Sales,CS/20261022,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,131630.65,131630.65,3930.30,3930.30,,7860.60,139494.00
+22-Oct-2026,Payment,TI/4169,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4169, UTR HDFCN432628684248",,99343.00,99343.00,,,,,99343.00
+22-Oct-2026,Payment,2402,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2402, UTR HDFCN603253756799",,276385.00,276385.00,,,,,276385.00
+22-Oct-2026,Payment,TI/3731,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3731, UTR HDFCN148103713843",,122189.00,122189.00,,,,,122189.00
+22-Oct-2026,Payment,919,Shree Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Shree Agencies Pvt Ltd agst bill 919, UTR HDFCN713949446308",,246425.00,246425.00,,,,,246425.00
+22-Oct-2026,Payment,KDA/26-27/ASM-09,Kothari Desai & Associates,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Kothari Desai & Associates agst bill KDA/26-27/ASM-09, UTR HDFCN803951732906",,7080.00,7080.00,,,,,7080.00
+22-Oct-2026,Payment,2690,Makwana Agencies & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Agencies & Co. agst bill 2690, UTR HDFCN532478193306",,33258.00,33258.00,,,,,33258.00
+22-Oct-2026,Purchase,923,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 923 dt 22-10-2026 from Shree Agencies Pvt Ltd, Morbi",241524.09,,241524.09,6038.10,6038.10,,12076.20,253600.00
+23-Oct-2026,Sales,ASM/26-27/0146,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,2739.26,2739.26,68.48,68.48,,136.96,2876.00
+23-Oct-2026,Sales,ASM/26-27/0147,Vyas Hostel & Services,24LHVPV1250L1ZH,Sales @5% Local,Sales Accounts,"Sales to Vyas Hostel & Services, Anand",,1217.63,1217.63,30.44,30.44,,60.88,1279.00
+23-Oct-2026,Sales,ASM/26-27/0148,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,3016.29,3016.29,106.51,106.51,,213.02,3229.00
+23-Oct-2026,Sales,CS/20261023,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,129884.51,129884.51,3692.89,3692.89,,7385.78,137272.00
+23-Oct-2026,Payment,2362,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2362, UTR HDFCN942648482819",,204687.00,204687.00,,,,,204687.00
+23-Oct-2026,Receipt,ASM/26-27/0112,Bhatt Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Bhatt Hostel & Services agst ASM/26-27/0112,1511.00,,1511.00,,,,,1511.00
+23-Oct-2026,Purchase,INV-1379,Ashapura Distributors & Co.,24ZONFA9998B1ZK,Purchase @5% Local,Purchase Accounts,"Bill INV-1379 dt 23-10-2026 from Ashapura Distributors & Co., Ahmedabad",108457.46,,108457.46,2711.44,2711.44,,5422.88,113880.00
+24-Oct-2026,Sales,ASM/26-27/0149,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1014.21,1014.21,55.63,55.63,,111.26,1125.00
+24-Oct-2026,Sales,ASM/26-27/0150,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,336.31,336.31,8.41,8.41,,16.82,353.00
+24-Oct-2026,Sales,CS/20261024,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,136675.08,136675.08,3941.58,3941.58,,7883.16,144562.00
+24-Oct-2026,Receipt,ASM/26-27/0101,Vyas Hostel & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Vyas Hostel & Services agst ASM/26-27/0101,1531.00,,1531.00,,,,,1531.00
+24-Oct-2026,Purchase,SON/2893/26-27,Soni Distributors,24VZTPS6545H1Z4,Purchase @5% Local,Purchase Accounts,"Bill SON/2893/26-27 dt 24-10-2026 from Soni Distributors, Nadiad",72273.17,,72273.17,1806.83,1806.83,,3613.66,75887.00
+24-Oct-2026,Purchase,2749,Makwana Agencies & Co.,24DLXFM5753S1ZE,Purchase @5% Local,Purchase Accounts,"Bill 2749 dt 24-10-2026 from Makwana Agencies & Co., Ankleshwar",88787.20,,88787.20,2219.68,2219.68,,4439.36,93227.00
+25-Oct-2026,Payment,SON/2791/26-27,Soni Distributors,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Soni Distributors agst bill SON/2791/26-27, UTR HDFCN556330543615",,192986.00,192986.00,,,,,192986.00
+25-Oct-2026,Payment,4315,Makwana Home Care Distributors & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Makwana Home Care Distributors & Co. agst bill 4315, UTR HDFCN560593568316",,59821.00,59821.00,,,,,59821.00
+26-Oct-2026,Sales,ASM/26-27/0151,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales @5% Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,2208.39,2208.39,55.21,55.21,,110.42,2319.00
+26-Oct-2026,Sales,CS/20261026,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,106098.98,106098.98,2970.72,2970.72,,5941.44,112042.00
+26-Oct-2026,Payment,TI/4247,Patel Agencies,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Patel Agencies agst bill TI/4247, UTR HDFCN750977472479",,261812.00,261812.00,,,,,261812.00
+26-Oct-2026,Payment,2436,Navkar Marketing & Co.,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Navkar Marketing & Co. agst bill 2436, UTR HDFCN856146614031",,33101.00,33101.00,,,,,33101.00
+26-Oct-2026,Purchase,TI/4259,Patel Agencies,24YMRPP1594C1Z7,Purchase @5% Local,Purchase Accounts,"Bill TI/4259 dt 26-10-2026 from Patel Agencies, Vadodara",164011.48,,164011.48,4100.29,4100.29,,8200.58,172212.00
+27-Oct-2026,Sales,CS/20261027,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,136853.31,136853.31,3875.97,3875.97,,7751.94,144602.00
+27-Oct-2026,Receipt,ASM/26-27/0131,Laxmi Restaurant & Services,,HDFC Bank CA A/c,Bank Accounts,Received from Laxmi Restaurant & Services agst ASM/26-27/0131,2113.00,,2113.00,,,,,2113.00
+27-Oct-2026,Purchase,4429,Makwana Home Care Distributors & Co.,24UYWFM3868U1Z0,Purchase @18% Local,Purchase Accounts,"Bill 4429 dt 27-10-2026 from Makwana Home Care Distributors & Co., Navsari",38368.60,,38368.60,3453.17,3453.17,,6906.34,45275.00
+28-Oct-2026,Sales,ASM/26-27/0152,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales (Multi-rate) Local,Sales Accounts,"Sales to Laxmi Restaurant & Services, Ahmedabad",,1006.83,1006.83,31.91,31.91,,63.82,1071.00
+28-Oct-2026,Sales,ASM/26-27/0153,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,3724.12,3724.12,93.11,93.11,,186.22,3910.00
+28-Oct-2026,Sales,CS/20261028,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,133498.85,133498.85,3708.14,3708.14,,7416.28,140917.00
+28-Oct-2026,Receipt,ASM/26-27/0113,Ambika Canteen,,HDFC Bank CA A/c,Bank Accounts,Received from Ambika Canteen agst ASM/26-27/0113,3080.00,,3080.00,,,,,3080.00
+29-Oct-2026,Sales,ASM/26-27/0154,Chamunda Caterers,24FKGFC4093K1ZM,Sales @5% Local,Sales Accounts,"Sales to Chamunda Caterers, Vadodara",,1216.34,1216.34,30.40,30.40,,60.80,1277.00
+29-Oct-2026,Sales,CS/20261029,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,145729.22,145729.22,4294.20,4294.20,,8588.40,154314.00
+29-Oct-2026,Payment,R-10/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-10/26, UTR HDFCN120269206140",,76700.00,76700.00,,,,,76700.00
+30-Oct-2026,Sales,CS/20261030,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,124718.44,124718.44,3751.26,3751.26,,7502.52,132220.00
+30-Oct-2026,Purchase,TI/3832,Jani Agencies Pvt Ltd,24KQDCJ1966U1ZN,Purchase @5% Local,Purchase Accounts,"Bill TI/3832 dt 30-10-2026 from Jani Agencies Pvt Ltd, Surat",206378.29,,206378.29,5159.46,5159.46,,10318.92,216697.00
+31-Oct-2026,Sales,CS/20261031,Cash Sales,,Counter Sales (B2C),Sales Accounts,Day's counter sales as per POS summary,,107864.54,107864.54,3342.52,3342.52,,6685.04,114552.00
+31-Oct-2026,Credit Note,CN/26-27/003,Laxmi Restaurant & Services,24IUJPL9286I1ZT,Sales Returns,Sales Accounts,Goods returned agst ASM/26-27/0149,548.41,,548.41,13.71,13.71,,27.42,576.00
+31-Oct-2026,Payment,,,,Salaries & Wages,Indirect Expenses,"Salary for Oct-26, 9 employees, via bank transfer",215029.43,,215029.43,,,,,215029.43
+31-Oct-2026,Journal,,,,Bank Charges,Indirect Expenses,Bank charges and NEFT/RTGS fees as per statement,486.43,,486.43,,,,,486.43
+31-Oct-2026,Payment,TI/3688,Jani Agencies Pvt Ltd,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Jani Agencies Pvt Ltd agst bill TI/3688, UTR HDFCN229178922763",,168233.00,168233.00,,,,,168233.00
+31-Oct-2026,Payment,R-09/26,Rathod Properties,,HDFC Bank CA A/c,Bank Accounts,"NEFT to Rathod Properties agst bill R-09/26, UTR HDFCN435119721196",,76700.00,76700.00,,,,,76700.00
+31-Oct-2026,Purchase,943,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 943 dt 31-10-2026 from Shree Agencies Pvt Ltd, Morbi",44337.90,,44337.90,1108.45,1108.45,,2216.90,46555.00
+31-Oct-2026,Purchase,962,Shree Agencies Pvt Ltd,24RZFCS4786J1Z1,Purchase @5% Local,Purchase Accounts,"Bill 962 dt 31-10-2026 from Shree Agencies Pvt Ltd, Morbi",207831.82,,207831.82,5195.80,5195.80,,10391.60,218223.00
+31-Oct-2026,Purchase,KDA/26-27/ASM-10,Kothari Desai & Associates,24NXTFK5821J1ZB,Accounting & Professional Fees,Indirect Expenses,"Bill KDA/26-27/ASM-10 dt 31-10-2026 from Kothari Desai & Associates, Ahmedabad",6000.00,,6000.00,540.00,540.00,,1080.00,7080.00

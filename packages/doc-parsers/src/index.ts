@@ -45,4 +45,5 @@ export {
   parseGlRows, filterPurchaseRows, filterSalesRows, filterPaymentRows,
   effectiveAmount, sumAmount, normaliseName, nameSimilarity, normalizeInvoiceNo,
 } from "./reconciliation/gl-utils";
-export { parseNum, parseIndianDate } from "./coerce";
+export { parseNum, parseIndianDate, calendarDate, calendarDay, dayNumber } from "./coerce";
+export type { CalendarDate } from "./coerce";

@@ -12,15 +12,8 @@ const PG_TYPE_MAP: Record<string, string> = {
   boolean:     "BOOLEAN",
 };
 
-/** Sanitise org/file IDs to safe PostgreSQL identifier characters. */
-function safeId(id: string): string {
-  return id.replace(/[^a-z0-9]/gi, "_").toLowerCase().slice(0, 40);
-}
-
-/** Build a deterministic table name for an upload. */
-export function buildTableName(orgId: string, fileId: string): string {
-  return `upload_${safeId(orgId)}_${safeId(fileId)}`;
-}
+import { buildTableName, orgTablePrefix } from "./table-name";
+export { buildTableName } from "./table-name";
 
 /**
  * Create a PostgreSQL table from the confirmed column mapping and insert rows.
@@ -176,14 +169,13 @@ export async function createNativeTable(
 }
 
 export async function dropTempTable(tableName: string): Promise<void> {
-  const safe = `upload_${tableName.replace(/[^a-z0-9_]/gi, "")}`.slice(0, 63);
   // Only drop tables with our prefix to be safe
   if (!tableName.startsWith("upload_")) return;
   await prisma.$executeRawUnsafe(`DROP TABLE IF EXISTS "${tableName}"`);
 }
 
 export async function listOrgTables(orgId: string): Promise<string[]> {
-  const prefix = `upload_${safeId(orgId)}_`;
+  const prefix = orgTablePrefix(orgId);
   const rows = await prisma.$queryRawUnsafe<Array<{ tablename: string }>>(
     `SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename LIKE $1`,
     `${prefix}%`

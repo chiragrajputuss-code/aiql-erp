@@ -19,6 +19,9 @@ export interface InvestigationPeriod {
   month: number;   // 1–12
   year:  number;   // e.g. 2026
   label: string;   // "MM-YYYY" e.g. "05-2026"
+  // First and last calendar day of the period, the last one included in full.
+  // Days, not instants: read them with calendarDay() from @aiql/doc-parsers and
+  // never compare getTime(), or the result changes with the machine's timezone.
   start: Date;
   end:   Date;
 }

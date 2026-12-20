@@ -341,7 +341,7 @@
   }
 
   // ── Detect and merge ─────────────────────────────────────────────────────
-  function empty() { return { gstin: "", fp: "", b2b: [], b2cl: [], b2cs: [], exp: [], cdnr: [], cdnur: [], hsn: {} }; }
+  function empty() { return { gstin: "", fp: "", b2b: [], b2cl: [], b2cs: [], exp: [], cdnr: [], cdnur: [], hsn: {}, nil: { inv: [] } }; }
 
   function detect(name, text) {
     const n = String(name).toLowerCase(), t = String(text).replace(/^﻿/, "").trimStart();
@@ -384,6 +384,9 @@
       merged.fp = merged.fp || part.fp || "";
       for (const k of ["b2b", "b2cl", "b2cs", "exp", "cdnr", "cdnur"]) merged[k].push(...(part[k] || []));
       for (const [k, rows] of Object.entries(part.hsn || {})) merged.hsn[k] = [...(merged.hsn[k] || []), ...rows];
+      // Table 8 (nil / exempt / non-GST). Offices often export it as its own
+      // file; dropping it brings back a false HSN-vs-documents mismatch.
+      merged.nil.inv.push(...((part.nil && part.nil.inv) || []));
     }
     if (!merged.gstin && home) merged.gstin = String(home).trim().toUpperCase();
     // No GSTIN for the client (a sales register rarely has one): the home state

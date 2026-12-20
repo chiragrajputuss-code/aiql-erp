@@ -91,7 +91,11 @@
 
   function parse(json) {
     const j = typeof json === "string" ? JSON.parse(json) : json;
-    const out = { gstin: j.gstin || "", fp: j.fp || "", b2b: [], b2cl: [], b2cs: [], exp: [], cdnr: [], cdnur: [], hsn: [] };
+    const out = { gstin: j.gstin || "", fp: j.fp || "", b2b: [], b2cl: [], b2cs: [], exp: [], cdnr: [], cdnur: [], hsn: [], nil: [] };
+    // Table 8: nil-rated / exempt / non-GST, one row per supply type.
+    for (const r of (j.nil && j.nil.inv) || []) {
+      out.nil.push({ sply: String(r.sply_ty || "").toUpperCase(), nil: num(r.nil_amt), expt: num(r.expt_amt), ngsup: num(r.ngsup_amt) });
+    }
 
     for (const party of j.b2b || []) {
       for (const inv of party.inv || []) {
@@ -229,6 +233,11 @@
       checkItems(inv.items, inv.inum ? `Invoice ${inv.inum}` : `B2C small (${inv.pos || "state"})`, flag);
     }
     for (const n of p.cdnur) addItems(docsB2C, n.items, noteSign(n.type));
+    // Nil-rated and exempt sales (Table 8) carry no invoices in the JSON, but
+    // their value is in the HSN summary. Leaving them out reports a false
+    // mismatch for any client who sells exempt goods. Non-GST supplies are
+    // not part of the HSN summary, so they stay out.
+    for (const r of p.nil) addItems(/B2B$/.test(r.sply) ? docsB2B : docsB2C, [{ txval: r.nil + r.expt, iamt: 0, camt: 0, samt: 0, csamt: 0 }]);
 
     // HSN lines: invalid codes are the ones the portal ignores.
     const hsnTot = { b2b: zero(), b2c: zero(), all: zero() };
@@ -282,6 +291,34 @@
       cmp("All supplies", docsAll, droppedB2B, hsnTot.all, hsnDropped.all);
     }
 
+    // Sales for the month, as filed. Nil-rated and exempt come from Table 8;
+    // non-GST supplies are reported there too but sit outside the HSN summary.
+    const nilExempt = p.nil.reduce((a, r) => a + r.nil + r.expt, 0);
+    const nonGst = p.nil.reduce((a, r) => a + r.ngsup, 0);
+    const allTxval = docsB2B.txval + docsB2C.txval;
+    const sales = {
+      taxable: round2(allTxval - nilExempt),
+      nilExempt: round2(nilExempt),
+      nonGst: round2(nonGst),
+      total: round2(allTxval + nonGst),
+      tax: round2(docsB2B.tax + docsB2C.tax),
+    };
+    sales.exemptShare = sales.total > 0 ? (sales.nilExempt + sales.nonGst) / sales.total : 0;
+
+    // Turnover hint: the HSN digit rule depends on LAST year's turnover, which
+    // this file does not contain. If this month alone, times twelve, is over
+    // ₹5 crore while the 4-digit rule is chosen, the CA should confirm it.
+    let turnoverHint = null;
+    const yearlyGuess = sales.total * 12;
+    const short = p.hsn.filter((r) => String(r.hsn ?? "").trim().replace(/\D/g, "").length < 6);
+    if (minDigits < 6 && yearlyGuess > 5e7 && short.length) {
+      turnoverHint = {
+        monthly: sales.total, yearly: round2(yearlyGuess),
+        shortLines: short.length, shortCodes: [...new Set(short.map((r) => String(r.hsn ?? "").trim()))],
+        shortTxval: round2(short.reduce((a, r) => a + r.txval, 0)),
+      };
+    }
+
     const dropped = issues.filter((i) => i.dropped);
     const sumOf = (list) => ({ count: list.length, ...r2(list.reduce((a, i) => ({ txval: a.txval + i.txval, tax: a.tax + i.tax }), zero())) });
     return {
@@ -298,6 +335,8 @@
       droppedBills: sumOf(dropped.filter((i) => i.kind !== "hsn")),
       droppedHsn: sumOf(dropped.filter((i) => i.kind === "hsn")),
       totals: rows,
+      sales,
+      turnoverHint,
       buyerGstins: [...buyers.entries()].map(([g, v]) => ({ gstin: g, txval: round2(v.txval), invoices: v.invoices, formatOk: checkGstin(g).ok })),
       tolerance: TOL,
     };
@@ -357,6 +396,66 @@
     }
   }
 
+  // ── Credit position ──────────────────────────────────────────────────────
+  // The GSTR-1 gives this month's output tax. With the opening credit balance
+  // and this month's ITC (from the CA's computation sheet), it shows whether
+  // credit is being used up or piling up. Totals only: the IGST/CGST/SGST
+  // set-off order is not modelled, so "used" is the simple upper bound.
+  // fp: "MMYYYY". exemptShare: 0..1 share of exempt + nil + non-GST sales.
+  function creditView({ opening, itc, outputTax, exemptShare = 0, fp = "" }) {
+    const o = num(opening), i = num(itc), t = num(outputTax);
+    const available = o + i;
+    const used = Math.min(available, t);
+    const cash = round2(Math.max(0, t - available));
+    const closing = available - used;
+    const growth = closing - o; // = itc - used
+    const m = /^\d{6}$/.test(fp) ? parseInt(fp.slice(0, 2), 10) : null;
+    // Months left in the financial year after this one (FY ends in March).
+    const monthsLeft = m == null ? null : (m >= 4 ? 12 - m + 3 : 3 - m);
+    const fyEndYear = m == null ? null : parseInt(fp.slice(2), 10) + (m >= 4 ? 1 : 0);
+    const monthsCovered = t > 0 ? closing / t : null;
+    const projected = monthsLeft == null || growth <= 0 ? null : round2(closing + growth * monthsLeft);
+    const share = Math.max(0, Math.min(1, num(exemptShare)));
+    // Rule 42 style reversal applies to credit on inputs used for BOTH taxable
+    // and exempt sales. Without knowing which purchases those are, the most it
+    // could be is this month's ITC times the exempt share. A ceiling, not a figure.
+    const commonCeiling = share > 0 ? round2(i * share) : 0;
+    const reasons = [];
+    if (growth > 0 && share >= 0.2) reasons.push("exempt");
+    if (monthsCovered != null && monthsCovered >= 6) reasons.push("months");
+    if (growth > 0 && t > 0 && growth >= t) reasons.push("fast");
+    return {
+      opening: round2(o), itc: round2(i), outputTax: round2(t), used: round2(used), cash,
+      closing: round2(closing), growth: round2(growth),
+      monthsCovered: monthsCovered == null ? null : Math.round(monthsCovered * 10) / 10,
+      monthsLeft, fyEndYear, projected,
+      exemptShare: share, commonCeiling,
+      worthALook: reasons.length > 0, reasons,
+    };
+  }
+
+  // What the department's systems compare for a GSTR-1, and where this file
+  // stands on each. status: ok | check | warn | need (needs another document).
+  // Only facts the checker can see: it never says "no notice will come".
+  function departmentView(r, credit) {
+    const out = [];
+    const gapAsFiled = r.totals.reduce((a, t) => a + Math.abs(t.diffAsFiled.txval), 0);
+    const gapAfter = r.totals.reduce((a, t) => a + Math.abs(t.diffAfterPortal.txval), 0);
+    out.push({ key: "bills_vs_hsn", status: gapAsFiled <= r.tolerance && gapAfter <= r.tolerance ? "ok" : "warn", gap: round2(Math.max(gapAsFiled, gapAfter)) });
+    const badBuyers = r.buyerGstins.filter((b) => !b.formatOk).length;
+    out.push({ key: "buyer_gstin", status: badBuyers ? "warn" : "ok", buyers: r.buyerGstins.length, bad: badBuyers });
+    const hsnBad = r.issues.filter((i) => i.kind === "hsn").length;
+    out.push({ key: "hsn_digits", status: hsnBad ? "warn" : r.turnoverHint ? "check" : "ok", lines: r.counts.hsnLines, bad: hsnBad, hint: r.turnoverHint });
+    if (credit) {
+      out.push({ key: "credit", status: credit.worthALook ? "check" : "ok", credit });
+    } else if (r.sales && r.sales.exemptShare >= 0.2) {
+      out.push({ key: "credit", status: "need", exemptShare: r.sales.exemptShare });
+    }
+    out.push({ key: "gstr1_vs_3b", status: "need" });
+    out.push({ key: "gstr2b_vs_books", status: "need" });
+    return out;
+  }
+
   // Problem list as CSV for Excel. A BOM makes Excel read ₹ and Hindi text right.
   function toCsv(result) {
     const cell = (v) => {
@@ -392,7 +491,7 @@
     return set;
   }
 
-  const api = { toCsv, dayNum, officialDesc, loadMaster, checkGstin, gstinCheckChar, checkHsn, parse, analyse, KNOWN_RATES };
+  const api = { creditView, departmentView, toCsv, dayNum, officialDesc, loadMaster, checkGstin, gstinCheckChar, checkHsn, parse, analyse, KNOWN_RATES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GSTR1Check = api;
 })(typeof window !== "undefined" ? window : globalThis);

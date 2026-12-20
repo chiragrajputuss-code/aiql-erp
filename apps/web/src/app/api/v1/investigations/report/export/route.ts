@@ -3,10 +3,15 @@ import { validateRequest } from "@/lib/auth";
 import { prisma } from "@aiql/db";
 import { buildAuditPdf, type AuditFindingInput } from "@/lib/audit-report-pdf";
 import { computeLedger } from "@/lib/investigations/ledger";
+import { findLatestPeriodRunId } from "../../_lib/current-run";
 
-// GET /api/v1/investigations/report/export
-// Renders the latest CURRENT investigation run as the client-facing
-// "Financial Health Check" PDF — the deliverable a CA forwards after a run.
+// GET /api/v1/investigations/report/export?runId=&connectionId=
+// Renders one investigation run as the client-facing "Financial Health Check"
+// PDF — the deliverable a CA forwards after a run. Which run, mirroring
+// /api/v1/investigations/report so the PDF is always the report on screen:
+//   ?runId=        — that exact run (the page passes the run it is showing).
+//   ?connectionId= — the CURRENT run for the client's latest MONTH.
+//   (neither)      — the most recently started CURRENT run for the org.
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -34,28 +39,46 @@ export async function GET(req: NextRequest) {
   const { user } = await validateRequest();
   if (!user) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
 
-  const connectionId = new URL(req.url).searchParams.get("connectionId");
-  if (connectionId) {
+  const params       = new URL(req.url).searchParams;
+  const runId        = params.get("runId");
+  const connectionId = params.get("connectionId");
+
+  // Resolve which run to render. Every path is scoped to user.orgId, so a
+  // run or connection belonging to another org 404s.
+  let targetRunId: string | null = runId;
+  if (!runId && connectionId) {
     const owned = await prisma.erpConnection.findFirst({
       where:  { id: connectionId, orgId: user.orgId },
       select: { id: true },
     });
     if (!owned) return NextResponse.json({ error: "Connection not found" }, { status: 404 });
+    targetRunId = await findLatestPeriodRunId(user.orgId, connectionId);
+    if (!targetRunId) return NextResponse.json({ error: "No investigation has been run yet." }, { status: 404 });
   }
 
   const [run, org] = await Promise.all([
-    prisma.investigationRun.findFirst({
-      where:   { orgId: user.orgId, status: "CURRENT", ...(connectionId ? { connectionId } : {}) },
-      orderBy: { startedAt: "desc" },
-      include: { findings: { orderBy: { createdAt: "asc" } } },
-    }),
+    targetRunId
+      ? prisma.investigationRun.findFirst({
+          where:   { id: targetRunId, orgId: user.orgId },
+          include: { findings: { orderBy: { createdAt: "asc" } } },
+        })
+      : prisma.investigationRun.findFirst({
+          where:   { orgId: user.orgId, status: "CURRENT" },
+          orderBy: { startedAt: "desc" },
+          include: { findings: { orderBy: { createdAt: "asc" } } },
+        }),
     prisma.organisation.findUnique({
       where:  { id: user.orgId },
       select: { name: true, reportBrandName: true, reportBrandContact: true },
     }),
   ]);
 
-  if (!run) return NextResponse.json({ error: "No investigation has been run yet." }, { status: 404 });
+  if (!run) {
+    return NextResponse.json(
+      { error: runId ? "Run not found" : "No investigation has been run yet." },
+      { status: 404 },
+    );
+  }
 
   // "Prepared for" is the CLIENT (the connection's book), not the firm — the
   // firm is the preparer. An org-wide legacy run has no connection; the line

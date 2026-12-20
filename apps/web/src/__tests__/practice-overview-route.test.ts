@@ -3,8 +3,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const { mockPrisma } = vi.hoisted(() => ({
   mockPrisma: {
     erpConnection:        { findMany: vi.fn() },
+    investigationRun:     { findMany: vi.fn() },
     investigationFinding: { groupBy: vi.fn() },
-    $queryRaw:            vi.fn(),
   },
 }));
 
@@ -24,9 +24,11 @@ function req(url = "http://localhost/api/v1/practice/overview") {
 beforeEach(() => {
   vi.clearAllMocks();
   validateRequestMock.mockResolvedValue(AUTH);
-  mockPrisma.$queryRaw.mockResolvedValue([]);
+  mockPrisma.investigationRun.findMany.mockResolvedValue([]);
   mockPrisma.investigationFinding.groupBy.mockResolvedValue([]);
 });
+
+const GL = { documentType: "GL", periodStart: null, periodEnd: null };
 
 describe("GET /api/v1/practice/overview", () => {
   it("401s when unauthenticated", async () => {
@@ -84,7 +86,7 @@ describe("GET /api/v1/practice/overview", () => {
         workspaceDocuments: [],
       })),
     );
-    mockPrisma.$queryRaw.mockResolvedValue(
+    mockPrisma.investigationRun.findMany.mockResolvedValue(
       Array.from({ length: 50 }, (_, i) => ({
         id: `run-${i}`, connectionId: `c-${i}`, period: "05-2026", startedAt: new Date(),
         healthScore: 80, totalImpactRs: i * 100, criticalCount: i % 3, warningCount: 0, opportunityCount: 0,
@@ -93,7 +95,7 @@ describe("GET /api/v1/practice/overview", () => {
 
     await GET(req());
     expect(mockPrisma.erpConnection.findMany).toHaveBeenCalledTimes(1);
-    expect(mockPrisma.$queryRaw).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.investigationRun.findMany).toHaveBeenCalledTimes(1);
     expect(mockPrisma.investigationFinding.groupBy).toHaveBeenCalledTimes(1);
   });
 
@@ -103,7 +105,7 @@ describe("GET /api/v1/practice/overview", () => {
       { id: "b", displayName: "B", uploadedFile: { documentType: "GL", periodStart: null, periodEnd: null }, workspaceDocuments: [] },
       { id: "c", displayName: "C", uploadedFile: { documentType: "GL", periodStart: null, periodEnd: null }, workspaceDocuments: [] },
     ]);
-    mockPrisma.$queryRaw.mockResolvedValue([
+    mockPrisma.investigationRun.findMany.mockResolvedValue([
       { id: "r-a", connectionId: "a", period: "05-2026", startedAt: new Date(), healthScore: 90, totalImpactRs: 1000, criticalCount: 0, warningCount: 0, opportunityCount: 0 },
       { id: "r-b", connectionId: "b", period: "05-2026", startedAt: new Date(), healthScore: 60, totalImpactRs: 5000, criticalCount: 2, warningCount: 0, opportunityCount: 0 },
       { id: "r-c", connectionId: "c", period: "05-2026", startedAt: new Date(), healthScore: 60, totalImpactRs: 9000, criticalCount: 2, warningCount: 0, opportunityCount: 0 },
@@ -119,7 +121,7 @@ describe("GET /api/v1/practice/overview", () => {
       { id: "a", displayName: "A", uploadedFile: { documentType: "GL", periodStart: null, periodEnd: null }, workspaceDocuments: [] },
       { id: "b", displayName: "B", uploadedFile: { documentType: "GL", periodStart: null, periodEnd: null }, workspaceDocuments: [] },
     ]);
-    mockPrisma.$queryRaw.mockResolvedValue([
+    mockPrisma.investigationRun.findMany.mockResolvedValue([
       { id: "r-a", connectionId: "a", period: "05-2026", startedAt: new Date(), healthScore: 90, totalImpactRs: 1000, criticalCount: 0, warningCount: 0, opportunityCount: 0 },
     ]);
 
@@ -129,6 +131,78 @@ describe("GET /api/v1/practice/overview", () => {
     const b = body.clients.find((c: { connectionId: string }) => c.connectionId === "b");
     expect(b.lastRunAt).toBeNull();
     expect(b.openFindingsCount).toBe(0);
+  });
+
+  // A CA can run any month of a ledger in any order. The row is the client's
+  // latest MONTH, not whichever run was made most recently.
+  describe("which run a client's row shows", () => {
+    const OCT = { id: "r-oct", connectionId: "a", period: "10-2026", startedAt: new Date("2026-11-10T00:00:00Z"), healthScore: 40, totalImpactRs: 90000, criticalCount: 3, warningCount: 1, opportunityCount: 0 };
+    const AUG = { id: "r-aug", connectionId: "a", period: "08-2026", startedAt: new Date("2026-12-19T00:00:00Z"), healthScore: 95, totalImpactRs: 500,   criticalCount: 0, warningCount: 0, opportunityCount: 0 };
+
+    it("running August AFTER October leaves the row on October (its counts, its ₹, its date)", async () => {
+      mockPrisma.erpConnection.findMany.mockResolvedValue([{ id: "a", displayName: "A", uploadedFile: GL, workspaceDocuments: [] }]);
+      mockPrisma.investigationRun.findMany.mockResolvedValue([AUG, OCT]); // August was made more recently
+      mockPrisma.investigationFinding.groupBy.mockResolvedValue([
+        { runId: "r-oct", _count: { _all: 4 } },
+        { runId: "r-aug", _count: { _all: 0 } },
+      ]);
+
+      const res = await GET(req());
+      const body = await res.json();
+      expect(body.clients).toHaveLength(1);
+      expect(body.clients[0]).toMatchObject({
+        connectionId: "a", period: "10-2026", lastRunAt: "2026-11-10T00:00:00.000Z",
+        criticalCount: 3, warningCount: 1, totalImpactRs: 90000, healthScore: 40, openFindingsCount: 4,
+      });
+      // The firm-wide total counts October's ₹ once, and nothing from August.
+      expect(body.summary.totalAtRiskRs).toBe(90000);
+    });
+
+    it("counts open findings only for the chosen (latest month) runs", async () => {
+      mockPrisma.erpConnection.findMany.mockResolvedValue([{ id: "a", displayName: "A", uploadedFile: GL, workspaceDocuments: [] }]);
+      mockPrisma.investigationRun.findMany.mockResolvedValue([AUG, OCT]);
+      await GET(req());
+      expect(mockPrisma.investigationFinding.groupBy).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { runId: { in: ["r-oct"] }, status: "open" } }),
+      );
+    });
+
+    it("orders months by time across a year boundary (12-2025 is before 02-2026)", async () => {
+      mockPrisma.erpConnection.findMany.mockResolvedValue([{ id: "a", displayName: "A", uploadedFile: GL, workspaceDocuments: [] }]);
+      mockPrisma.investigationRun.findMany.mockResolvedValue([
+        { ...OCT, id: "r-dec-25", period: "12-2025", startedAt: new Date("2026-03-01T00:00:00Z") },
+        { ...OCT, id: "r-feb-26", period: "02-2026", startedAt: new Date("2026-02-20T00:00:00Z") },
+      ]);
+      const body = await (await GET(req())).json();
+      expect(body.clients[0].period).toBe("02-2026");
+    });
+
+    it("keeps each client's row to that client's own runs", async () => {
+      mockPrisma.erpConnection.findMany.mockResolvedValue([
+        { id: "a", displayName: "A", uploadedFile: GL, workspaceDocuments: [] },
+        { id: "b", displayName: "B", uploadedFile: GL, workspaceDocuments: [] },
+      ]);
+      mockPrisma.investigationRun.findMany.mockResolvedValue([
+        OCT,
+        { ...AUG, id: "r-b-aug", connectionId: "b" }, // B has only ever been run for August
+      ]);
+      const body = await (await GET(req())).json();
+      const a = body.clients.find((c: { connectionId: string }) => c.connectionId === "a");
+      const b = body.clients.find((c: { connectionId: string }) => c.connectionId === "b");
+      expect(a.period).toBe("10-2026");
+      expect(b.period).toBe("08-2026");
+    });
+
+    it("asks only for CURRENT runs of this org's client books", async () => {
+      mockPrisma.erpConnection.findMany.mockResolvedValue([
+        { id: "a",    displayName: "A",        uploadedFile: GL, workspaceDocuments: [] },
+        { id: "c-2b", displayName: "Stray 2B", uploadedFile: { documentType: "GSTR_2B", periodStart: null, periodEnd: null }, workspaceDocuments: [] },
+      ]);
+      await GET(req());
+      expect(mockPrisma.investigationRun.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { orgId: "org-1", status: "CURRENT", connectionId: { in: ["a"] } } }),
+      );
+    });
   });
 
   it("caps limit at 50 regardless of a larger requested value", async () => {

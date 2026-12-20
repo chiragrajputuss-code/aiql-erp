@@ -2,15 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import { validateRequest } from "@/lib/auth";
 import { prisma } from "@aiql/db";
 import { computeLedger } from "@/lib/investigations/ledger";
+import { findLatestPeriodRunId } from "../_lib/current-run";
 
 // Returns one investigation run, shaped as the Investigation Report (JSON
 // fields parsed back to objects). Three ways to select which run:
 //   ?runId=        — that exact run, CURRENT or SUPERSEDED (a period doesn't
 //                    stop existing once a later run supersedes it) — the
 //                    period selector on the investigations page uses this.
-//   ?connectionId= — the latest CURRENT run for that client.
-//   (neither)      — the latest CURRENT run for the org, for backward
-//                    compatibility with the legacy single-business path.
+//   ?connectionId= — that client's current state: the CURRENT run for the
+//                    latest MONTH it has been run for. Not the run created
+//                    most recently, so running August after October still
+//                    opens on October (the Practice overview picks the same
+//                    run, so its "View" link lands on the row it described).
+//   (neither)      — the most recently started CURRENT run for the org, for
+//                    backward compatibility with the legacy single-business
+//                    path (unchanged).
 // Every path verifies the run/connection belongs to user.orgId before
 // returning anything — a run belonging to another org 404s, same as an
 // unowned connectionId. Returns { run: null } if nothing has been run yet
@@ -39,11 +45,21 @@ export async function GET(req: NextRequest) {
       if (!owned) return NextResponse.json({ error: "Connection not found" }, { status: 404 });
     }
 
-    run = await prisma.investigationRun.findFirst({
-      where:   { orgId: user.orgId, status: "CURRENT", ...(connectionId ? { connectionId } : {}) },
-      orderBy: { startedAt: "desc" },
-      include: { findings: { orderBy: { createdAt: "asc" } } },
-    });
+    if (connectionId) {
+      const latestId = await findLatestPeriodRunId(user.orgId, connectionId);
+      run = latestId
+        ? await prisma.investigationRun.findFirst({
+            where:   { id: latestId, orgId: user.orgId },
+            include: { findings: { orderBy: { createdAt: "asc" } } },
+          })
+        : null;
+    } else {
+      run = await prisma.investigationRun.findFirst({
+        where:   { orgId: user.orgId, status: "CURRENT" },
+        orderBy: { startedAt: "desc" },
+        include: { findings: { orderBy: { createdAt: "asc" } } },
+      });
+    }
     if (!run) return NextResponse.json({ run: null });
   }
 

@@ -6,9 +6,13 @@ import { Building2, Loader2, AlertCircle, ArrowUpDown, Search } from "lucide-rea
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatPeriodShort } from "@/lib/investigations/periods";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+// A row describes the client's latest MONTH that has been checked, not the
+// run made most recently: `period` is that month ("MM-YYYY") and `lastRunAt`
+// is when it was checked. Checking an older month later does not change it.
 interface ClientRow {
   connectionId:      string;
   clientName:        string;
@@ -179,6 +183,7 @@ export default function PracticePage() {
                           <p className="font-medium text-slate-900 truncate">{c.clientName}</p>
                           <p className={`text-xs mt-0.5 ${neverRun ? "text-slate-400" : stale ? "text-amber-600" : "text-slate-500"}`}>
                             {formatLastRun(c.lastRunAt)}
+                            {!neverRun && c.period && ` · for ${formatPeriodShort(c.period)}`}
                             {stale && !neverRun && " · stale"}
                           </p>
                           {!c.hasGstr2b && (
@@ -251,6 +256,10 @@ export default function PracticePage() {
                           </span>
                           {stale && !neverRun && (
                             <Badge className="ml-2 text-[10px] bg-amber-100 text-amber-700 border-amber-200">stale</Badge>
+                          )}
+                          {/* Which month these counts and ₹ are for. */}
+                          {!neverRun && c.period && (
+                            <p className="text-[11px] text-slate-400 mt-0.5">for {formatPeriodShort(c.period)}</p>
                           )}
                         </td>
                         <td className="px-3 py-3 text-center">

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateRequest } from "@/lib/auth";
 import { prisma } from "@aiql/db";
-import { parseExcel, parseCsv, mapColumn, shouldSkipColumn, dropTempTable } from "@aiql/erp-connectors";
+import {
+  parseExcelUpload, parseCsv, mapColumn, shouldSkipColumn, dropTempTable, Gstr2bLayoutError,
+} from "@aiql/erp-connectors";
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
   const { user } = await validateRequest();
@@ -19,14 +21,31 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   const file = form.get("file") as File | null;
   if (!file) return NextResponse.json({ error: "No file provided" }, { status: 400 });
 
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  // A GST-portal GSTR-2B workbook is flattened by its own reader; any other
+  // Excel file is read exactly as before. A 2B that cannot be read safely is
+  // refused here, BEFORE the existing table is dropped, so a bad re-upload
+  // does not cost the user the data they already had.
+  let parsed;
+  try {
+    parsed = ext === "csv" || ext === "tsv" ? parseCsv(buffer) : parseExcelUpload(buffer);
+  } catch (e) {
+    if (!(e instanceof Gstr2bLayoutError)) throw e;
+    return NextResponse.json({
+      error:        `This looks like a GSTR-2B from the GST portal, but it could not be read safely. ${e.message}`,
+      code:         e.code,
+      sheet:        e.sheet,
+      missing:      e.missing,
+      headingsSeen: e.headingsSeen,
+    }, { status: 422 });
+  }
+
   // Drop old temp table
   if (connection.uploadedFile?.tableName) {
     await dropTempTable(connection.uploadedFile.tableName).catch(() => {});
   }
-
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const parsed = ext === "csv" || ext === "tsv" ? parseCsv(buffer) : parseExcel(buffer);
 
   const sampleSize = Math.min(parsed.rows.length, 100);
   const detectedMappings = parsed.headers.map((header: string) => {
@@ -51,5 +70,8 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     },
   });
 
-  return NextResponse.json({ connectionId: params.id, detectedMappings, preview: parsed.rows.slice(0, 5), rowCount: parsed.rowCount });
+  return NextResponse.json({
+    connectionId: params.id, detectedMappings, preview: parsed.rows.slice(0, 5), rowCount: parsed.rowCount,
+    ...(parsed.recognisedLayout === "GSTR_2B_PORTAL" ? { notes: parsed.notes ?? [], gstr2b: parsed.gstr2b } : {}),
+  });
 }

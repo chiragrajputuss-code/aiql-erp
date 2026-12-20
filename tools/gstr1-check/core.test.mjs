@@ -111,3 +111,96 @@ test("CSV export: dropped problems first, Excel-safe quoting", () => {
   assert.ok(lines.length > 5);
   assert.match(csv, /"[^"]*,[^"]*"/, "fields with commas are quoted");
 });
+
+test("nil-rated and exempt sales (Table 8) count toward document totals, no false mismatch", () => {
+  const json = {
+    gstin: "27AAPFU0939F1ZV", fp: "112026",
+    b2b: [{ ctin: "29AAPFU0939F1ZT", inv: [{ inum: "1", idt: "02-11-2026", val: 1050, pos: "29", inv_typ: "R",
+      itms: [{ num: 1, itm_det: { txval: 1000, rt: 5, iamt: 50, camt: 0, samt: 0, csamt: 0 } }] }] }],
+    b2cs: [{ typ: "OE", sply_ty: "INTRA", rt: 5, pos: "27", txval: 200, camt: 5, samt: 5, csamt: 0 }],
+    nil: { inv: [
+      { sply_ty: "INTRAB2B", nil_amt: 0, expt_amt: 3000, ngsup_amt: 0 },
+      { sply_ty: "INTRAB2C", nil_amt: 400, expt_amt: 600, ngsup_amt: 999 },
+    ] },
+    hsn: {
+      hsn_b2b: [{ num: 1, hsn_sc: "1902", txval: 1000, rt: 5, iamt: 50, camt: 0, samt: 0, csamt: 0, uqc: "KGS", qty: 1 },
+                { num: 2, hsn_sc: "1103", txval: 3000, rt: 0, iamt: 0, camt: 0, samt: 0, csamt: 0, uqc: "BAG", qty: 1 }],
+      hsn_b2c: [{ num: 1, hsn_sc: "1902", txval: 200, rt: 5, iamt: 0, camt: 5, samt: 5, csamt: 0, uqc: "KGS", qty: 1 },
+                { num: 2, hsn_sc: "1103", txval: 1000, rt: 0, iamt: 0, camt: 0, samt: 0, csamt: 0, uqc: "BAG", qty: 1 }],
+    },
+  };
+  const r = C.analyse(json);
+  for (const t of r.totals) assert.deepEqual(t.diffAsFiled, { txval: 0, tax: 0 }, t.label);
+});
+
+// Made-up figures shaped like a food trader with mostly exempt sales.
+const bigMonth = () => ({
+  gstin: "27AAPFU0939F1ZV", fp: "112026",
+  b2b: [{ ctin: "29AAPFU0939F1ZR", inv: [{ inum: "7", idt: "05-11-2026", val: 10500000, pos: "29", inv_typ: "R",
+    itms: [{ num: 1, itm_det: { txval: 10000000, rt: 5, iamt: 500000, camt: 0, samt: 0, csamt: 0 } }] }] }],
+  nil: { inv: [{ sply_ty: "INTRAB2B", nil_amt: 0, expt_amt: 40000000, ngsup_amt: 0 }] },
+  hsn: { hsn_b2b: [
+    { num: 1, hsn_sc: "1902", txval: 10000000, rt: 5, iamt: 500000, camt: 0, samt: 0, csamt: 0, uqc: "KGS", qty: 1 },
+    { num: 2, hsn_sc: "110100", txval: 40000000, rt: 0, iamt: 0, camt: 0, samt: 0, csamt: 0, uqc: "KGS", qty: 1 },
+  ] },
+});
+
+test("sales split: taxable, exempt and the exempt share come from the filed return", () => {
+  const r = C.analyse(bigMonth());
+  assert.equal(r.sales.taxable, 10000000);
+  assert.equal(r.sales.nilExempt, 40000000);
+  assert.equal(r.sales.tax, 500000);
+  assert.equal(r.sales.exemptShare, 0.8);
+});
+
+test("turnover hint: a month that implies over ₹5 crore a year asks to confirm 4-digit HSN lines", () => {
+  const r = C.analyse(bigMonth(), { minDigits: 4 });
+  assert.ok(r.turnoverHint, "hint expected");
+  assert.equal(r.turnoverHint.shortLines, 1);
+  assert.deepEqual(r.turnoverHint.shortCodes, ["1902"]);
+  assert.equal(r.issues.filter((i) => i.kind === "hsn").length, 0, "a hint is not a dropped line");
+  assert.equal(C.analyse(bigMonth(), { minDigits: 6 }).turnoverHint, null, "no hint once 6 digits is chosen");
+  const small = bigMonth(); small.nil.inv[0].expt_amt = 0; small.hsn.hsn_b2b.pop();
+  small.b2b[0].inv[0].itms[0].itm_det.txval = 100000; small.hsn.hsn_b2b[0].txval = 100000;
+  small.b2b[0].inv[0].itms[0].itm_det.iamt = 5000; small.hsn.hsn_b2b[0].iamt = 5000;
+  assert.equal(C.analyse(small).turnoverHint, null, "small month, no hint");
+});
+
+test("credit view: opening + new credit - tax used = closing, growth, months covered, year-end projection", () => {
+  const c = C.creditView({ opening: 300000, itc: 200000, outputTax: 50000, exemptShare: 0.8, fp: "112026" });
+  assert.equal(c.used, 50000);
+  assert.equal(c.cash, 0);
+  assert.equal(c.closing, 450000);
+  assert.equal(c.growth, 150000);
+  assert.equal(c.monthsCovered, 9);
+  assert.equal(c.monthsLeft, 4, "Dec, Jan, Feb, Mar");
+  assert.equal(c.fyEndYear, 2027);
+  assert.equal(c.projected, 1050000);
+  assert.equal(c.commonCeiling, 160000, "ceiling = this month's ITC x exempt share");
+  assert.equal(c.worthALook, true);
+  assert.deepEqual(c.reasons.sort(), ["exempt", "fast", "months"]);
+});
+
+test("credit view: tax larger than credit is paid in cash, nothing piles up", () => {
+  const c = C.creditView({ opening: 10000, itc: 20000, outputTax: 50000, fp: "022027" });
+  assert.equal(c.used, 30000);
+  assert.equal(c.cash, 20000);
+  assert.equal(c.closing, 0);
+  assert.equal(c.projected, null);
+  assert.equal(c.monthsLeft, 1, "only March left");
+  assert.equal(c.fyEndYear, 2027);
+  assert.equal(c.worthALook, false);
+});
+
+test("department view: never claims what it cannot see", () => {
+  const r = C.analyse(bigMonth());
+  const rows = C.departmentView(r, null);
+  const by = Object.fromEntries(rows.map((x) => [x.key, x.status]));
+  assert.equal(by.bills_vs_hsn, "ok");
+  assert.equal(by.hsn_digits, "check");
+  assert.equal(by.credit, "need", "exempt-heavy month without credit figures asks for them");
+  assert.equal(by.gstr1_vs_3b, "need");
+  assert.equal(by.gstr2b_vs_books, "need");
+  const withCredit = C.departmentView(r, C.creditView({ opening: 1, itc: 100, outputTax: 500000, fp: r.period }));
+  assert.equal(withCredit.find((x) => x.key === "credit").status, "ok");
+});

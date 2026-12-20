@@ -10,6 +10,10 @@ function fyToRange(fy: number): { start: Date; end: Date } {
   };
 }
 
+function monthRange(year: number, month: number, hint: string): FilenameMatch {
+  return { start: new Date(year, month - 1, 1), end: new Date(year, month, 0), hint };
+}
+
 // Quarter within Indian FY (Q1=Apr-Jun, Q2=Jul-Sep, Q3=Oct-Dec, Q4=Jan-Mar)
 function fyQuarterToRange(fy: number, q: number): { start: Date; end: Date } {
   const months: [number, number][] = [
@@ -36,6 +40,13 @@ interface FilenameMatch {
 }
 
 const FY_PATTERNS: Array<{ re: RegExp; extract: (m: RegExpMatchArray) => FilenameMatch | null }> = [
+  // GST portal downloads: "<MMYYYY>_<GSTIN>_GSTR2B_<date>", "<GSTIN>_<MMYYYY>_R2A".
+  // One month, checked first: otherwise
+  // "102026_27..." (October 2026, a Maharashtra GSTIN) reads as FY 2026-27.
+  {
+    re: /(?<![0-9])(0[1-9]|1[0-2])(20\d{2})(?![0-9])(?=[_\-\s.]|$)/,
+    extract: (m) => monthRange(parseInt(m[2], 10), parseInt(m[1], 10), m[0]),
+  },
   // "FY25", "FY2025", "FY 25", "FY-25"
   {
     re: /FY[\s\-_]?(\d{2,4})/i,
@@ -69,7 +80,7 @@ const FY_PATTERNS: Array<{ re: RegExp; extract: (m: RegExpMatchArray) => Filenam
   },
   // "2024-25" or "2024-2025"
   {
-    re: /(\d{4})[\-_](\d{2,4})/,
+    re: /(?<![0-9])(\d{4})[\-_](\d{2,4})(?![0-9])/,
     extract: (m) => {
       const startY = parseInt(m[1], 10);
       const raw2   = parseInt(m[2], 10);
@@ -80,6 +91,15 @@ const FY_PATTERNS: Array<{ re: RegExp; extract: (m: RegExpMatchArray) => Filenam
         end:   new Date(endY, 2, 31),
         hint:  m[0],
       };
+    },
+  },
+  // "NOV-2026", "Oct'2026": a single month, after the year patterns so
+  // "Apr 2024 - Mar 2025" stays a financial year.
+  {
+    re: /(?<![A-Za-z])(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\-_']?(20\d{2})(?![0-9])/i,
+    extract: (m) => {
+      const mon = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[1].toLowerCase()) + 1;
+      return monthRange(parseInt(m[2], 10), mon, m[0]);
     },
   },
 ];
