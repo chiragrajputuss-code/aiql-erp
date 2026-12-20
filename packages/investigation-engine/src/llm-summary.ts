@@ -24,6 +24,9 @@ export interface SummaryDigest {
   opportunityCount: number;
   totalImpactRs:    number;
   topFindings:      { title: string; severity: string; impactRs: number | null }[];
+  // Titles of findings that need no action (timing notes, explained totals).
+  // A month with only these is "checked and noted", never "clean".
+  notes?:           string[];
 }
 
 const SYSTEM_PROMPT = [
@@ -38,6 +41,7 @@ const SYSTEM_PROMPT = [
   "- Lead with what needs attention. Be concise and specific. No greetings, no fluff.",
   "- Amounts are in Indian Rupees; keep the ₹ figures exactly as given.",
   "- Never use em dashes or semicolons. Write short separate sentences instead.",
+  "- Never say the books are clean. If nothing needs action, say so and name what was checked and noted (the notes field).",
 ].join("\n");
 
 // House style for everything a customer reads: no em dashes. Models still slip
@@ -53,8 +57,11 @@ export function cleanModelText(text: string): string {
 }
 
 export function buildDeterministicSummary(d: SummaryDigest): string {
+  const notes = d.notes ?? [];
   if (d.criticalCount === 0 && d.warningCount === 0 && d.opportunityCount === 0) {
-    return `No issues found for ${d.period}. Your books look clean across the checks we ran.`;
+    return notes.length
+      ? `Nothing needs action for ${d.period}. Checked and noted: ${notes.map((n) => n.replace(/\.$/, "")).join(". ")}.`
+      : `Nothing needs action for ${d.period} from the checks we ran.`;
   }
   const parts: string[] = [];
   if (d.criticalCount > 0) parts.push(`${d.criticalCount} critical issue${d.criticalCount > 1 ? "s" : ""}`);
@@ -94,5 +101,6 @@ export function toDigest(
     .sort((a, b) => (b.impactRs ?? 0) - (a.impactRs ?? 0))
     .slice(0, 5)
     .map((f) => ({ title: f.title, severity: f.severity, impactRs: f.impactRs }));
-  return { period, healthScore, criticalCount, warningCount, opportunityCount, totalImpactRs, topFindings };
+  const notes = findings.filter((f) => f.severity === "info").slice(0, 3).map((f) => f.title);
+  return { period, healthScore, criticalCount, warningCount, opportunityCount, totalImpactRs, topFindings, notes };
 }

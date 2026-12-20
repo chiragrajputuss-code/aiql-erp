@@ -274,7 +274,7 @@ function VendorFollowUps({ drafts }: { drafts: VendorDraft[] }) {
   );
 }
 
-function FindingCard({ f, clientName, periodLabel }: { f: Finding; clientName?: string; periodLabel?: string }) {
+function FindingCard({ f, clientName, periodLabel, runPeriod }: { f: Finding; clientName?: string; periodLabel?: string; runPeriod?: string }) {
   const [open, setOpen] = useState(false);
   const meta = SEV[f.severity];
   const drafts = buildVendorDrafts(f, { clientName, periodLabel });
@@ -292,7 +292,10 @@ function FindingCard({ f, clientName, periodLabel }: { f: Finding; clientName?: 
               )}
               {f.changeStatus === "carried" && f.firstSeenPeriod && (
                 <Badge className="text-[10px] bg-slate-100 text-slate-600 border-slate-200">
-                  CARRIED since {formatPeriodShort(f.firstSeenPeriod)}
+                  {/* Re-running the same month is not "carried": it was simply seen before. */}
+                  {f.firstSeenPeriod === runPeriod
+                    ? "ALSO IN EARLIER RUN"
+                    : `CARRIED since ${formatPeriodShort(f.firstSeenPeriod)}`}
                 </Badge>
               )}
               {f.impactRs !== null && f.impactRs > 0 && (
@@ -901,7 +904,7 @@ export default function InvestigationsPage() {
                 <p className="text-sm text-muted-foreground mt-1">
                   {run.outcomes.some((o) => o.status === "skipped")
                     ? "The checks that ran found nothing, but not every check ran. See the note below."
-                    : "Your books look clean across the checks we ran."}
+                    : "Nothing needs action from the checks we ran."}
                 </p>
               </CardContent>
             </Card>
@@ -913,6 +916,7 @@ export default function InvestigationsPage() {
                   f={f}
                   clientName={clients.find((c) => c.connectionId === run.connectionId)?.displayName}
                   periodLabel={periodToLabel(run.period)}
+                  runPeriod={run.period}
                 />
               ))}
             </div>

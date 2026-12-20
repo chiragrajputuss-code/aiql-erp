@@ -50,7 +50,7 @@ function rupees(n: number): string {
 
 function deterministicSummary(b: BoardBrief): string {
   if (b.risks.length === 0 && b.opportunities.length === 0) {
-    return `For ${b.headline.period}, the books look clean across the checks run. No material risks or opportunities surfaced. Financial health ${b.headline.healthScore}/100.`;
+    return `For ${b.headline.period}, nothing needs a decision from the checks run. No material risks or opportunities surfaced. Financial health ${b.headline.healthScore}/100.`;
   }
   const bits: string[] = [];
   if (b.risks.length) bits.push(`${b.risks.length} item${b.risks.length > 1 ? "s" : ""} need attention (${rupees(b.headline.totalAtRiskRs)} at risk)`);
