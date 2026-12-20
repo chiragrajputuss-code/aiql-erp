@@ -84,7 +84,7 @@ export default async function ConnectionsPage() {
                   {isFile && conn.uploadedFile && (
                     <div className="text-xs text-muted-foreground space-y-0.5">
                       <p>{conn.uploadedFile.rowCount.toLocaleString()} rows · {conn.uploadedFile.originalName}</p>
-                      <p>Expires {new Date(conn.uploadedFile.expiresAt).toLocaleDateString("en-IN")}</p>
+                      <p>Kept until you delete it</p>
                     </div>
                   )}
                   {conn.schemaCachedAt && (

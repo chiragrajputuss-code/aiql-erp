@@ -732,7 +732,7 @@ export default function LandingPage() {
               </div>
               <h2 className="text-3xl font-bold text-[#1B3A5C] mt-4">Your numbers never leave your control</h2>
               <p className="text-lg text-slate-600 mt-3 leading-relaxed">
-                Vendor names, customer names, invoice references and amounts are masked before any processing begins. The checks run on the protected version, so no AI model ever receives your real business information. Your data stays in India and is deleted after 90 days.
+                The checks are fixed rules and run without AI. Before any text is sent to an AI model to word a summary, vendor names, customer names and amounts are replaced with tokens. Your files are stored in India, and you can delete them whenever you choose.
               </p>
               <ul className="mt-6 space-y-3">
                 {[

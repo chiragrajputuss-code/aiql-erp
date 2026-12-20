@@ -186,19 +186,19 @@ export const ANSWERS: CuratedAnswer[] = [
     id: "privacy-where-stored", topic: "privacy",
     patterns: [/where is (my|the) data stored/i, /data (location|residency)/i, /stored in india/i],
     question: "Where is my data stored?",
-    answer: "In AWS Mumbai (ap-south-1), isolated per organisation. Your data never leaves India and is never accessible to another firm's account.",
+    answer: "Your files are stored in AWS Mumbai (ap-south-1), isolated per organisation, and are never accessible to another firm's account. When AI words a summary, only masked text (tokens in place of names and amounts) is sent to an AI provider outside India.",
   },
   {
     id: "privacy-ai-sees", topic: "privacy",
     patterns: [/what does the ai( actually)? see/i, /does the ai see (my|real) (data|names)/i],
     question: "What does the AI actually see?",
-    answer: "Never your real vendor names, customer names, references or amounts. Everything sensitive is masked and replaced with tokens before it reaches any AI model. The model reasons over tokens like VENDOR_T001, not your client's actual data, and the token map is held only for the length of that request.",
+    answer: "Not your real vendor names, customer names or amounts. The checks themselves run without AI. Before any text reaches an AI model, the names and amounts we detect are replaced with tokens. The model reasons over tokens like VENDOR_T001, not your client's actual data, and the token map is held only for the length of that request.",
   },
   {
     id: "privacy-how-long-kept", topic: "privacy",
     patterns: [/how long.*(kept|retained|stored)/i, /data retention/i],
     question: "How long is my data kept?",
-    answer: "Uploaded files are retained for 90 days from upload. If you cancel your account, your data is retained for a further 30 days so you can export it, then permanently deleted.",
+    answer: "An uploaded file is kept until you delete it from Connections, which removes it straight away. Automatic deletion after a fixed period is not switched on yet. To have past investigation results deleted too, email privacy@acctqai.com. If you cancel your account, your data is retained for a further 30 days so you can export it, then permanently deleted.",
   },
   {
     id: "privacy-read-only", topic: "privacy",

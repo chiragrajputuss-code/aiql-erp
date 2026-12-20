@@ -93,7 +93,14 @@ export function tokenise(
     for (const amt of amountsSorted) {
       if (map.getToken(amt.originalText)) continue;
       const token = map.addToken("AMOUNT", amt.originalText);
-      working = working.split(amt.originalText).join(token);
+      if (/^-?\d+(?:\.\d+)?$/.test(amt.originalText)) {
+        // A bare number: replace whole numbers only, never digits inside a
+        // longer number or inside a token already written (AMOUNT_T0410675).
+        const esc = amt.originalText.replace(/[.\-]/g, "\\$&");
+        working = working.replace(new RegExp(`(?<![\\w.])${esc}(?![\\d.])`, "g"), token);
+      } else {
+        working = working.split(amt.originalText).join(token);
+      }
       auditLog.push({ original: amt.originalText, token, category: "AMOUNT" });
     }
   }

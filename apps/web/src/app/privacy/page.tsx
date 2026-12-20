@@ -20,7 +20,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function PrivacyPage() {
-  const effectiveDate = "1 June 2026";
+  const effectiveDate = "16 December 2026";
 
   return (
     <div className="min-h-screen bg-white">
@@ -56,19 +56,19 @@ export default function PrivacyPage() {
 
         <Section title="2. How We Use Your Data">
           <p><strong>GL data is used exclusively for analysis you request.</strong> We run data-quality scans and SQL queries on your uploaded data to surface anomalies, generate close tasks, and answer your questions. We do not sell, share, or use your GL data to train any external AI model.</p>
-          <p><strong>PII is masked before any LLM call.</strong> Before your query or GL data reaches a Large Language Model (Groq / Anthropic), our tokeniser replaces vendor names, customer names, and amounts with anonymised tokens (e.g., <code>VENDOR_T001</code>). The raw values are re-injected only in the final response displayed to you. The LLM never receives or stores your actual vendor/customer names.</p>
+          <p><strong>Names and amounts are masked before any LLM call.</strong> The checks themselves are fixed rules and run without AI. AI is used only to word a short summary, and to answer questions you type. Before any text reaches a Large Language Model provider (Groq or Anthropic), our tokeniser replaces the vendor names, customer names and amounts it detects with tokens (e.g., <code>VENDOR_T001</code>, <code>AMOUNT_T002</code>). The real values are put back only in the response shown to you. These providers are located outside India and receive only the masked text.</p>
           <p><strong>Query logs are used for RAG (Retrieval-Augmented Generation).</strong> Successful Q→SQL pairs are stored under your organisation and used as few-shot examples to improve future answers within your account. They are never shared across organisations.</p>
         </Section>
 
         <Section title="3. Data Storage and Security">
-          <p><strong>Location:</strong> All data is stored on Amazon Web Services in the <strong>ap-south-1 (Mumbai) region</strong>, within Indian jurisdiction.</p>
+          <p><strong>Location:</strong> Your files and account data are stored on Amazon Web Services in the <strong>ap-south-1 (Mumbai) region</strong>, within Indian jurisdiction. The only data that leaves India is the masked text described in section 2, sent to an LLM provider for a summary or an answer.</p>
           <p><strong>Encryption:</strong> Data is encrypted at rest (AES-256 via AWS RDS) and in transit (TLS 1.2+). Uploaded GL tables are stored in isolated database schemas per organisation.</p>
           <p><strong>Access controls:</strong> Only your organisation&apos;s users (with valid session tokens) can query your GL data. Our engineering team may access anonymised telemetry for debugging but does not access individual GL tables without explicit support consent.</p>
           <p><strong>Secrets:</strong> API keys you provide for third-party LLMs are encrypted using AWS KMS before storage and decrypted only at call time, in memory.</p>
         </Section>
 
         <Section title="4. Data Retention">
-          <p><strong>Uploaded files:</strong> GL tables are retained for <strong>90 days</strong> from upload, after which they are automatically deleted. You can re-upload to extend this window. You can also delete a connection at any time from Settings → Connections, which immediately drops the GL table.</p>
+          <p><strong>Uploaded files:</strong> An uploaded ledger is kept until you delete it. Deleting the connection from Connections removes the uploaded ledger table immediately. We do not yet delete files automatically after a fixed period. Investigation results (findings and the rows shown as their evidence) are kept so past reports stay available. To have those, or any other file you uploaded, deleted, email <a href="mailto:privacy@acctqai.com" className="text-[#1B3A5C] underline">privacy@acctqai.com</a> and we will delete them within 30 days.</p>
           <p><strong>Query logs:</strong> Retained indefinitely to support your RAG history. You can request deletion via <a href="mailto:privacy@acctqai.com" className="text-[#1B3A5C] underline">privacy@acctqai.com</a>.</p>
           <p><strong>Account data:</strong> Retained until you delete your account. On deletion, all personal data and GL tables are removed within 30 days.</p>
         </Section>

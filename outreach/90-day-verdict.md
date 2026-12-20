@@ -42,7 +42,7 @@ Anything the user feels on 28 Feb does not change the row. Only the numbers do.
 | 29 Nov | 1 (CA 1) | 0 | 0 | 0 | Waiting on CA 1's file; Nandini and Suraj calls pending |
 | 6 Dec | | | | | |
 | 13 Dec | | | | | |
-| 20 Dec | | | | | |
+| 20 Dec | 1 (CA 1) | 0 | 0 | 0 | GSTR-9 peak, CAs busy. Nandini: reminder + Dec field note sent on LinkedIn. CA Praveen Jha (YouTube creator) replied to IMS comment; asked him the April 2027 question. CA uncle message held to 2-3 Jan. Production dry run pending |
 | 27 Dec | | | | | |
 | 3 Jan | | | | | |
 | 10 Jan | | | | | |

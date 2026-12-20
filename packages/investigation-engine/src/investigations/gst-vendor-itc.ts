@@ -210,7 +210,7 @@ function buildUnbookedFinding(gaps: ReconGap[], period: string): Finding | null 
       "Match each GSTR-2B invoice to a purchase bill and confirm it is genuinely yours.",
       "Enter the bill in the books and claim the ITC in GSTR-3B.",
     ],
-    conclusion:   `GSTR-2B shows ${relevant.length} invoice${relevant.length > 1 ? "s" : ""} (${rupees(totalAvailable)} taxable) available for ITC that are not booked in your GL. This credit may be going unclaimed.`,
+    conclusion:   `GSTR-2B shows ${relevant.length} invoice${relevant.length > 1 ? "s" : ""} (${rupees(purchaseValue)} of purchases, ${rupees(totalAvailable)} GST) available for ITC that are not booked in your GL. This credit may be going unclaimed.`,
     resolvesWhen: `The invoices are booked in the GL and the ITC is claimed.`,
     status:       "open",
   };

@@ -31,9 +31,13 @@ export type FilingPattern =
 export interface SupplierFilingProfile {
   supplierGstin: string | null;
   supplierName:  string | null;
-  /** Records that carried a usable filing date. */
+  /**
+   * Distinct return periods with a usable filing date. One GSTR-1 per period,
+   * however many invoices it carried: five bills in one late return are one
+   * late filing, not five.
+   */
   observations:  number;
-  /** How many of those were filed after the 11th. */
+  /** How many of those periods were filed after the due date. */
   lateCount:     number;
   /** Latest day-of-month the supplier was seen filing on. */
   latestFilingDay: number | null;
@@ -45,8 +49,39 @@ export interface SupplierFilingProfile {
   summary:       string;
 }
 
-function isLate(d: Date): boolean {
-  return d.getDate() > GSTR1_DUE_DAY;
+/** "MMYYYY" → { month 1-12, year }, or null when absent or malformed. */
+function parsePeriod(p: string | null): { month: number; year: number } | null {
+  const m = /^(\d{2})(\d{4})$/.exec((p ?? "").trim());
+  if (!m) return null;
+  const month = Number(m[1]), year = Number(m[2]);
+  return month >= 1 && month <= 12 ? { month, year } : null;
+}
+
+/**
+ * Late = filed after the due date of the period the return covers (the 11th
+ * of the following month). When the 2B row carries no period, fall back to
+ * the day of the month, which cannot see a return filed two months late on
+ * the 5th.
+ */
+function isLate(filed: Date, period: string | null): boolean {
+  const p = parsePeriod(period);
+  if (!p) return filed.getDate() > GSTR1_DUE_DAY;
+  const due = new Date(p.year, p.month, GSTR1_DUE_DAY, 23, 59, 59); // month index p.month = the next month
+  return filed.getTime() > due.getTime();
+}
+
+/** One filing event per return period: its key and the first filing date seen. */
+function filingsByPeriod(rows: Gstr2BRow[]): Array<{ period: string | null; filed: Date }> {
+  const byPeriod = new Map<string, { period: string | null; filed: Date }>();
+  for (const r of rows) {
+    if (!(r.supplierFiledDate instanceof Date)) continue;
+    const d = r.supplierFiledDate;
+    // Without a period, a filing month stands in for it.
+    const key = r.supplierFiledPeriod?.trim() || `filed-${d.getFullYear()}-${d.getMonth()}`;
+    const seen = byPeriod.get(key);
+    if (!seen || d < seen.filed) byPeriod.set(key, { period: r.supplierFiledPeriod?.trim() || null, filed: d });
+  }
+  return [...byPeriod.values()];
 }
 
 /**
@@ -70,13 +105,13 @@ export function buildFilingProfiles(rows: Gstr2BRow[]): Map<string, SupplierFili
   const out = new Map<string, SupplierFilingProfile>();
 
   for (const [key, group] of byKey) {
-    const dated = group.filter((r) => r.supplierFiledDate instanceof Date);
-    const observations = dated.length;
-    const lateCount = dated.filter((r) => isLate(r.supplierFiledDate as Date)).length;
+    const filings = filingsByPeriod(group);
+    const observations = filings.length;
+    const lateCount = filings.filter((f) => isLate(f.filed, f.period)).length;
 
     const latestFilingDay = observations === 0
       ? null
-      : Math.max(...dated.map((r) => (r.supplierFiledDate as Date).getDate()));
+      : Math.max(...filings.map((f) => f.filed.getDate()));
 
     let pattern: FilingPattern;
     if (observations < 2) {

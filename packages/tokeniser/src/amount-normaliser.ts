@@ -76,6 +76,16 @@ const RE_KEYWORD_BEFORE =
 const RE_KEYWORD_AFTER =
   /\b(\d{1,3}(?:,\d{3})+|\d{4,})(?:\.\d+)?\s+(?:amount|balance|total|rupees?)\b/gi;
 
+// 13. Bare numbers in JSON under a money-like key: "impactRs": 410675,
+//     "totalAtRiskRs": 432410.5, "tax_amount": 21735. Digests sent to the LLM
+//     are JSON, and none of the patterns above see a number with no symbol and
+//     no keyword beside it. "Rs"/"Inr" must start a camelCase word so that
+//     "orders" or "suppliers" never match. Counts, scores and dates are left
+//     alone (see JSON_NOT_MONEY).
+const RE_JSON_MONEY =
+  /"([A-Za-z_]*(?:Rs|Inr|INR|_rs|_inr|[Aa]mount|[Aa]mt|[Vv]alue|[Tt]otal|[Tt]ax|[Ii]tc|ITC|[Ii]mpact|[Bb]alance|[Pp]aid|[Vv]ariance|[Ee]xposure|[Gg]ap)[A-Za-z_]*)"\s*:\s*(-?\d{3,}(?:\.\d+)?)(?![\d.])/g;
+const JSON_NOT_MONEY = /(count|days|score|rate|pct|percent|year|month|index|id|no|number|lines|rows)$/i;
+
 // ─── Main export ──────────────────────────────────────────────────────────────
 
 export function detectAmounts(text: string): DetectedAmount[] {
@@ -198,6 +208,20 @@ export function detectAmounts(text: string): DetectedAmount[] {
       currency: "INR",
       format: "plain-keyword",
       position: { start: m.index, end: m.index + numStr.length },
+    };
+  }, used));
+
+  // 13. JSON money field: mask the number only, keep the key readable
+  all.push(...collectMatches(text, RE_JSON_MONEY, (m) => {
+    if (JSON_NOT_MONEY.test(m[1])) return null;
+    const numStr = m[2];
+    const start = m.index + m[0].length - numStr.length;
+    return {
+      originalText: numStr,
+      numericValue: parseFloat(numStr),
+      currency: "INR",
+      format: "json-field",
+      position: { start, end: start + numStr.length },
     };
   }, used));
 
