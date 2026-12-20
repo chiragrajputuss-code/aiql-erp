@@ -162,4 +162,57 @@ describe("reconcileGlGstr2B on a year-to-date ledger", () => {
     expect(result.gaps.find((g) => g.code === "G2BGL-002")!.itcAmount).toBe(9000);
     expect(result.gaps.find((g) => g.code === "G2BGL-003")!.itcAmount).toBe(3600);
   });
+
+  describe("bridge: the overall difference, part by part (made-up bills)", () => {
+    const may = { periodStart: new Date(2026, 4, 1), periodEnd: new Date(2026, 4, 31) };
+    const gl = [
+      glRow({ reference_number: "A-1", vendor_name: "Late Co",  net_amount: 50000 }),                                   // booked, not in 2B
+      glRow({ reference_number: "B-1", vendor_name: "Prior Co", net_amount: 30000, transaction_date: "2026-04-20" }),   // booked in April
+      glRow({ reference_number: "C-1", vendor_name: "Twice Co", net_amount: 20000, tax_amount: 3600 }),                 // booked twice
+      glRow({ reference_number: "C-1", vendor_name: "Twice Co", net_amount: 20000, tax_amount: 3600 }),
+      glRow({ reference_number: "D-1", vendor_name: "Match Co", net_amount: 10000 }),                                   // clean
+    ];
+    const doc = [
+      gstr2bRow({ invoiceNo: "B-1", supplierName: "Prior Co", taxableValue: 30000 }),
+      gstr2bRow({ invoiceNo: "C-1", supplierName: "Twice Co", taxableValue: 20000 }),
+      gstr2bRow({ invoiceNo: "D-1", supplierName: "Match Co", taxableValue: 10000 }),
+      gstr2bRow({ invoiceNo: "E-1", supplierName: "Unbooked Co", taxableValue: 7000 }),                                 // not booked
+    ];
+
+    it("explains every rupee: late +50,000, other month -30,000, twice +20,000, unbooked -7,000", () => {
+      const r = reconcileGlGstr2B(gl, doc, "conn-1", may);
+      const b = r.bridge!;
+      expect(b.difference).toBe(100000 - 67000);
+      expect([b.bookedNotInDoc, b.bookedNotInDocCount]).toEqual([50000, 1]);
+      expect([b.docBookedOtherPeriod, b.docBookedOtherCount]).toEqual([30000, 1]);
+      expect([b.bookedTwice, b.bookedTwiceCount]).toEqual([20000, 1]);
+      expect([b.docNotBooked, b.docNotBookedCount]).toEqual([7000, 1]);
+      expect(b.other).toBe(0);
+    });
+
+    it("names the bill booked twice, with the GST on the extra copy", () => {
+      const gap = reconcileGlGstr2B(gl, doc, "conn-1", may).gaps.find((g) => g.code === "G2BGL-006")!;
+      expect(gap.reference).toBe("C-1");
+      expect(gap.variance).toBe(20000);
+      expect(gap.itcAmount).toBe(3600);
+      expect(gap.glRows).toHaveLength(2);
+    });
+
+    it("a bill split over two different ledger lines is not 'booked twice'", () => {
+      const split = [
+        glRow({ reference_number: "S-1", net_amount: 12000 }),
+        glRow({ reference_number: "S-1", net_amount: 8000 }),
+      ];
+      const r = reconcileGlGstr2B(split, [gstr2bRow({ invoiceNo: "S-1", taxableValue: 20000 })], "conn-1", may);
+      expect(r.gaps.find((g) => g.code === "G2BGL-006")).toBeUndefined();
+      expect(r.bridge!.other).toBe(0);
+    });
+
+    it("an amount typed wrong stays unexplained, never forced into a bucket", () => {
+      const r = reconcileGlGstr2B([glRow({ reference_number: "W-1", net_amount: 15000 })],
+        [gstr2bRow({ invoiceNo: "W-1", taxableValue: 10000 })], "conn-1", may);
+      expect(r.bridge!.other).toBe(5000);
+      expect(r.gaps.find((g) => g.code === "G2BGL-006")).toBeUndefined();
+    });
+  });
 });

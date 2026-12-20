@@ -15,8 +15,9 @@
 import {
   reconcileGlGstr2B, buildFilingProfiles, lookupProfile, isLikelyLateNotMissing,
 } from "@aiql/doc-parsers";
-import type { ReconGap, SupplierFilingProfile } from "@aiql/doc-parsers";
+import type { ReconGap, SupplierFilingProfile, Gstr2bBridge } from "@aiql/doc-parsers";
 import type { BusinessContext } from "../context";
+import { periodText } from "../context";
 import { Capability } from "../capabilities";
 import type { Finding, FindingSeverity, InvestigationDefinition } from "../types";
 
@@ -246,34 +247,110 @@ function buildNameMismatchFinding(gaps: ReconGap[]): Finding | null {
   };
 }
 
+// ── Finding 4b: the same bill booked twice (G2BGL-006) ────────────────────────
+// GSTR-2B has the bill once, the books twice: the expense is overstated and,
+// if credit is taken from the books, ITC is claimed twice.
+function buildBookedTwiceFinding(gaps: ReconGap[], period: string): Finding | null {
+  const relevant = gaps.filter((g) => g.code === "G2BGL-006");
+  if (relevant.length === 0) return null;
+
+  const extra    = sumVariance(relevant);
+  const itcKnown = relevant.every((g) => typeof g.itcAmount === "number");
+  const extraItc = relevant.reduce((s, g) => s + (g.itcAmount ?? 0), 0);
+  const vendors  = [...new Set(relevant.map((g) => g.party).filter(Boolean))] as string[];
+  const vendorLabel = vendors.length > 0 ? vendors.slice(0, 3).join(", ") : "the supplier";
+  const refs = relevant.map((g) => g.reference).filter(Boolean).slice(0, 5).join(", ");
+  const n = relevant.length;
+
+  return {
+    code:     "GST-ITC-007",
+    category: "compliance",
+    severity: relevant.some((g) => g.severity === "critical") ? "warning" : "info",
+    title:    `${n} purchase bill${n > 1 ? "s" : ""} booked twice: ${rupees(extra)} extra in the books${itcKnown ? `, ${rupees(extraItc)} GST` : ""}`,
+    impactRs: itcKnown ? extraItc : extra,
+    businessQuestion: BUSINESS_QUESTION,
+    evidence: relevant.map((g) => evidenceFromGap(g, "gl_vs_gstr2b")),
+    recommendation: {
+      action:          `Remove the second entry of ${n > 1 ? "each bill" : "the bill"} (${refs}) from ${vendorLabel}, and confirm the credit was not claimed twice in GSTR-3B for ${period}.`,
+      owner:           "Accountant",
+      priority:        "this_week",
+      expectedBenefit: itcKnown
+        ? `Expenses stated correctly and ${rupees(extraItc)} of credit not claimed twice.`
+        : `Expenses stated correctly and the credit on ${rupees(extra)} of purchases not claimed twice.`,
+      deadline:        "Before this month's GSTR-3B filing",
+    },
+    verificationSteps: [
+      `Open the ledger of ${vendorLabel} and find ${refs}: it appears more than once.`,
+      "Check GSTR-2B: the bill appears there only once.",
+    ],
+    conclusion:   `${n} bill${n > 1 ? "s" : ""} from ${vendorLabel} (${refs}) ${n > 1 ? "are" : "is"} in GSTR-2B once but booked twice in the books for ${period}, ${rupees(extra)} more than the bill${n > 1 ? "s" : ""}.`,
+    resolvesWhen: "Each bill is booked once, matching GSTR-2B.",
+    status:       "open",
+  };
+}
+
 // ── Finding 5: overall purchase vs taxable variance (G2BGL-001) ───────────────
-function buildOverallVarianceFinding(gaps: ReconGap[], period: string): Finding | null {
+// A CA's first question about a total difference is "which bills make it up?".
+// The bridge answers that part by part, so a difference that the other
+// findings fully explain is shown as explained, not as something to hunt.
+const EXPLAINED_WITHIN = 100; // ₹, same tolerance as the reconciliation itself
+
+function signed(n: number): string {
+  return `${n < 0 ? "−" : "+"}${rupees(Math.abs(n))}`;
+}
+function bills(n: number): string {
+  return `${n} bill${n === 1 ? "" : "s"}`;
+}
+
+function buildOverallVarianceFinding(
+  gaps: ReconGap[], bridge: Gstr2bBridge | undefined, period: string,
+): Finding | null {
   const gap = gaps.find((g) => g.code === "G2BGL-001");
   if (!gap) return null;
+
+  const lines: string[] = [];
+  if (bridge) {
+    if (bridge.bookedNotInDocCount) lines.push(`Booked in ${period} but not yet in this GSTR-2B: ${signed(bridge.bookedNotInDoc)} (${bills(bridge.bookedNotInDocCount)}).`);
+    if (bridge.docBookedOtherCount) lines.push(`In this GSTR-2B but booked in another month: ${signed(-bridge.docBookedOtherPeriod)} (${bills(bridge.docBookedOtherCount)}). Timing only, nothing is missing.`);
+    if (bridge.bookedTwiceCount)    lines.push(`Same bill booked twice: ${signed(bridge.bookedTwice)} (${bills(bridge.bookedTwiceCount)}).`);
+    if (bridge.docNotBookedCount)   lines.push(`In this GSTR-2B, not booked at all: ${signed(-bridge.docNotBooked)} (${bills(bridge.docNotBookedCount)}).`);
+  }
+  const unexplained = bridge ? Math.abs(bridge.other) : gap.variance;
+  const explained = bridge !== undefined && unexplained <= EXPLAINED_WITHIN;
+  if (bridge) lines.push(explained ? "Left unexplained: nil." : `Left unexplained: ${rupees(unexplained)}.`);
+
+  const totals = `Booked purchases ${rupees(gap.glAmount ?? 0)}, GSTR-2B taxable value ${rupees(gap.docAmount ?? 0)}, difference ${rupees(gap.variance)}.`;
+  const breakdown = lines.join(" ");
 
   return {
     code:     "GST-ITC-001",
     category: "compliance",
-    severity: gap.severity === "critical" ? "warning" : "info",
-    title:    `Overall GL purchases differ from GSTR-2B taxable value by ${rupees(gap.variance)}`,
-    // The individual gaps above already carry their amounts; counting the
-    // month's total difference again would double the practice-wide figure.
+    // Severity follows what is NOT explained: a fully explained difference is
+    // information, not a warning that sends staff hunting bill by bill.
+    severity: explained ? "info" : unexplained > 50_000 ? "warning" : "info",
+    title:    explained
+      ? `Purchases vs GSTR-2B: ${rupees(gap.variance)} difference, fully explained bill by bill`
+      : `Purchases differ from GSTR-2B by ${rupees(gap.variance)}: ${rupees(unexplained)} not explained by the bills found`,
+    // The individual gaps already carry their amounts; counting the month's
+    // total difference again would double the practice-wide figure.
     impactRs: null,
     businessQuestion: BUSINESS_QUESTION,
-    evidence: [evidenceFromGap(gap, "gl_vs_gstr2b")],
+    evidence: [{ ...evidenceFromGap(gap, "gl_vs_gstr2b"), description: `${totals} ${breakdown}`.trim() }],
     recommendation: {
-      action:          "Reconcile total purchases against GSTR-2B to locate the source of the variance (the invoice-level findings above usually explain it).",
+      action: explained
+        ? "No separate action. Each part is covered by the other findings for this month, and bills booked in another month are timing only."
+        : `Find the ${rupees(unexplained)} not explained: compare amounts on bills that appear in both, and look for purchases booked without an invoice number.`,
       owner:           "Finance Manager",
-      priority:        "this_week",
+      priority:        explained ? "this_month" : "this_week",
       expectedBenefit: "Confidence that total ITC claimed ties to GSTR-2B.",
-      deadline:        "Before this month's GSTR-3B filing",
+      deadline:        explained ? null : "Before this month's GSTR-3B filing",
     },
     verificationSteps: [
-      `Compare GL purchase total (${rupees(gap.glAmount ?? 0)}) with GSTR-2B taxable value (${rupees(gap.docAmount ?? 0)}).`,
-      "Drill into the invoice-level findings to account for the difference.",
+      `Compare booked purchases (${rupees(gap.glAmount ?? 0)}) with GSTR-2B taxable value (${rupees(gap.docAmount ?? 0)}).`,
+      "Tick off each part of the breakdown against the bills listed in the other findings for this month.",
     ],
-    conclusion:   `Total purchases booked in the GL differ from the GSTR-2B taxable value by ${rupees(gap.variance)} for ${period}.`,
-    resolvesWhen: "GL purchase total ties to GSTR-2B taxable value within tolerance.",
+    conclusion:   `${totals} ${breakdown}`.trim(),
+    resolvesWhen: "GL purchase total ties to GSTR-2B taxable value within tolerance, or every part of the difference is explained.",
     status:       "open",
   };
 }
@@ -298,7 +375,7 @@ export const GST_VENDOR_ITC: InvestigationDefinition = {
       periodStart: ctx.period.start,
       periodEnd:   ctx.period.end,
     });
-    const period = ctx.period.label;
+    const period = periodText(ctx.period);
 
     // Split "not filed" gaps by filing pattern: a vendor with a habitual-late
     // history should not re-trigger the same critical alert every month (see
@@ -319,7 +396,8 @@ export const GST_VENDOR_ITC: InvestigationDefinition = {
       buildIneligibleFinding(recon.gaps, period),
       buildUnbookedFinding(recon.gaps, period),
       buildNameMismatchFinding(recon.gaps),
-      buildOverallVarianceFinding(recon.gaps, period),
+      buildBookedTwiceFinding(recon.gaps, period),
+      buildOverallVarianceFinding(recon.gaps, recon.bridge, period),
     ].filter((f): f is Finding => f !== null);
 
     return findings;

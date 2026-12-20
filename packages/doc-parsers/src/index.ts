@@ -35,7 +35,7 @@ export { parseGstr3B }  from "./gstr-3b/parser";
 export { parseItr }     from "./itr/parser";
 
 // ─── Reconciliation ───────────────────────────────────────────────────────────
-export type { ReconSeverity, ReconGap, ReconResult, GlRow } from "./reconciliation/types";
+export type { ReconSeverity, ReconGap, ReconResult, GlRow, Gstr2bBridge } from "./reconciliation/types";
 export { reconcileGl26Q }    from "./reconciliation/gl-26q";
 export { reconcileGlGstr1 }  from "./reconciliation/gl-gstr1";
 export { reconcileGlGstr2B } from "./reconciliation/gl-gstr2b";

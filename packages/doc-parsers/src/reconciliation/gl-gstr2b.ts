@@ -198,6 +198,69 @@ export function reconcileGlGstr2B(
     }
   }
 
+  // ── Check 6: the same bill booked twice ───────────────────────────────────
+  // GSTR-2B has the invoice once, the books have it twice (two entries of the
+  // same amount, together one full bill more than 2B). Strict on purpose: a
+  // bill legitimately split over several ledger lines does not look like this.
+  const byRef = new Map<string, typeof glRows>();
+  for (const gl of glRows) {
+    const ref = normalizeInvoiceNo(gl.reference_number);
+    if (!ref || !invoiceMap.has(ref)) continue;
+    byRef.set(ref, [...(byRef.get(ref) ?? []), gl]);
+  }
+  for (const [ref, rows] of byRef) {
+    if (rows.length < 2) continue;
+    const inv = invoiceMap.get(ref)!;
+    const extra = sumAmount(rows) - inv.taxableValue;
+    if (extra <= TOLERANCE) continue;
+    const copy = rows.find((a, i) => rows.some((b, j) => j !== i
+      && Math.abs(effectiveAmount(a) - effectiveAmount(b)) <= TOLERANCE)
+      && Math.abs(effectiveAmount(a) - extra) <= TOLERANCE);
+    if (!copy) continue;
+    const same = rows.filter((r) => Math.abs(effectiveAmount(r) - effectiveAmount(copy)) <= TOLERANCE);
+    // The number as booked ("INV-7"), not the matching key ("INV7"): the CA
+    // searches the ledger for it.
+    const asBooked = String(copy.reference_number ?? ref).trim();
+    gaps.push({
+      code:        "G2BGL-006",
+      severity:    extra > CRITICAL_THRESHOLD ? "critical" : "review",
+      title:       `Invoice ${asBooked} booked twice in GL, once in GSTR-2B`,
+      description: `Invoice ${asBooked} (taxable ₹${inv.taxableValue.toFixed(2)} in GSTR-2B) is booked ${same.length} times in the GL for ₹${effectiveAmount(copy).toFixed(2)} each. The books carry ₹${extra.toFixed(2)} more than the bill.`,
+      glAmount:    sumAmount(rows),
+      docAmount:   inv.taxableValue,
+      variance:    extra,
+      itcAmount:   copy.tax_amount > 0 ? copy.tax_amount : null,
+      party:       copy.vendor_name ?? copy.party_name ?? inv.rows[0]?.supplierName ?? null,
+      reference:   asBooked,
+      glRows:      same.map((r) => r._raw),
+      docRows:     inv.rows.map((r) => r._raw),
+    });
+  }
+
+  // ── Bridge: split the overall difference into the parts above ────────────
+  const periodRefs = new Set(glRows.map((r) => normalizeInvoiceNo(r.reference_number)).filter(Boolean));
+  let bookedNotInDoc = 0, bookedNotInDocCount = 0, docNotBooked = 0, docNotBookedCount = 0;
+  let bookedTwice = 0, bookedTwiceCount = 0;
+  for (const g of gaps) {
+    if (g.code === "G2BGL-006") { bookedTwice += g.variance; bookedTwiceCount++; }
+    if (g.code === "G2BGL-002") { bookedNotInDoc += g.variance; bookedNotInDocCount++; }
+    if (g.code === "G2BGL-003") { docNotBooked += g.variance; docNotBookedCount++; }
+  }
+  let docBookedOtherPeriod = 0, docBookedOtherCount = 0;
+  for (const [invoiceNo, inv] of invoiceMap) {
+    if (glRefSet.has(invoiceNo) && !periodRefs.has(invoiceNo)) {
+      docBookedOtherPeriod += inv.taxableValue;
+      docBookedOtherCount++;
+    }
+  }
+  const difference = glTotal - docTotal;
+  const bridge = {
+    difference, bookedNotInDoc, bookedNotInDocCount,
+    docBookedOtherPeriod, docBookedOtherCount, docNotBooked, docNotBookedCount,
+    bookedTwice, bookedTwiceCount,
+    other: difference - bookedNotInDoc + docBookedOtherPeriod + docNotBooked - bookedTwice,
+  };
+
   // ── Build result ───────────────────────────────────────────────────────────
   const bySeverity = { critical: 0, review: 0, info: 0 };
   let totalVariance = 0;
@@ -216,6 +279,7 @@ export function reconcileGlGstr2B(
     matchedTotal:   Math.max(0, Math.min(glTotal, docTotal) - overallVariance),
     unmatchedTotal: totalVariance,
     totalGaps:      gaps.length,
+    bridge,
     bySeverity,
     gaps,
   };

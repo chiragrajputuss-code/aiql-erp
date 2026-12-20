@@ -558,7 +558,7 @@
     "invoice": "INV-269",
     "taxable": 144034.76,
     "effect": "Credit claimed twice in books; 2B has it once",
-    "caughtBy": "itc-investigation (books total above 2B) — not named bill by bill today"
+    "caughtBy": "itc-investigation (bill booked twice, named)"
   },
   {
     "client": "medilink-pharma",

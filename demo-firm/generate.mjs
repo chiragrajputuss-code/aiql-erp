@@ -823,7 +823,7 @@ function doubleBooked(c, b, mk) {
   x.bookedTwice = true;
   plant(c, x.month, "ITC", "Same purchase bill entered twice in books",
     { supplier: x.supplier.name, invoice: x.ref, taxable: r2(x.txval), effect: "Credit claimed twice in books; 2B has it once" },
-    "itc-investigation (books total above 2B) — not named bill by bill today");
+    "itc-investigation (bill booked twice, named)");
 }
 function hotelOtherState(c, b, mk, state, city) {
   const hotel = party(`${pick(["The Grand", "Hotel", "Residency"])} ${pick(["Regency", "Palace", "Inn", "Suites"])} ${city}`, state);

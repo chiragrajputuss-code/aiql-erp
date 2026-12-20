@@ -11,6 +11,7 @@
 // No DB. No network. The web app injects llmFn and persists the result.
 
 import type { BusinessContext } from "./context";
+import { periodText } from "./context";
 import type { Finding, InvestigationDefinition } from "./types";
 import { buildExecutiveSummary, toDigest, type LlmFn } from "./llm-summary";
 import { computeProactiveObservation, narrateObservation, type ProactiveObservation } from "./proactive";
@@ -106,7 +107,7 @@ export async function runReport(
   const totalImpactRs    = findings.reduce((sum, f) => sum + (f.impactRs ?? 0), 0);
 
   const executiveSummary = await buildExecutiveSummary(
-    toDigest(ctx.period.label, healthScore, findings),
+    toDigest(periodText(ctx.period), healthScore, findings),
     opts.llmFn,
   );
 
@@ -117,7 +118,7 @@ export async function runReport(
   // Reasoning layer — computed deterministically, LLM only narrates (Principle 5).
   const proactiveObservation = await narrateObservation(computeProactiveObservation(findings), opts.llmFn);
   const boardBrief = await narrateBoardSummary(
-    buildBoardBrief(findings, { period: ctx.period.label, healthScore }),
+    buildBoardBrief(findings, { period: periodText(ctx.period), healthScore }),
     opts.llmFn,
   );
 

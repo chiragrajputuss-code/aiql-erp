@@ -26,6 +26,13 @@ export interface InvestigationPeriod {
   end:   Date;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Oct 2026": how a period reads in anything a customer sees. */
+export function periodText(p: Pick<InvestigationPeriod, "month" | "year" | "label">): string {
+  return p.month >= 1 && p.month <= 12 ? `${MONTHS[p.month - 1]} ${p.year}` : p.label;
+}
+
 // ─── Accessors ──────────────────────────────────────────────────────────────
 // One per capability that exposes data. Each owns its own query; investigations
 // never touch the DB or write SQL themselves.

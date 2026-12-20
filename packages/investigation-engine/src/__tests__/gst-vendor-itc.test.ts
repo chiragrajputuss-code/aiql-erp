@@ -292,4 +292,43 @@ describe("runner", () => {
     // No llmFn injected → deterministic fallback summary is non-empty
     expect(report.executiveSummary.length).toBeGreaterThan(0);
   });
+
+  it("calls a fully explained total difference information, with the breakdown, not a warning", async () => {
+    const ctx = makeContext({
+      glRows: [
+        glRow({ reference_number: "INV-1", vendor_name: "Prior Co", net_amount: 60000, transaction_date: "2026-04-25" }),
+        glRow({ reference_number: "INV-2", vendor_name: "Unbooked Co", net_amount: 0, transaction_date: "2026-04-25", voucher_type: "journal" }),
+      ],
+      gstrRows: [gstr2bRow({ invoiceNo: "INV-1", supplierName: "Prior Co", taxableValue: 60000 })],
+    });
+    const f = (await GST_VENDOR_ITC.run(ctx)).find((x) => x.code === "GST-ITC-001")!;
+    expect(f.severity).toBe("info");
+    expect(f.title).toMatch(/fully explained/);
+    expect(f.conclusion).toMatch(/booked in another month: −₹60,000 \(1 bill\)/);
+    expect(f.conclusion).toMatch(/Left unexplained: nil/);
+    expect(f.recommendation.action).not.toMatch(/above/);
+  });
+
+  it("names a bill booked twice and leaves nothing unexplained", async () => {
+    const ctx = makeContext({
+      glRows: [
+        glRow({ reference_number: "INV-7", vendor_name: "Twice Co", net_amount: 144000, tax_amount: 7200 }),
+        glRow({ reference_number: "INV-7", vendor_name: "Twice Co", net_amount: 144000, tax_amount: 7200 }),
+      ],
+      gstrRows: [gstr2bRow({ invoiceNo: "INV-7", supplierName: "Twice Co", taxableValue: 144000 })],
+    });
+    const findings = await GST_VENDOR_ITC.run(ctx);
+    const twice = findings.find((x) => x.code === "GST-ITC-007")!;
+    expect(twice.title).toBe("1 purchase bill booked twice: ₹1,44,000 extra in the books, ₹7,200 GST");
+    expect(twice.impactRs).toBe(7200);
+    expect(twice.recommendation.action).toMatch(/INV-7/);
+    expect(findings.find((x) => x.code === "GST-ITC-001")!.title).toMatch(/fully explained/);
+  });
+
+  it("uses a readable month in finding text (May 2026, not 05-2026)", async () => {
+    const ctx = makeContext({ glRows: [glRow({ reference_number: "X-1", vendor_name: "Gone Co", net_amount: 90000 })], gstrRows: [] });
+    const text = JSON.stringify(await GST_VENDOR_ITC.run(ctx));
+    expect(text).toMatch(/May 2026/);
+    expect(text).not.toMatch(/05-2026/);
+  });
 });
